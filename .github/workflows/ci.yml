@@ -1,0 +1,29 @@
+name: Bootstrap
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      COMPOSE_PROJECT_NAME: bootstrap-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create disposable configuration
+        run: |
+          password=$(openssl rand -hex 24)
+          echo "::add-mask::$password"
+          sed "s/^POSTGRES_PASSWORD=$/POSTGRES_PASSWORD=$password/" .env.example > .env
+      - run: make check
+      - run: docker compose up --wait --wait-timeout 120
+      - run: make smoke
+      - name: Remove test environment
+        if: always()
+        run: docker compose down --volumes --remove-orphans

@@ -1,0 +1,13 @@
+**
+!package.json
+!package-lock.json
+!tsconfig.json
+!next.config.ts
+!src/
+!src/**
+**/.env*
+**/.git
+**/.venv
+**/node_modules
+**/.next
+**/.cache
