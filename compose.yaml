@@ -1,0 +1,74 @@
+x-postgres: &postgres
+  POSTGRES_DB: ${POSTGRES_DB:-employee_service}
+  POSTGRES_USER: ${POSTGRES_USER:-app_local}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+
+x-health: &health
+  interval: 5s
+  timeout: 4s
+  retries: 10
+  start_period: 5s
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment: *postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      <<: *health
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+
+  api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+      target: test
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      <<: *postgres
+      APP_ENV: ${APP_ENV:-local}
+      DB_HOST: ${DB_HOST:-db}
+      DB_PORT: ${DB_PORT:-5432}
+      SMTP_HOST: ${SMTP_HOST:-mailpit}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    healthcheck:
+      <<: *health
+      test:
+        - CMD
+        - python
+        - -c
+        - "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health/ready', timeout=3)"
+
+  portal:
+    build:
+      context: ./apps/portal
+      dockerfile: Dockerfile
+    environment:
+      API_INTERNAL_URL: ${API_INTERNAL_URL:-http://api:8000}
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    healthcheck:
+      <<: *health
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/', {signal: AbortSignal.timeout(3000)}).then(r => process.exit(r.ok ? 0 : 1))"
+
+  mailpit:
+    image: axllent/mailpit:v1.29
+    environment:
+      MP_DISABLE_VERSION_CHECK: "true"
+    ports:
+      - "127.0.0.1:${MAIL_UI_PORT:-8025}:8025"
+    healthcheck:
+      <<: *health
+      test: ["CMD", "/mailpit", "readyz"]
+
+volumes:
+  pgdata:
