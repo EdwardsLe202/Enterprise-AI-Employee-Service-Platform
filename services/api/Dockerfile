@@ -1,0 +1,22 @@
+FROM python:3.12-slim AS base
+WORKDIR /workspace
+ENV PATH="/workspace/.venv/bin:$PATH" PYTHONDONTWRITEBYTECODE=1
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+FROM base AS build
+COPY --from=ghcr.io/astral-sh/uv:0.11.29 /uv /usr/local/bin/uv
+COPY pyproject.toml uv.lock ./
+COPY services/api/pyproject.toml services/api/
+RUN uv sync --locked --package employee-api --no-dev --no-install-workspace
+COPY services/api/app services/api/app
+
+FROM build AS test
+COPY services/api/tests services/api/tests
+RUN uv sync --locked --package employee-api
+
+FROM build AS production-deps
+RUN uv sync --locked --package employee-api --no-dev --no-editable
+
+FROM base AS release
+COPY --from=production-deps /workspace/.venv .venv
+USER nobody
