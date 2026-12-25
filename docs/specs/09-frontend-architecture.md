@@ -1,0 +1,93 @@
+# Frontend architecture · Enterprise AI Employee Service Platform
+
+[Overview](01-project-brief.md) · [Requirements](02-prd.md) · [Workflows](03-diagram-flow.md) · [Architecture](04-system-architecture.md) · [Data](05-database-design.md) · [API](06-api-specification.md) · [Roadmap](07-implementation-plan.md) · [Structure](08-project-structure.md) · [Frontend](09-frontend-architecture.md) · [Backend](10-backend-architecture.md)
+
+**Proposal v0.2.1 · December 25, 2026**
+
+An opens an invitation on a phone, checks the schedule and asks about device pickup. IT uses the same portal on a desktop to confirm handover. Both see consistent forms and status indicators. Current permissions determine navigation and actions.
+
+## Web application structure
+
+```text
+apps/portal/
+├── public/
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx             # Language, typography and shared settings
+│   │   ├── page.tsx               # Initial status page
+│   │   ├── globals.css
+│   │   ├── loading.tsx
+│   │   ├── error.tsx
+│   │   ├── (auth)/
+│   │   │   ├── invitation/
+│   │   │   └── login/
+│   │   └── (workspace)/
+│   │       ├── layout.tsx         # Navigation and workspace
+│   │       ├── dashboard/
+│   │       ├── chat/
+│   │       ├── bookings/
+│   │       ├── devices/
+│   │       ├── tickets/
+│   │       ├── leave/
+│   │       ├── manager/
+│   │       ├── hr/
+│   │       ├── support/
+│   │       ├── it/
+│   │       ├── security/
+│   │       └── reports/
+│   ├── components/
+│   │   ├── ui/                    # Buttons, inputs and dialogs
+│   │   ├── layouts/               # Page shell and header
+│   │   ├── navigation/            # Permission-based menus
+│   │   └── shared/                # Error messages and empty states
+│   ├── features/                  # One directory per business domain
+│   ├── lib/                       # API requests and date formatting
+│   ├── providers/                 # Session and cache configuration
+│   ├── hooks/                     # Shared behavior
+│   └── types/                     # Shared types
+├── components.json
+├── package.json
+├── package-lock.json
+└── Dockerfile
+```
+
+Route groups `(auth)` and `(workspace)` allow different layouts. `src/app/(workspace)/chat/page.tsx` appears at `/chat`. Use `/invitation` for the invitation page. Server requests follow the [API specification](06-api-specification.md), for example `/api/v1/chat/turns`.
+
+## Building a new screen
+
+1. A page in `app/` selects the layout, reads route parameters and renders feature components. Use Server Components for initial content where appropriate. Run interactions such as code entry, dialogs and message submission in the browser.
+2. Place feature-specific forms, actions, display rules and tests in `features/`. For example, `features/chat/components/` holds the input and citation cards. `features/chat/api/` calls the API through `lib/api.ts`. Keep chat turn state in `features/chat/hooks/`.
+3. Move components shared across screens to `components/`. Share the confirmation button but keep cancellation eligibility in `features/bookings/`.
+4. Test loading, populated, empty, partial response, offline and revoked access states before connecting another feature.
+
+## Shared UI
+
+| Component | Proposed approach | Verification |
+|---|---|---|
+| Colors, typography and spacing | Use semantic CSS variables for background, text, errors, warnings and success. Reuse them in Tailwind CSS. | Show all Vietnamese diacritics. Pair colors with labels or icons. |
+| UI library | Use shadcn/ui for buttons, inputs and dialogs. Add components only as screens need them. | Closing a dialog returns focus to its trigger. Keyboard controls work. |
+| Forms | Use React Hook Form and Zod for multi-field validation. Preserve input after a server conflict. | Identify the field to fix. Save only after renewed confirmation. |
+| Server data | Use TanStack Query for refresh, pagination and synchronization across screens. Scope caches to sessions and clear them on account changes. | After An signs out and Bình signs in using the same browser, Bình sees none of An's schedules or tickets. |
+| Mobile and desktop | Collapse navigation on narrow screens. Keep key information, confirmation and errors visible without horizontal page scrolling. | Test at 360, 768 and 1440 pixels, with enlarged text and keyboard input. |
+
+## Navigation by session
+
+| User | Main destinations | Key restrictions |
+|---|---|---|
+| Invitee | Schedule, tasks and Q&A. Add bookings and tickets at milestone 2. | No leave balance or software requests. |
+| Activated employee | Also personal leave and assigned devices. | Software requests require an active device assignment. |
+| Line manager | Direct reports, welcome appointments and onboarding tasks. | Management alone grants no access to private tickets. |
+| HR | Assigned profiles, appointments, documents, tickets and reports. | Stay within current scope. |
+| IT Helpdesk | Inventory, handovers, IT tickets and installation. | Installation requires valid approval. |
+| Security | Review queue and remediation verification. | Cannot report installation on IT's behalf. |
+
+**Menu data.** Add `capabilities` to `GET /me` as a proposed list of display permissions derived from the current session. Use it only to select menu entries. The API must reauthorize every object read and write. See the [navigation plan](../plans/ui/05-role-based-navigation.md).
+
+## Example of An asking about the schedule and pickup
+
+- Show one copy of the question with a pending indicator. Prevent repeat submissions until the response arrives.
+- Match each part to its own source. Display office-local times. If the schedule API fails, show only verified guidance.
+- Refetch cited sections from the server. If HR revoked a document, remove stale content and notify An.
+- Retain temporary session history only. Define separate API contracts before implementing streaming or long-term history.
+
+See the [six UI plans](../plans/README.md#ui) for sequencing and tests.
