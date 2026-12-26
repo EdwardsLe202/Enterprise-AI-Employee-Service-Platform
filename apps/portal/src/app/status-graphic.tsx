@@ -9,35 +9,35 @@ const symbols = {
 
 export function StatusGraphic({ status }: { status: Readiness | "checking" }) {
   return (
-    <svg className="graphic" aria-hidden="true" viewBox="0 0 224 184" fill="none">
+    <svg className="w-36 max-w-[40vw]" aria-hidden="true" viewBox="0 0 224 184" fill="none">
       <defs>
         <linearGradient id="edge">
-          <stop stopColor="#97c7c2" />
-          <stop offset=".48" stopColor="#c5e4de" />
-          <stop offset=".54" stopColor="#82b3b2" />
-          <stop offset="1" stopColor="#598d92" />
+          <stop stopColor="var(--line)" />
+          <stop offset=".48" stopColor="var(--raised)" />
+          <stop offset=".54" stopColor="var(--line)" />
+          <stop offset="1" stopColor="var(--field)" />
         </linearGradient>
         <linearGradient id="surface" x2=".7" y2="1">
-          <stop stopColor="white" />
-          <stop offset="1" stopColor="#d9f1eb" />
+          <stop stopColor="var(--surface)" />
+          <stop offset="1" stopColor="var(--raised)" />
         </linearGradient>
         <g id="layer">
           <path fill="url(#edge)" d="M42 62v16q0 5 9 9l48 23q13 6 26 0l48-23q9-4 9-9V62Z" />
-          <path fill="url(#surface)" stroke="#fff" strokeWidth="2"
+          <path fill="url(#surface)" stroke="var(--surface)" strokeWidth="2"
             d="M51 54l48-23q13-6 26 0l48 23q18 8 0 16l-48 23q-13 6-26 0L51 70q-18-8 0-16Z" />
-          <path d="M57 81l20 9" stroke="#488686" strokeWidth="4" strokeLinecap="round" />
-          <circle cx="166" cy="81" r="2.5" fill="#cbfff2" />
-          <circle cx="157" cy="85" r="2.5" fill="#cbfff2" />
+          <path d="M57 81l20 9" stroke="var(--muted)" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="166" cy="81" r="2.5" fill="currentColor" />
+          <circle cx="157" cy="85" r="2.5" fill="currentColor" />
         </g>
       </defs>
-      <path d="M28 117l84-41 84 41-84 44Z" stroke="#98bfbc" strokeDasharray="3 4" />
+      <path d="M28 117l84-41 84 41-84 44Z" stroke="var(--field)" strokeDasharray="3 4" />
       <use href="#layer" y="54" />
       <use href="#layer" y="27" />
       <use href="#layer" />
       <g transform="translate(112 52)">
         <circle r="34" fill="currentColor" opacity=".13" />
-        <circle r="27" fill="currentColor" stroke="white" strokeWidth="4" />
-        <path d={symbols[status]} stroke="white" strokeWidth="4.5"
+        <circle r="27" fill="currentColor" stroke="var(--surface)" strokeWidth="4" />
+        <path d={symbols[status]} stroke="var(--surface)" strokeWidth="4.5"
           strokeLinecap="round" strokeLinejoin="round" />
       </g>
     </svg>
