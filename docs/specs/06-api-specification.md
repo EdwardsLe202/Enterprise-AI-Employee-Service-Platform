@@ -156,6 +156,8 @@ After verification, An sees a name and office. Retain `csrf_token` for subsequen
 
 `capabilities` lists permissions for [navigation](09-frontend-architecture.md). The example permits An to view personal appointments and tasks. Return only capabilities appropriate to session, roles, scope and enabled features. If missing, hide restricted entries and refresh the session. Check every object on every call, even if the browser retains an old menu.
 
+For an active account session, the API also returns `issue_invitations` when a current HR Operations grant exists. Issuance rechecks the target office against that grant. A capability alone never authorizes a write. See the [UI-05 matrix](../reports/ui-05-role-based-navigation.md).
+
 After corporate sign-in, `session_type` is `account`. Use corporate single sign-on, optionally with a mock identity provider for the project. Match accounts by verified issuer and subject, never by display name.
 
 Expired or revoked invitations get a similar challenge response with an unusable temporary identifier. Incorrect, expired, consumed or revoked codes return `401` and guidance to request a new invitation from HR. Check expiry and mark consumption in one transaction. Limit both delivery attempts and incorrect submissions.

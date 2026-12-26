@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium } from "playwright";
+import { checkNavigation } from "./navigation.mjs";
 
 const portal = process.env.PORTAL_URL ?? "http://localhost:3000";
 const mailpit = process.env.MAILPIT_URL ?? "http://127.0.0.1:8025";
@@ -35,7 +36,13 @@ test("Mailpit invitation, keyboard correction, protected schedule and sign-out",
   const previous = await latest("Mã xác minh đăng nhập");
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage({ viewport: { width: 360, height: 860 }, reducedMotion: "reduce" });
+    const context = await browser.newContext({ viewport: { width: 360, height: 860 }, reducedMotion: "reduce" });
+    const page = await context.newPage();
+    const capture = async name => {
+      if (!process.env.NAV_SCREENSHOTS) return;
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.screenshot({ path: `${process.env.NAV_SCREENSHOTS}/${name}.png` });
+    };
     page.setDefaultTimeout(8000);
     const button = name => page.getByRole("button", { name, exact: true });
     const main = page.getByRole("main");
@@ -88,6 +95,7 @@ test("Mailpit invitation, keyboard correction, protected schedule and sign-out",
     assert.ok(await menu.evaluate(el => el.matches(":focus-visible")));
     assert.equal(await menu.getAttribute("aria-expanded"), "false");
     await menu.click();
+    await capture("menu-360-dark");
     await page.getByText("Trợ giúp", { exact: true }).click();
     await page.waitForURL("**/dashboard#support");
     await page.locator("summary").first().click();
@@ -99,6 +107,11 @@ test("Mailpit invitation, keyboard correction, protected schedule and sign-out",
           await button("Giao diện tối").click();
         }
         await assertFit();
+        if (width > 360) {
+          const header = await page.locator("header").boundingBox();
+          assert.ok(header.height < 100, "Navigation should fit on a single row");
+          await capture(`dashboard-${width}-${theme}`);
+        }
       }
     }
     await date.fill("2027-01-05");
@@ -108,7 +121,13 @@ test("Mailpit invitation, keyboard correction, protected schedule and sign-out",
     await main.getByRole("alert").waitFor();
     await button("Thử lại").click();
     await main.getByText("09:00 – 09:30").waitFor();
+    await checkNavigation(page, portal);
+    const sibling = await page.context().newPage();
+    await sibling.goto(`${portal}/dashboard`);
+    await sibling.getByRole("heading", { name: "Xin chào, An!" }).waitFor();
     await button("Đăng xuất").click();
+    await sibling.waitForURL(`${portal}/invitation`, { timeout: 5000 });
+    await sibling.close();
     await page.waitForURL(`${portal}/invitation`);
     assert.ok(!(await page.context().cookies()).some(c => c.name === "portal_session"));
     await page.goto(`${portal}/dashboard`);
@@ -136,8 +155,17 @@ test("Mailpit invitation, keyboard correction, protected schedule and sign-out",
       await main.getByText("10:00 – 10:30").waitFor();
       await main.getByText("Phòng họp B").waitFor();
       assert.doesNotMatch(await main.innerText(), /Xin chào, An|Sảnh lễ tân tầng 1|09:00/);
-      await button("Đăng xuất").click();
-      await page.waitForURL(`${portal}/invitation`);
+      // Revoke the session outside this tab, without a broadcast. The active
+      // workspace must eventually discover the change through its own /me check.
+      const me = await (await page.request.get(`${portal}/api/v1/me`)).json();
+      const other = await browser.newContext({ storageState: await context.storageState() });
+      const revoked = await other.request.delete(`${portal}/api/v1/auth/session`, {
+        headers: { Origin: portal, "X-CSRF-Token": me.csrf_token },
+      });
+      assert.equal(revoked.status(), 204);
+      await other.close();
+      assert.ok((await context.cookies()).some(cookie => cookie.name === "portal_session"));
+      await page.waitForURL(`${portal}/invitation`, { timeout: 40000 });
     }
   } finally {
     await browser.close();
