@@ -314,3 +314,37 @@ def test_account_capabilities_follow_live_grants_and_account_status(browser):
         == 204
     )
     assert client.get(BASE + "/me", headers=headers).status_code == 401
+
+
+def test_revocation_closes_session_and_blocks_pending_otp(browser):
+    client, inbox = browser
+    invitation, token = invite(inbox)
+    assert client.post(VERIFY, json=code(client, inbox, token)).is_success
+    pending = code(client, inbox, token)
+    assert client.get(SCHEDULE).is_success
+    from app.modules.auth.tokens import digest, handle
+
+    tenant = fixture_id("A")
+    credential = handle(app.state.settings, "session", tenant)
+    change(
+        """INSERT INTO sessions (tenant_id,employee_id,account_id,token_digest,expires_at)
+            VALUES (%s,%s,%s,%s,now()+interval '1 minute')""",
+        (
+            tenant,
+            fixture_id("HR01"),
+            fixture_id("account/HR01"),
+            digest(app.state.settings, "lookup", credential),
+        ),
+    )
+    headers = {
+        "Cookie": f"portal_session={credential}",
+        "Idempotency-Key": str(uuid4()),
+        "X-CSRF-Token": digest(app.state.settings, "csrf", credential).hex(),
+    }
+    path = f"{BASE}/hr/invitations/{invitation}/revoke"
+    assert client.post(path, json={}, headers={"Idempotency-Key": str(uuid4())}).status_code == 403
+    result = client.post(path, json={}, headers=headers)
+    assert result.is_success and result.json()["revoked_at"]
+    assert client.post(path, json={}, headers=headers).json() == result.json()
+    assert client.get(SCHEDULE).status_code == 401
+    assert client.post(VERIFY, json=pending).status_code == 401
