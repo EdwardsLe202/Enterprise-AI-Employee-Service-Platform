@@ -1,0 +1,6 @@
+.letter {
+  width: min(6.5rem, 48%);
+  aspect-ratio: 120 / 104;
+  margin: 0 auto 1.25rem;
+  background: url("./letter.svg") center / contain no-repeat;
+}
