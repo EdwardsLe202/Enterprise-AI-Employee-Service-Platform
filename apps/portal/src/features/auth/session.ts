@@ -23,3 +23,14 @@ export function post(path: string, payload: Record<string, string>) {
     body: JSON.stringify(payload),
   });
 }
+
+// Notify other tabs without sending any identity, token or personal data.
+export function sessionChannel() {
+  return typeof BroadcastChannel === "undefined" ? null : new BroadcastChannel("portal-session");
+}
+
+export function notifySessionChange() {
+  const channel = sessionChannel();
+  channel?.postMessage("changed");
+  channel?.close();
+}

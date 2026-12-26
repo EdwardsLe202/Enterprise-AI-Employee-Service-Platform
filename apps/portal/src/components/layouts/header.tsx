@@ -1,13 +1,15 @@
 "use client";
 
-import { request } from "@/features/auth/session";
-import Link from "next/link";
+import { notifySessionChange, request } from "@/features/auth/session";
+import { NavigationLinks, type WorkspaceLinks } from "@/components/navigation/workspace-links";
 import { useEffect, useRef, useState } from "react";
-import { CalendarDays, CircleHelp, LogOut, Menu, X } from "lucide-react";
+import { LogOut, Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/app/theme-toggle";
 import { Brand } from "./brand";
 
-export function WorkspaceHeader() {
+type Props = { links: WorkspaceLinks; csrf: string; onStale: () => void };
+
+export function WorkspaceHeader({ links, csrf, onStale }: Props) {
   const [open, setOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -17,15 +19,13 @@ export function WorkspaceHeader() {
     setSigningOut(true);
     setFailed(false);
     try {
-      const me = await request("/me");
-      if (me.status !== 401) {
-        if (!me.ok) throw new Error();
-        const result = await request("/auth/session", {
-          method: "DELETE",
-          headers: { "X-CSRF-Token": (await me.json()).csrf_token },
-        });
-        if (!result.ok && result.status !== 401) throw new Error();
-      }
+      const result = await request("/auth/session", {
+        method: "DELETE",
+        headers: { "X-CSRF-Token": csrf },
+      });
+      if (result.status === 403) return onStale();
+      if (!result.ok && result.status !== 401) throw new Error();
+      notifySessionChange();
       window.location.replace("/invitation");
     } catch {
       setFailed(true);
@@ -76,13 +76,8 @@ export function WorkspaceHeader() {
         <nav id="workspace-nav" aria-label="Không gian làm việc"
           className={`${open ? "flex" : "hidden"} w-full flex-col gap-1 md:flex md:w-auto md:flex-row md:items-center`}
           onClick={() => setOpen(false)}>
-          <Link href="/dashboard" aria-current="page" className="flex min-h-control items-center gap-2 rounded-control bg-raised px-4 text-label">
-            <CalendarDays size={18} aria-hidden="true" /> Lịch đón
-          </Link>
-          <a href="#support" className="flex min-h-control items-center gap-2 rounded-control px-4 text-caption text-muted hover:bg-raised">
-            <CircleHelp size={18} aria-hidden="true" /> Trợ giúp
-          </a>
-          <button type="button" onClick={signOut} aria-disabled={signingOut} className="flex min-h-control items-center gap-2 rounded-control px-4 text-caption text-muted hover:bg-raised">
+          <NavigationLinks links={links} />
+          <button type="button" onClick={signOut} aria-disabled={signingOut} className="flex min-h-control items-center justify-start gap-2 rounded-control px-3 text-caption text-muted hover:bg-raised md:px-2 lg:px-3">
             <LogOut size={18} aria-hidden="true" /> {signingOut ? "Đang đăng xuất…" : "Đăng xuất"}
           </button>
         </nav>

@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { WorkspaceHeader } from "@/components/layouts/header";
+import { Workspace } from "@/features/auth/workspace";
 import { PublicLayout } from "@/components/layouts/public-layout";
 import { Card } from "@/components/ui/card";
 
@@ -24,12 +24,5 @@ export default async function WorkspaceLayout({ children }: { children: React.Re
       </PublicLayout>
     );
   }
-  return (
-    <>
-      <WorkspaceHeader />
-      <main className="mx-auto max-w-[76rem] px-gutter py-6 sm:py-11">
-        {children}
-      </main>
-    </>
-  );
+  return <Workspace>{children}</Workspace>;
 }

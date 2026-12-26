@@ -6,7 +6,7 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 import { CodeForm } from "@/components/shared/code-form";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { post } from "./session";
+import { notifySessionChange, post } from "./session";
 import styles from "./invitation.module.css";
 
 export function Invitation() {
@@ -64,6 +64,7 @@ export function Invitation() {
       const response = await post("/auth/invitations/verify", { challenge_id: challenge, otp });
       if (response.status === 401) return "invalid";
       if (!response.ok) throw new Error();
+      notifySessionChange();
       router.replace("/dashboard");
       return "verified";
     } finally {
