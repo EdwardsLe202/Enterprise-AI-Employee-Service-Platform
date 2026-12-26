@@ -50,7 +50,7 @@ export function CodeForm({ onVerify, submitLabel, hint, initialCode = "" }: Code
   }
 
   return (
-    <form onSubmit={submit} className="grid gap-5">
+    <form onSubmit={submit} className="@container grid gap-5">
       <div className="grid gap-2">
         <Label htmlFor={id}>Mã xác minh</Label>
         <Input
@@ -59,8 +59,8 @@ export function CodeForm({ onVerify, submitLabel, hint, initialCode = "" }: Code
           inputMode="numeric"
           autoComplete="one-time-code"
           maxLength={6}
-          placeholder="– – – – – –"
-          className="py-3 text-center text-xl font-semibold tracking-[.24em] tabular-nums"
+          placeholder="––––––"
+          className="py-3 text-center text-xl font-semibold tracking-[.24em] tabular-nums @max-[10rem]:px-1 @max-[10rem]:tracking-normal"
           aria-describedby={`${id}-hint ${id}-error`}
           aria-invalid={!!error}
           readOnly={phase !== "idle"}

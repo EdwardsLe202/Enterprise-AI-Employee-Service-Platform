@@ -17,7 +17,7 @@
 ## Acceptance criteria
 
 - [x] Submit by keyboard, enter an incorrect code and correct it. Errors must be announced, focus retained and repeated presses submitted only once.
-- [ ] Keep component tests next to the UI code. Reuse the components for sign-in and schedules.
+- [x] Keep component tests next to the UI code. Reuse the components for sign-in and schedules.
 
 **Next** · [Build sign-in and workspace layouts](04-application-layout.md)
 
