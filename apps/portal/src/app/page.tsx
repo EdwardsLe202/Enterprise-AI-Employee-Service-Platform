@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { checkReadiness, type Readiness } from "../lib/api";
 import { StatusGraphic } from "./status-graphic";
@@ -84,11 +85,11 @@ export default function Home() {
                 {lastCheck?.toLocaleTimeString("vi-VN") ?? "—"}
               </time>
             </p>
-            <button
+            <Button
               type="button"
               aria-disabled={checking}
               onClick={() => { if (!checking) setStatus("checking"); }}
-              className="w-full bg-action px-3 py-3 sm:px-5 text-on-action hover:bg-action-hover aria-disabled:bg-raised aria-disabled:text-muted aria-disabled:hover:bg-raised sm:w-auto"
+              className="w-full px-3 py-3 sm:w-auto sm:px-5"
             >
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"
@@ -96,7 +97,7 @@ export default function Home() {
                 <path d="M20 10a8.2 8.2 0 1 0-.8 6M20 4v6h-6" />
               </svg>
               {checking ? "Đang kiểm tra" : "Thử lại"}
-            </button>
+            </Button>
           </footer>
         </section>
       </main>
