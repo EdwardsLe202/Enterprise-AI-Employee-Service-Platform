@@ -20,7 +20,10 @@ jobs:
         run: |
           password=$(openssl rand -hex 24)
           echo "::add-mask::$password"
-          sed "s/^POSTGRES_PASSWORD=$/POSTGRES_PASSWORD=$password/" .env.example > .env
+          app_password=$(openssl rand -hex 24)
+          echo "::add-mask::$app_password"
+          sed -e "s/^POSTGRES_PASSWORD=$/POSTGRES_PASSWORD=$password/" \
+              -e "s/^APP_DB_PASSWORD=$/APP_DB_PASSWORD=$app_password/" .env.example > .env
       - run: make check
       - run: docker compose up --wait --wait-timeout 120
       - run: make smoke

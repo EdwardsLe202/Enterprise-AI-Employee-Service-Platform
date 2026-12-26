@@ -8,6 +8,10 @@
 !services/api/app/**/*.py
 !services/api/tests/
 !services/api/tests/**/*.py
+!services/api/alembic.ini
+!services/api/migrations/
+!services/api/migrations/**/*.py
+!services/api/migrations/script.py.mako
 **/.env*
 **/.git
 **/.venv

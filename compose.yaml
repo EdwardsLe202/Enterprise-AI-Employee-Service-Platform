@@ -19,16 +19,36 @@ services:
       <<: *health
       test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
 
-  api:
-    build:
+  migrate:
+    build: &api-build
       context: .
       dockerfile: services/api/Dockerfile
       target: test
     depends_on:
       db:
         condition: service_healthy
+    working_dir: /workspace/services/api
+    command: ["python", "-m", "migrations.bootstrap"]
     environment:
-      <<: *postgres
+      PGHOST: ${DB_HOST:-db}
+      PGPORT: ${DB_PORT:-5432}
+      PGDATABASE: ${POSTGRES_DB:-employee_service}
+      PGUSER: ${POSTGRES_USER:-app_local}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}
+      APP_ENV: ${APP_ENV:-local}
+
+  api:
+    build: *api-build
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-employee_service}
+      POSTGRES_USER: employee_app
+      POSTGRES_PASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}
       APP_ENV: ${APP_ENV:-local}
       DB_HOST: ${DB_HOST:-db}
       DB_PORT: ${DB_PORT:-5432}
