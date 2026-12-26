@@ -11,16 +11,16 @@ The portal filters a [fixed list of destinations](../../apps/portal/src/componen
 | Invitee | Schedule, Tasks, Help | None |
 | Active employee | Schedule, Tasks, Help | Personal leave |
 | Line manager | Schedule, Tasks, Help | Direct reports |
-| HR | Schedule, Tasks, Help | HR onboarding |
+| HR | Schedule, Tasks, Help, HR onboarding | None |
 | IT Helpdesk | Schedule, Tasks, Help | Device handover |
 | Security | Schedule, Tasks, Help | Installation reviews |
-| HR and line manager | Schedule, Tasks, Help | HR onboarding and direct reports, once each |
+| HR and line manager | Schedule, Tasks, Help, HR onboarding | Direct reports |
 | Schedule permission only | Schedule, Help | No task link or request |
 | Missing or malformed permissions | No workspace links | Denial and recheck |
 | Session service unavailable | No workspace links | Retry |
 | Expired or revoked session | No workspace links | Return to the invitation page |
 
-The sign-out control uses the verified session's CSRF token. The API also advertises `issue_invitations` for a live HR grant. Issuing an invitation still requires permission for the target office. Corporate sign-in and the HR interface belong to later plans.
+The sign-out control uses the verified session's CSRF token. The API also advertises `issue_invitations` for a live HR grant. Issuing an invitation still requires permission for the target office. [Plan 03](hr-onboarding.md) adds a local HR sign-in and enables the HR workspace. Corporate sign-in remains a later milestone.
 
 ## Allowed and blocked cases
 
@@ -29,11 +29,12 @@ The sign-out control uses the verified session's CSRF token. The API also advert
 | `/dashboard` | `view_own_schedule` permits the verified user's schedule. | A missing session redirects. A failed or invalid permissions response hides the workspace. |
 | `/dashboard#tasks` | Both personal permissions show the checklist and focus it on navigation. | A schedule-only response removes the link and skips the task request. Opening the old fragment explains the denial. |
 | `/dashboard#support` | A schedule reader can open the dashboard's help section. | Without dashboard access there is no help section or link. |
+| `/hr` | `manage_onboarding` permits access within the current office scope. | An invitee sees a denial on direct navigation and the portal skips HR requests. |
 | Future pages | Test-only entries require their matching permissions. | The production list excludes unpublished routes even when a test supplies their permission names. |
 
 ## Session changes
 
-The workspace cancels in-flight reads and clears private content on tab hiding, session change notifications and navigation checks. Login and logout send a signal without credentials to other tabs. Visible workspaces also recheck every 30 seconds. Server-side authorization applies on each request, independently of this interval. A denied API read removes the private workspace and offers a recheck.
+The personal workspace clears private content on tab hiding. The HR workspace hides its draft and checks the session and office scope before showing it again. A session change clears both workspaces. Login and logout send a signal without credentials to other tabs. Visible workspaces also recheck every 30 seconds. Server-side authorization applies on each request, independently of this interval. A denied API read removes the private workspace and offers a recheck.
 
 [Browser coverage](../../apps/portal/tests/navigation.mjs) holds a session response to check that the previous user's name, schedule, checklist and navigation disappear. It simulates HR with reduced access, a manager with both personal permissions, missing permissions, service failure and a denied task request. The [live journey](../../apps/portal/tests/login.mjs) uses Mailpit, checks logout across tabs, switches from An to Bình and revokes a session from another browser context while the original cookie remains. [PostgreSQL tests](../../tests/integration/test_invitation.py) exercise HR grant removal, account disabling, invitation sessions and object scope.
 

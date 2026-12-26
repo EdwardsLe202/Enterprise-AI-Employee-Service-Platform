@@ -203,6 +203,7 @@ HR prepares schedules and sends invitations at milestone 1. Employee account act
 | HR API | Input | Result |
 |---|---|---|
 | `GET /hr/employees` | Optional filters `office_id, start_date` | Profiles in HR scope with `id, display_name, office_id, start_date, version`. |
+| `GET /hr/employees/{employee_id}` | None | Profile in scope with its initial assignment, latest invitation and active appointments. |
 | `POST /hr/employees` | `employee_no, display_name, office_id, department_id, manager_id, start_date` | Create profile and initial assignment. Reject self-management and cross-tenant managers. |
 | `POST /hr/employees/{employee_id}/invitations` | `recipient, expires_at` | Create an invitation and revoke the old one. Return `id, expires_at` without secrets. |
 | `POST /hr/invitations/{invitation_id}/revoke` | `{}` | Return `revoked_at`. Block verification and sessions derived from this invitation. |

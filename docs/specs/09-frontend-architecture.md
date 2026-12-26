@@ -133,7 +133,7 @@ Route groups `(auth)` and `(workspace)` allow different layouts. `src/app/(works
 | IT Helpdesk | Inventory, handovers, IT tickets and installation. | Installation requires valid approval. |
 | Security | Review queue and remediation verification. | Cannot report installation on IT's behalf. |
 
-**Current behavior.** The table describes destinations planned across milestones. UI-05 uses `GET /me` capabilities to filter a fixed list of implemented links. Schedule and Help require `view_own_schedule`. The Tasks section also requires `view_own_tasks`. Missing permissions hide the workspace. Add each new destination with both an allowed case and a denied case. The API must reauthorize every object read and write.
+**Current behavior.** The table describes destinations planned across milestones. UI-05 uses `GET /me` capabilities to filter a fixed list of implemented links. Schedule and Help require `view_own_schedule`. The Tasks section also requires `view_own_tasks`. [HR onboarding](../reports/hr-onboarding.md) requires `manage_onboarding`. Changes to `hr_offices` invalidate open HR forms. Missing permissions hide the workspace. Add each new destination with both an allowed case and a denied case. The API must reauthorize every object read and write.
 
 The workspace clears private content before checking a changed session. Other tabs receive a signal on sign-in and sign-out. A visible tab checks for server-side revocation every 30 seconds. See the [session and menu matrix](../reports/ui-05-role-based-navigation.md) for live and simulated coverage.
 
