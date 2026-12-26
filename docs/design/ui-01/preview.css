@@ -108,3 +108,82 @@ dialog p { margin-block: .9rem 1.5rem; }
   .review select { flex: 1; width: 0; }
 }
 .between { justify-content: space-between; flex-wrap: wrap; gap: .25rem; }
+
+/* A3 and A4 · keep reading order independent of the number of columns. */
+nav button { color: var(--muted); }
+nav [aria-current], .badge { color: var(--teal); background: var(--mint); }
+.avatar, .badge { display: inline-grid; place-items: center; border-radius: 50%;
+  width: 38px; height: 38px; flex: none; }
+.avatar { background: #ffead3; color: #88491f; font-weight: 650; }
+.page-title { margin-bottom: 26px; }
+.page-title p { margin-top: 6px; font-size: 1.05rem; }
+.columns { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: 24px; align-items: start; }
+.columns > div.stack { gap: 22px; }
+.meeting {
+  padding: 34px;
+  background: url(campus.svg) right 4% bottom 18% / 43% auto no-repeat,
+    linear-gradient(110deg, #e0f5ed 50%, #eef5db);
+  border-color: #cee8de; gap: 1.3rem;
+}
+.meeting .row { gap: .85rem; }
+.meeting .badge { background: #ffffffbf; width: 44px; height: 44px; }
+.meeting h3 { margin-top: 3px; }
+.time { font-size: clamp(2.1rem, 3.4vw, 3.15rem); line-height: 1.18;
+  font-weight: 680; letter-spacing: -.05em; color: #084e47; margin-bottom: .45rem; }
+.pill { display: inline-flex; border-radius: 12px; padding: 4px 11px;
+  background: #fff2db; font-size: .83rem; color: #855011; font-weight: 600; }
+.task { padding-top: 16px; border-top: 1px solid var(--faint); gap: 12px; }
+.task p { font-size: .93rem; }
+.update { margin-top: -12px; }
+.update button { padding-inline: .25rem; font-size: .9rem; }
+.prompts { gap: 0; }
+.prompts .row { margin-bottom: 12px; }
+.suggestion { text-align: left; padding: 16px 0; justify-content: space-between;
+  color: var(--ink); letter-spacing: -.01em; line-height: 1.55; font-weight: 500; }
+.suggestion + .suggestion { border-top: 1px solid var(--faint); border-radius: 0; }
+.suggestion:hover { color: var(--teal); background: white; text-decoration: underline; }
+.suggestion .icon { color: var(--teal); }
+.support { gap: 12px; }
+.support button { justify-self: start; }
+.bubble { padding: 14px 20px; border-radius: 18px 18px 4px 18px;
+  background: var(--teal); color: white; justify-self: end; max-width: 88%; overflow-wrap: anywhere; }
+.answer { display: grid; justify-items: start; gap: 6px; }
+.answer p { color: var(--ink); }
+.answer + .answer { border-top: 1px solid var(--faint); padding-top: 18px; }
+.cite { font-size: .9rem; padding: .5rem .75rem; text-align: left; background: #edf6f3; }
+.cite:hover { background: #d9f0e8; }
+.composer { display: flex; padding: 7px; border: 1px solid #a5beba; border-radius: 16px;
+  margin-top: 12px; align-items: end; }
+.composer textarea { background: transparent; padding: .6rem; margin: 0; border: 0; resize: vertical; }
+.composer button { width: 44px; flex: none; height: 44px; }
+.composer .icon { transform: rotate(-90deg); }
+@media (max-width: 1000px) {
+  .columns { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; }
+  .meeting { background-size: 33% auto, cover; padding: 24px; }
+  .bar { gap: 1rem; }
+}
+@media (max-width: 850px) {
+  .columns { grid-template-columns: minmax(0, 1fr); }
+  .meeting { background-size: 40% auto, cover; }
+  nav { gap: 0; }
+  #tools .avatar { display: none; }
+}
+@media (max-width: 700px) {
+  nav:not(:empty) { order: 1; flex: 0 0 100%; margin-top: 6px; }
+  nav button { flex: 1; font-size: .92rem; }
+  .page-title { margin-bottom: 16px; }
+  .page-title p { font-size: .96rem; }
+  .columns > div.stack { gap: 16px; }
+  .meeting { background: linear-gradient(110deg, #def5ec, #f0f5da); padding: 20px; gap: 14px; }
+  .meeting .kicker { font-size: .73rem; letter-spacing: .06em; gap: .5rem; }
+  .time { font-size: 2.2rem; margin: 0; }
+  .meeting h3 { font-size: 1rem; }
+  .meeting .badge { width: 38px; height: 38px; }
+  .update { margin-top: -9px; }
+  .update small, .update button { font-size: .82rem; }
+  .update .icon { width: 16px; }
+  .bubble { max-width: 94%; padding: 12px 14px; }
+  .cite { font-size: .85rem; padding-inline: .55rem; }
+  .conversation { padding: 16px; gap: 12px; }
+}

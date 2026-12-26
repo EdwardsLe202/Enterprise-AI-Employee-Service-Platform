@@ -35,11 +35,24 @@ const scenes = {
   code: "An · Nhập mã",
   expired: "An · Mã hết hạn",
   help: "An · Thư mời hết hạn",
+  schedule: "An · Lịch đón",
+  empty: "An · Lịch trống",
+  unavailable: "An · Lỗi tải lịch",
+  chat: "An · Hỏi đáp",
+  missing: "An · Thiếu tài liệu",
+  revoked: "An · Nguồn bị thu hồi",
 };
 const actions = {
   hr: () => explain("Liên hệ phòng Nhân sự",
     "Hãy trả lời email mời nhận việc của phòng Nhân sự để xin thư mời mới hoặc kiểm tra lịch đón. Bạn không cần gửi mã xác minh."),
   reset: () => go("invite"),
+  refresh: () => go("schedule", "Đã làm mới · 20:01 · 03/01/2027"),
+  both: () => go("chat", "both"),
+  welcome: () => go("chat", "welcome"),
+  pickup: () => go("chat", "pickup"),
+  guide: () => {
+    explain("Hướng dẫn nhận máy", "Bản 2 · Mục 1 — Khi đến nhận máy, hãy xuất trình mã hẹn tại quầy IT tầng 2. Bạn chưa cần có email công ty.");
+  },
   resend: () => go("code", "Hãy kiểm tra email và dùng mã mới nhất."),
   fill: () => {
     const input = document.querySelector("#otp");
@@ -98,6 +111,151 @@ function invitation(scene, notice) {
   };
 }
 
+const questions = {
+  both: "Mai mình đến lúc mấy giờ và nhận máy tính ở đâu?",
+  welcome: "Ai sẽ đón mình vào ngày đầu tiên?",
+  pickup: "Mình cần mang gì khi nhận máy tính?",
+};
+
+function employeeHeader(current) {
+  const nav = document.querySelector("nav");
+  nav.innerHTML = button("schedule", icon("calendar") + " Lịch đón") +
+    button("chat", icon("chat") + " Hỏi đáp");
+  nav.querySelector(`[data-action="${current}"]`).setAttribute("aria-current", "page");
+  document.querySelector("#tools").innerHTML = `<span class="avatar">An</span>
+    ${button("reset", icon("exit") + " Đăng xuất")}`;
+}
+
+function prompts() {
+  return `<section class="stack card prompts">
+    <div class="row"><span class="badge">${icon("sparkle")}</span><h2>Hỏi trợ lý</h2></div>
+    ${Object.entries(questions).map(([id, label]) =>
+      button(id, label + icon("arrow"), "suggestion")).join("")}
+  </section>`;
+}
+
+function schedule(scene, notice) {
+  employeeHeader("schedule");
+  const ready = scene === "schedule";
+  const empty = scene === "empty";
+  const meeting = `<section class="meeting card stack">
+      <div class="kicker row">${icon("calendar")} Lịch đón nhân viên mới</div>
+      <div class="time">09:00 – 09:30</div>
+      <div class="row"><span class="badge">${icon("pin")}</span>
+        <div><small>Địa điểm</small><h3>Sảnh lễ tân tầng 1</h3></div>
+      </div>
+      <div class="row"><span class="badge">${icon("person")}</span>
+        <div><small>Người đón bạn</small><h3>Chị Hà · Quản lý trực tiếp</h3></div>
+      </div>
+    </section>
+    <section class="stack card">
+      <h2 class="row">${icon("list")} Việc trong ngày</h2>
+      <div class="row between task">
+        <div><strong>Đón nhân viên mới</strong><p>Chị Hà phụ trách · 09:00</p></div>
+        <span class="pill">Chưa hoàn thành</span>
+      </div>
+    </section>`;
+  const recovery = `<section class="stack card">
+      <span class="badge">${icon(empty ? "calendar" : "redo")}</span>
+      <h2>${empty ? "Chưa có lịch đón" : "Không tải được lịch"}</h2>
+      <p>${empty ? "Bạn chưa có cuộc hẹn nào vào ngày này. Hãy liên hệ phòng Nhân sự nếu bạn đang chờ lịch đón."
+        : "Chưa thể kiểm tra giờ đón của bạn. Hãy thử lại khi có kết nối hoặc liên hệ phòng Nhân sự."}</p>
+      <div class="row between">
+        ${button("refresh", icon("redo") + (empty ? " Làm mới" : " Thử lại"), "primary")}
+        ${button("hr", "Liên hệ Nhân sự")}
+      </div>
+    </section>`;
+  main.innerHTML = `<div class="page-title">
+      <h1>Xin chào, An!</h1>
+      <p>Thứ Hai, 4 tháng 1 năm 2027 · Hà Nội</p>
+    </div>
+    <div class="columns">
+      <div class="stack">
+        ${ready ? meeting : recovery}
+        ${ready ? `<div class="row between update">
+          <small role="status">${notice || "Cập nhật lúc 20:00 · 03/01/2027"}</small>
+          ${button("refresh", icon("redo") + " Làm mới")}
+        </div>` : ""}
+      </div>
+      <div class="stack">
+        ${ready ? prompts() : ""}
+        <section class="stack card support">
+          <h2>Bạn cần hỗ trợ?</h2>
+          <p>Nếu lịch đón có sai sót, hãy báo cho phòng Nhân sự để được điều chỉnh.</p>
+          ${button("hr", icon("help") + " Liên hệ Nhân sự", "secondary")}
+        </section>
+      </div>
+    </div>`;
+}
+
+function chat(scene, question = questions.both, intent = "both", removed = false) {
+  employeeHeader("chat");
+  actions.openGuide = () => {
+    if (scene !== "revoked") return actions.guide();
+    chat(scene, question, intent, true);
+    main.querySelector(".answer:last-child button").focus();
+  };
+  actions.retryGuide = () => {
+    picker.value = "chat";
+    chat("chat", question, intent);
+    main.querySelector(".answer:last-child button").focus();
+  };
+  const wantsTime = intent === "both" || intent === "welcome";
+  const wantsGuide = intent === "both" || intent === "pickup";
+  const time = `<section class="answer">
+    <h3>Giờ đón</h3>
+    <p>Chị Hà sẽ đón bạn lúc <strong>09:00 ngày 04/01/2027</strong> tại sảnh lễ tân tầng 1, văn phòng Hà Nội.</p>
+    ${button("schedule", icon("calendar") + " Lịch đón của tôi", "cite")}
+  </section>`;
+  const guide = `<section class="answer">
+    <h3>Nhận máy tính</h3>
+    <p>Khi đã có lịch nhận máy, bạn hãy đến <strong>quầy IT tầng 2</strong> và xuất trình mã hẹn.</p>
+    ${button("openGuide", icon("book") + " Nhận máy · Bản 2, mục 1", "cite")}
+  </section>`;
+  const missing = `<section class="answer">
+    <h3>${removed ? "Tài liệu đã bị thu hồi" : "Hướng dẫn chưa khả dụng"}</h3>
+    <p>Chưa xác minh được cách nhận máy. Hãy hỏi phòng Nhân sự để được hỗ trợ.</p>
+    <div class="row between">${removed ? "" : button("retryGuide", icon("redo") + " Thử lại", "secondary")}
+      ${button("hr", "Liên hệ Nhân sự")}</div>
+  </section>`;
+  main.innerHTML = `<div class="page-title"><h1>Hỏi đáp</h1></div>
+    <div class="columns">
+      <section class="card stack conversation">
+        <div class="bubble" dir="auto"></div>
+        <div class="row"><span class="badge">${icon("sparkle")}</span><strong>Trợ lý nhân viên</strong></div>
+        <div role="status" class="stack">
+          ${wantsTime ? time : ""}
+          ${wantsGuide ? (scene === "missing" || removed ? missing : guide) : ""}
+          ${intent === "unknown" ? "<p>Bản mẫu chỉ hỗ trợ câu hỏi về lịch đón và nhận máy. Hãy chọn một câu hỏi gợi ý.</p>" : ""}
+        </div>
+        <form class="composer">
+          <textarea aria-label="Câu hỏi" rows="1" placeholder="Hỏi về ngày đầu đi làm…" required></textarea>
+          <button class="primary" aria-label="Gửi câu hỏi">${icon("arrow")}</button>
+        </form>
+      </section>
+      ${prompts()}
+    </div>`;
+  // Questions are local to this screen. Never insert user text as markup.
+  main.querySelector(".bubble").textContent = question;
+  const input = main.querySelector("textarea");
+  const form = main.querySelector(".composer");
+  form.onsubmit = event => {
+    event.preventDefault();
+    const message = input.value.trim();
+    if (!message) return input.focus();
+    const welcome = /đón|lịch|mấy giờ|giờ đến|đến lúc/i.test(message);
+    const pickup = /máy|laptop|thiết bị/i.test(message);
+    chat(scene, message, welcome && pickup ? "both" : welcome ? "welcome" : pickup ? "pickup" : "unknown", removed);
+    main.querySelector("textarea").focus();
+  };
+  input.onkeydown = event => {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      form.requestSubmit();
+    }
+  };
+}
+
 function go(scene, notice = "") {
   const nav = document.querySelector("nav");
   const tools = document.querySelector("#tools");
@@ -105,7 +263,11 @@ function go(scene, notice = "") {
   nav.innerHTML = "";
   tools.innerHTML = button("hr", icon("help") + " Trợ giúp");
   main.className = "container";
-  invitation(scene, notice);
+  delete actions.openGuide;
+  delete actions.retryGuide;
+  if (["schedule", "empty", "unavailable"].includes(scene)) schedule(scene, notice);
+  else if (["chat", "missing", "revoked"].includes(scene)) chat(scene, questions[notice], notice || "both");
+  else invitation(scene, notice);
   const title = main.querySelector("h1");
   title.tabIndex = -1;
   title.focus({ preventScroll: true });
