@@ -50,6 +50,14 @@ Use `CodeForm` for six-digit input. The caller supplies the instructions, action
 
 See the [component test report](../reports/ui-03-ui-component-library.md).
 
+## UI-04 · Public and workspace layouts
+
+The Vietnamese root layout supplies fonts, theme variables and page titles. The status page at `/` and invitation preview at `/invitation` share a public layout. The workspace at `/dashboard` has a separate header, collapsible navigation and content area. Parenthesized folders group routes without adding URL segments. The theme survives client navigation and resets on reload.
+
+Both new routes are public previews. They use a sample verification code, an appointment fixture and static help. The fixture selector simulates loading, empty, denied and retryable error states. It has no effect on permissions. See [layout verification](../reports/ui-04-application-layout.md) for screenshots and test commands.
+
+Before connecting private data in [core plan 02](../plans/02-invitation-login.md), remove the sample code and fixture selector, verify the session on the server before rendering protected content and authorize each API read. Test direct requests without a valid session and after sign-out.
+
 ## Web application structure
 
 ```text
