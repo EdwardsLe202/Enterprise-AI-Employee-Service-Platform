@@ -3,7 +3,7 @@
 import asyncio
 import logging
 import secrets
-from datetime import timedelta
+from datetime import datetime, timedelta
 from uuid import UUID, uuid4
 
 from psycopg import AsyncConnection
@@ -44,63 +44,66 @@ async def audit(
 
 
 async def issue(
-    conn: AsyncConnection, settings: Settings, tenant: UUID, employee: UUID, recipient: str
+    conn: AsyncConnection,
+    settings: Settings,
+    tenant: UUID,
+    employee: UUID,
+    recipient: str,
+    expires_at: datetime,
 ):
     token = handle(settings, "invite", tenant)
-    async with tenant_transaction(conn, tenant):
-        # Serialize two issuers even when this profile has no previous invitation.
-        await conn.execute(
-            "SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))", (f"{tenant}/{employee}",)
-        )
-        eligible = await conn.execute(
-            """
-            SELECT 1 FROM employees e WHERE tenant_id=%s AND id=%s
-            AND lifecycle IN ('PRE_HIRE','ONBOARDING')
-            AND NOT EXISTS (SELECT FROM accounts WHERE tenant_id=e.tenant_id AND employee_id=e.id)
-        """,
-            (tenant, employee),
-        )
-        if not await eligible.fetchone():
-            raise ValueError("Expected an eligible, seeded profile")
-        await conn.execute(
-            """
-            UPDATE invitations SET revoked_at=now()
-            WHERE tenant_id=%s AND employee_id=%s AND revoked_at IS NULL
-        """,
-            (tenant, employee),
-        )
-        await conn.execute(
-            """
-            UPDATE sessions SET revoked_at=now() WHERE tenant_id=%s AND employee_id=%s
-            AND invitation_id IS NOT NULL AND revoked_at IS NULL
-        """,
-            (tenant, employee),
-        )
-        result = await conn.execute(
-            """
-            INSERT INTO invitations (tenant_id,employee_id,recipient,token_digest,expires_at)
-            VALUES (%s,%s,%s,%s,now()+%s) RETURNING id
-        """,
-            (
-                tenant,
-                employee,
-                recipient,
-                digest(settings, "lookup", token),
-                timedelta(hours=settings.invitation_ttl_hours),
-            ),
-        )
-        invitation = (await result.fetchone())[0]
-        await audit(conn, tenant, invitation, "issue", uuid4())
-        await asyncio.to_thread(
-            mail.deliver,
-            settings,
+    # Serialize two issuers even when this profile has no previous invitation.
+    await conn.execute(
+        "SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))", (f"{tenant}/{employee}",)
+    )
+    eligible = await conn.execute(
+        """
+        SELECT 1 FROM employees e WHERE tenant_id=%s AND id=%s
+        AND lifecycle IN ('PRE_HIRE','ONBOARDING')
+        AND NOT EXISTS (SELECT FROM accounts WHERE tenant_id=e.tenant_id AND employee_id=e.id)
+    """,
+        (tenant, employee),
+    )
+    if not await eligible.fetchone():
+        raise ValueError("Expected an eligible, seeded profile")
+    await conn.execute(
+        """
+        UPDATE invitations SET revoked_at=now()
+        WHERE tenant_id=%s AND employee_id=%s AND revoked_at IS NULL
+    """,
+        (tenant, employee),
+    )
+    await conn.execute(
+        """
+        UPDATE sessions SET revoked_at=now() WHERE tenant_id=%s AND employee_id=%s
+        AND invitation_id IS NOT NULL AND revoked_at IS NULL
+    """,
+        (tenant, employee),
+    )
+    result = await conn.execute(
+        """
+        INSERT INTO invitations (tenant_id,employee_id,recipient,token_digest,expires_at)
+        VALUES (%s,%s,%s,%s,%s) RETURNING id
+    """,
+        (
+            tenant,
+            employee,
             recipient,
-            "Thư mời nhận việc",
-            f"Mở liên kết sau để xác minh email và xem lịch đón của bạn.\n\n"
-            f"{settings.portal_origin}/invitation#token={token}\n\n"
-            f"Thư mời có hiệu lực trong {settings.invitation_ttl_hours} giờ. "
-            "Không chia sẻ liên kết này.",
-        )
+            digest(settings, "lookup", token),
+            expires_at,
+        ),
+    )
+    invitation = (await result.fetchone())[0]
+    await asyncio.to_thread(
+        mail.deliver,
+        settings,
+        recipient,
+        "Thư mời nhận việc",
+        f"Mở liên kết sau để xác minh email và xem lịch đón của bạn.\n\n"
+        f"{settings.portal_origin}/invitation#token={token}\n\n"
+        f"Thư mời hết hạn lúc {expires_at.isoformat()}. "
+        "Không chia sẻ liên kết này.",
+    )
     return invitation
 
 

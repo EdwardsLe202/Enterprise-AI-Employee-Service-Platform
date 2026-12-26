@@ -4,14 +4,16 @@ import asyncio
 import os
 import re
 from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime, timedelta
 from secrets import token_hex
 from threading import Barrier
+from uuid import uuid4
 
 import psycopg
 import pytest
 from fastapi.testclient import TestClient
 
-from app.db.session import connect
+from app.db.session import connect, tenant_transaction
 from app.main import app
 from app.modules.auth import mail, router
 from app.modules.auth.invitations import issue
@@ -52,9 +54,14 @@ def browser(monkeypatch):
 def invite(inbox, company="A"):
     async def create():
         settings = app.state.settings
-        async with await connect(settings) as conn:
+        async with await connect(settings) as conn, tenant_transaction(conn, fixture_id(company)):
             return await issue(
-                conn, settings, fixture_id(company), fixture_id("EMP001"), "new@example.test"
+                conn,
+                settings,
+                fixture_id(company),
+                fixture_id("EMP001"),
+                "new@example.test",
+                datetime.now(UTC) + timedelta(days=1),
             )
 
     invitation = asyncio.run(create())
@@ -221,3 +228,51 @@ def test_schedule_failure_is_not_an_empty_day(browser, monkeypatch):
         and "appointments" not in response.text
         and "internal details" not in response.text
     )
+
+
+def test_hr_issuance_is_authorized_and_idempotent(browser):
+    from app.modules.auth.tokens import digest, handle
+
+    client, inbox = browser
+    tenant = fixture_id("A")
+    settings = app.state.settings
+    path = BASE + f"/hr/employees/{fixture_id('EMP001')}/invitations"
+    body = {
+        "recipient": "an@example.test",
+        "expires_at": (datetime.now(UTC) + timedelta(days=1)).isoformat(),
+    }
+    assert client.post(path, json=body).status_code == 401
+    for number in ["MGR01", "HR01"]:
+        token = handle(settings, "session", tenant)
+        change(
+            """INSERT INTO sessions (tenant_id,employee_id,account_id,token_digest,expires_at)
+            VALUES (%s,%s,%s,%s,now()+interval '1 minute')""",
+            (
+                tenant,
+                fixture_id(number),
+                fixture_id("account/" + number),
+                digest(settings, "lookup", token),
+            ),
+        )
+        headers = {
+            "Cookie": f"portal_session={token}",
+            "Idempotency-Key": str(uuid4()),
+            "X-CSRF-Token": digest(settings, "csrf", token).hex(),
+        }
+        response = client.post(path, json=body, headers=headers)
+        if number == "MGR01":
+            assert response.status_code == 404 and not inbox
+            continue
+        assert response.status_code == 201 and set(response.json()) == {"id", "expires_at"}
+        assert client.post(path, json=body, headers=headers).json() == response.json()
+        assert (
+            client.post(
+                path, json=dict(body, recipient="alt@example.test"), headers=headers
+            ).status_code
+            == 409
+        )
+        assert len(inbox) == 1
+        with psycopg.connect() as conn:
+            assert conn.execute(
+                "SELECT payload FROM outbox_events WHERE aggregate_id=%s", (response.json()["id"],)
+            ).fetchall() == [({},)]
