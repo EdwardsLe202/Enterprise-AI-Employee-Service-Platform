@@ -11,7 +11,7 @@ from psycopg.rows import dict_row
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.db.session import connect
-from app.modules.auth.invitations import audit, challenge
+from app.modules.auth.invitations import challenge
 from app.modules.auth.sessions import Unauthorized, authenticated, profile, verify
 from app.modules.auth.tokens import digest
 from app.modules.onboarding.schedule import schedule_in_scope
@@ -136,13 +136,20 @@ async def sign_out(request: Request):
             "UPDATE sessions SET revoked_at=now() WHERE tenant_id=%s AND id=%s",
             (identity["tenant_id"], identity["id"]),
         )
-        await audit(
-            conn,
-            identity["tenant_id"],
-            identity["invitation_id"],
-            "sign_out",
-            request.state.request_id,
-            actor=identity["employee_id"],
+        await conn.execute(
+            """
+            INSERT INTO audit_log (tenant_id, actor_id, actor_kind, action, object_type,
+                                   object_id, decision, correlation_id)
+            VALUES (%s,%s,%s,'sign_out',%s,%s,'ALLOW',%s)
+            """,
+            (
+                identity["tenant_id"],
+                identity["employee_id"],
+                "invitee" if identity["invitation_id"] else "account",
+                "invitation" if identity["invitation_id"] else "session",
+                identity["invitation_id"] or identity["id"],
+                request.state.request_id,
+            ),
         )
     response = Response(status_code=204)
     response.delete_cookie(COOKIE, secure=True, httponly=True, samesite="lax")
@@ -156,6 +163,8 @@ async def schedule(request: Request, date: date | None = None):
         await connect(settings) as conn,
         authenticated(conn, settings, request.cookies.get(COOKIE, "")) as identity,
     ):
+        if "view_own_schedule" not in identity["capabilities"]:
+            return failure(request, 403, "forbidden", "Bạn không có quyền xem lịch.")
         day = date or identity["today"]
         if day.year in (1, 9999):
             return failure(request, 422, "invalid_date", "Ngày không hợp lệ.")
@@ -195,6 +204,8 @@ async def tasks(request: Request):
         authenticated(conn, settings, request.cookies.get(COOKIE, "")) as identity,
         conn.cursor(row_factory=dict_row) as cur,
     ):
+        if "view_own_tasks" not in identity["capabilities"]:
+            return failure(request, 403, "forbidden", "Bạn không có quyền xem công việc.")
         await cur.execute(
             """
                 SELECT id,label,responsible_role,due_at,completed_at FROM onboarding_tasks

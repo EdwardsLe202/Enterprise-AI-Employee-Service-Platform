@@ -277,3 +277,62 @@ def test_hr_issuance_is_authorized_and_idempotent(browser):
             assert conn.execute(
                 "SELECT payload FROM outbox_events WHERE aggregate_id=%s", (response.json()["id"],)
             ).fetchall() == [({},)]
+
+
+def test_account_capabilities_follow_live_grants_and_account_status(browser):
+    from app.modules.auth.tokens import digest, handle
+
+    client, _ = browser
+    tenant = fixture_id("A")
+    account = fixture_id("account/HR01")
+    token = handle(app.state.settings, "session", tenant)
+    change(
+        """INSERT INTO sessions (tenant_id,employee_id,account_id,token_digest,expires_at)
+              VALUES (%s,%s,%s,%s,now()+interval '1 minute')""",
+        (tenant, fixture_id("HR01"), account, digest(app.state.settings, "lookup", token)),
+    )
+    headers = {"Cookie": f"portal_session={token}"}
+    profile = client.get(BASE + "/me", headers=headers).json()
+    assert profile["session_type"] == "account"
+    assert profile["capabilities"] == ["view_own_schedule", "view_own_tasks", "issue_invitations"]
+    assert client.get(SCHEDULE + "?date=2027-01-04", headers=headers).json()["appointments"] == []
+    assert client.get(BASE + "/me/tasks", headers=headers).json() == {"tasks": []}
+    grant = fixture_id("role/HR01")
+    try:
+        change(
+            "UPDATE role_grants SET revoked_at=now() WHERE tenant_id=%s AND id=%s", (tenant, grant)
+        )
+        reduced = client.get(BASE + "/me", headers=headers).json()
+        assert reduced["capabilities"] == ["view_own_schedule", "view_own_tasks"]
+        denied = client.post(
+            BASE + f"/hr/employees/{fixture_id('EMP001')}/invitations",
+            headers={
+                **headers,
+                "X-CSRF-Token": profile["csrf_token"],
+                "Idempotency-Key": str(uuid4()),
+            },
+            json={
+                "recipient": "an@example.test",
+                "expires_at": (datetime.now(UTC) + timedelta(days=1)).isoformat(),
+            },
+        )
+        assert denied.status_code == 404
+        change(
+            "UPDATE accounts SET disabled_at=now() WHERE tenant_id=%s AND id=%s", (tenant, account)
+        )
+        for endpoint in [BASE + "/me", SCHEDULE, BASE + "/me/tasks"]:
+            assert client.get(endpoint, headers=headers).status_code == 401
+    finally:
+        change(
+            "UPDATE accounts SET disabled_at=NULL WHERE tenant_id=%s AND id=%s", (tenant, account)
+        )
+        change(
+            "UPDATE role_grants SET revoked_at=NULL WHERE tenant_id=%s AND id=%s", (tenant, grant)
+        )
+    assert (
+        client.delete(
+            SESSION, headers={**headers, "X-CSRF-Token": profile["csrf_token"]}
+        ).status_code
+        == 204
+    )
+    assert client.get(BASE + "/me", headers=headers).status_code == 401

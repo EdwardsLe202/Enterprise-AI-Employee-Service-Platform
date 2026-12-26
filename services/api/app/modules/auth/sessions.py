@@ -119,8 +119,38 @@ async def authenticated(conn: AsyncConnection, settings: Settings, token: str):
                 (tenant, digest(settings, "lookup", token)),
             )
             identity = await cur.fetchone()
+            if identity is None:
+                # Account sessions come from a verified account link, never a profile name.
+                await cur.execute(
+                    """
+                    SELECT s.id, s.tenant_id, s.employee_id, s.invitation_id, e.display_name,
+                           e.start_date, e.office_id, o.name, o.timezone,
+                           (now() AT TIME ZONE o.timezone)::date AS today,
+                           EXISTS (
+                               SELECT FROM role_grants g
+                               WHERE (g.tenant_id,g.employee_id)=(s.tenant_id,s.employee_id)
+                                 AND g.role_code='HR_OPERATIONS'
+                                 AND g.granted_at<=now() AND g.revoked_at IS NULL
+                           ) AS can_issue
+                    FROM sessions s
+                    JOIN accounts a ON (a.tenant_id,a.id,a.employee_id)=
+                                       (s.tenant_id,s.account_id,s.employee_id)
+                    JOIN employees e ON (e.tenant_id,e.id)=(s.tenant_id,s.employee_id)
+                    JOIN offices o ON (o.tenant_id,o.id)=(e.tenant_id,e.office_id)
+                    WHERE s.tenant_id=%s AND s.token_digest=%s
+                      AND s.revoked_at IS NULL AND s.expires_at>clock_timestamp()
+                      AND a.disabled_at IS NULL AND a.activated_at<=now() AND e.lifecycle='ACTIVE'
+                    FOR SHARE OF s
+                    """,
+                    (tenant, digest(settings, "lookup", token)),
+                )
+                identity = await cur.fetchone()
         if not identity:
             raise Unauthorized
+        identity["capabilities"] = ["view_own_schedule", "view_own_tasks"]
+        if identity.get("can_issue"):
+            # The HR endpoint still checks the target office and grant on each write.
+            identity["capabilities"].append("issue_invitations")
         identity["csrf_token"] = digest(settings, "csrf", token).hex()
         yield identity
 
@@ -128,7 +158,7 @@ async def authenticated(conn: AsyncConnection, settings: Settings, token: str):
 def profile(identity: dict):
     return {
         "display_name": identity["display_name"],
-        "session_type": "invitation",
+        "session_type": "invitation" if identity["invitation_id"] else "account",
         "start_date": identity["start_date"],
         "today": identity["today"],
         "office": {
@@ -136,6 +166,6 @@ def profile(identity: dict):
             "name": identity["name"],
             "timezone": identity["timezone"],
         },
-        "capabilities": ["view_own_schedule", "view_own_tasks"],
+        "capabilities": identity["capabilities"],
         "csrf_token": identity["csrf_token"],
     }
