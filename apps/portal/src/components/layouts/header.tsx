@@ -1,5 +1,6 @@
 "use client";
 
+import { request } from "@/features/auth/session";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CalendarDays, CircleHelp, LogOut, Menu, X } from "lucide-react";
@@ -8,6 +9,30 @@ import { Brand } from "./brand";
 
 export function WorkspaceHeader() {
   const [open, setOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  async function signOut() {
+    if (signingOut) return;
+    setSigningOut(true);
+    setFailed(false);
+    try {
+      const me = await request("/me");
+      if (me.status !== 401) {
+        if (!me.ok) throw new Error();
+        const result = await request("/auth/session", {
+          method: "DELETE",
+          headers: { "X-CSRF-Token": (await me.json()).csrf_token },
+        });
+        if (!result.ok && result.status !== 401) throw new Error();
+      }
+      window.location.replace("/invitation");
+    } catch {
+      setFailed(true);
+      setSigningOut(false);
+    }
+  }
+
   const toggle = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
 
@@ -57,11 +82,12 @@ export function WorkspaceHeader() {
           <a href="#support" className="flex min-h-control items-center gap-2 rounded-control px-4 text-caption text-muted hover:bg-raised">
             <CircleHelp size={18} aria-hidden="true" /> Trợ giúp
           </a>
-          <Link href="/invitation" className="flex min-h-control items-center gap-2 rounded-control px-4 text-caption text-muted hover:bg-raised">
-            <LogOut size={18} aria-hidden="true" /> Về thư mời
-          </Link>
+          <button type="button" onClick={signOut} aria-disabled={signingOut} className="flex min-h-control items-center gap-2 rounded-control px-4 text-caption text-muted hover:bg-raised">
+            <LogOut size={18} aria-hidden="true" /> {signingOut ? "Đang đăng xuất…" : "Đăng xuất"}
+          </button>
         </nav>
       </div>
+      {failed && <p className="pb-3 text-center text-error" role="alert">Chưa đăng xuất được. Vui lòng thử lại.</p>}
     </header>
   );
 }
