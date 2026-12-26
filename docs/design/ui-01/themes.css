@@ -1,0 +1,62 @@
+/* Both studies use the same roles and the portal's Vietnamese typeface. */
+:root {
+  color-scheme: light;
+  --paper: #fafafb;
+  --panel: #ffffff;
+  --raised: #f3f4f6;
+  --ink: #1c1d1f;
+  --muted: #505967;
+  --line: #e2e5ea;
+  --field: #818995;
+  --accent: #245bc2;
+  --tint: #e8f0ff;
+  --action: #202124;
+  --hover: #383c43;
+  --on-action: #ffffff;
+  --error: #b12827;
+  --waiting: #89500a;
+  --pending: #fff4db;
+  --success: #11634a;
+  --focus: #2662d5;
+  --sky: #e4efff;
+  --landscape: url(dawn.webp);
+  --veil: #10172773;
+  --shadow: 0 1px 2px #1b273309, 0 4px 14px #15234505;
+  --float: 0 1px 4px #1422430a, 0 8px 24px #14224312, 0 30px 80px #14224324;
+  --radius: .9rem;
+  --control: .6rem;
+  --tracking: -.035em;
+  --weight: 600;
+  --fast: 160ms;
+  --gutter: clamp(1.25rem, 2.3vw, 2rem);
+  --target: 2.75rem;
+  --ring: .17rem solid var(--focus);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #171721;
+  --panel: #1e1e2a;
+  --raised: #2a2a39;
+  --ink: #ededf3;
+  --muted: #c3c3cc;
+  --line: #363644;
+  --field: #88899e;
+  --accent: #b4bfff;
+  --tint: #303656;
+  --action: #475bd1;
+  --hover: #3a4ebb;
+  --error: #ffb4a8;
+  --waiting: #ffd399;
+  --pending: #413124;
+  --success: #8ee0c2;
+  --focus: #acbaff;
+  --sky: #212746;
+  --landscape: url(dusk.webp);
+  --veil: #030312ab;
+  --shadow: none;
+  --float: none;
+  --radius: 1.2rem;
+  --control: 100vmax;
+  --tracking: -.01em;
+  --weight: 400;
+}
