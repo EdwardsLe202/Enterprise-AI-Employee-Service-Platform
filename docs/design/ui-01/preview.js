@@ -3,7 +3,10 @@ const main = document.querySelector("main");
 const picker = document.querySelector("#scene");
 const modal = document.querySelector("dialog");
 const paths = {
+  moon: "M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z",
+  sun: "M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4",
   mail: "M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 6l9 7 9-7",
+  arrow: "M4 12h16m-6-6 6 6-6 6",
   help: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3h.01",
   next: "m9 6 6 6-6 6",
   back: "M20 12H4m6-6-6 6 6 6",
@@ -22,6 +25,17 @@ const paths = {
 function icon(name) {
   return `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[name]}"/></svg>`;
 }
+// A theme change must never restart a fixture or clear the active form.
+const theme = document.querySelector("#theme");
+function setTheme(dark) {
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  theme.setAttribute("aria-pressed", String(dark));
+  theme.title = dark ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối";
+  theme.innerHTML = icon(dark ? "sun" : "moon");
+}
+setTheme(new URLSearchParams(location.search).get("theme") === "dark");
+theme.onclick = () => setTheme(document.documentElement.dataset.theme !== "dark");
+
 function button(action, label, style = "") {
   return `<button type="button" class="${style}" data-action="${action}">${label}</button>`;
 }
@@ -70,7 +84,7 @@ function invitation(scene, notice) {
   const heading = scene === "invite" ? "Chào mừng bạn!" :
     scene === "help" ? "Cần thư mời mới?" : "Nhập mã xác minh";
   const start = `<p>Xác minh email để xem giờ hẹn, địa điểm và người sẽ đón bạn trong ngày đầu đi làm.</p>
-    ${button("code", icon("mail") + " Gửi mã xác minh", "primary wide")}
+    ${button("code", "Gửi mã xác minh " + icon("arrow"), "primary wide")}
     ${button("help", "Thư mời đã hết hạn?", "wide")}`;
   const help = `<p>Nếu thư mời đã hết hạn hoặc bị thu hồi, hãy trả lời email mời nhận việc của <strong>phòng Nhân sự</strong> để xin liên kết mới.</p>
     <p>Mở liên kết mới trong email để tiếp tục. Không chia sẻ mã xác minh với bất kỳ ai.</p>
@@ -91,8 +105,8 @@ function invitation(scene, notice) {
     ${button("fill", "Dùng mã mẫu · 042715", "hint wide")}`;
   main.className = "container auth";
   main.innerHTML = `<section class="entry">
-    <div class="art"><img alt="" src="campus.svg"></div>
     <article class="stack">
+      ${scene === "invite" ? '<img class="letter" src="letter.svg" width="100" height="88" alt="">' : ""}
       ${scene === "code" || scene === "expired" ? button("invite", icon("back") + " Thư mời nhận việc", "return") : ""}
       <h1>${heading}</h1>
       ${scene === "invite" ? start : scene === "help" ? help : entry}
