@@ -10,6 +10,7 @@
     "test:status": "node --test tests/status.mjs",
     "test:components": "vitest run --environment jsdom src",
     "test:layout": "node --test tests/layout.mjs",
+    "test:hr": "node --test tests/hr.mjs",
     "test:login": "node --test tests/login.mjs"
   },
   "dependencies": {
