@@ -1,7 +1,7 @@
-import { SchedulePreview } from "@/features/onboarding/schedule-preview";
+import { Dashboard } from "@/features/onboarding/dashboard";
 
 export const metadata = { title: "Lịch đón" };
 
 export default function DashboardPage() {
-  return <SchedulePreview />;
+  return <Dashboard />;
 }
