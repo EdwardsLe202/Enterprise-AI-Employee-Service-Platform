@@ -1,4 +1,4 @@
-.PHONY: up check smoke down migrate seed
+.PHONY: up check smoke down migrate seed schedule
 
 up:
 	docker compose up --build --wait --wait-timeout 120
@@ -8,6 +8,9 @@ migrate:
 
 seed: migrate
 	docker compose run --rm -T migrate python /workspace/fixtures/employee_data.py
+
+schedule:
+	docker compose exec -T api python fixtures/show_schedule.py
 
 check:
 	sh scripts/check.sh

@@ -14,6 +14,7 @@
 !services/api/migrations/script.py.mako
 !fixtures/
 !fixtures/employee_data.py
+!fixtures/show_schedule.py
 **/.env*
 **/.git
 **/.venv
