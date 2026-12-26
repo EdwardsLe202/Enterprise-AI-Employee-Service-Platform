@@ -3,6 +3,7 @@ const main = document.querySelector("main");
 const picker = document.querySelector("#scene");
 const modal = document.querySelector("dialog");
 const paths = {
+  mail: "M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 6l9 7 9-7",
   help: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3h.01",
   arrow: "M4 12h16m-6-6 6 6-6 6",
   back: "M20 12H4m6-6-6 6 6 6",
@@ -68,31 +69,32 @@ const actions = {
 function invitation(scene, notice) {
   const heading = scene === "invite" ? "Chào mừng bạn!" :
     scene === "help" ? "Cần thư mời mới?" : "Nhập mã xác minh";
-  const start = `<p>Xác minh email để xem giờ đón, địa điểm và người phụ trách ngày đầu đi làm.</p>
-    ${button("code", "Gửi mã xác minh " + icon("arrow"), "primary wide")}
+  const start = `<p>Xác minh email để xem giờ hẹn, địa điểm và người sẽ đón bạn trong ngày đầu đi làm.</p>
+    ${button("code", icon("mail") + " Gửi mã xác minh", "primary wide")}
     ${button("help", "Thư mời đã hết hạn?", "wide")}`;
   const help = `<p>Nếu thư mời đã hết hạn hoặc bị thu hồi, hãy trả lời email mời nhận việc của <strong>phòng Nhân sự</strong> để xin liên kết mới.</p>
     <p>Mở liên kết mới trong email để tiếp tục. Không chia sẻ mã xác minh với bất kỳ ai.</p>
     ${button("invite", icon("back") + " Quay lại", "secondary wide")}`;
   const failure = "Mã không hợp lệ hoặc đã hết hạn. Hãy thử lại hoặc yêu cầu mã mới.";
-  const entry = `<p role="status">${notice || "Kiểm tra email đã đăng ký và nhập mã gồm 6 chữ số để xem lịch đón."}</p>
+  const entry = `<p role="status">${notice || "Nhập 6 chữ số trong email xác minh để xem lịch đón của bạn."}</p>
     <form id="verify" class="stack" novalidate>
       <label for="otp">Mã xác minh
-        <input id="otp" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="······"
+        <input id="otp" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="– – – – – –"
           aria-describedby="feedback" aria-invalid="${scene === "expired"}" required>
       </label>
       <p id="feedback" class="error" role="alert">${scene === "expired" ? failure : ""}</p>
-      <button class="primary">Xác minh và xem lịch ${icon("arrow")}</button>
+      <button class="primary">Xác minh và xem lịch</button>
     </form>
     <div class="row between">
       ${button("resend", "Gửi lại mã")} ${button("help", "Liên hệ Nhân sự")}
     </div>
-    ${button("fill", "Dùng mã mẫu 042715", "hint wide")}`;
+    ${button("fill", "Dùng mã mẫu · 042715", "hint wide")}`;
   main.className = "container auth";
-  main.innerHTML = `<section class="entry card">
+  main.innerHTML = `<section class="entry">
     <div class="art"><img alt="" src="campus.svg"></div>
     <article class="stack">
-      <div><div class="kicker">Thư mời nhận việc</div><h1>${heading}</h1></div>
+      ${scene === "code" || scene === "expired" ? button("invite", icon("back") + " Thư mời nhận việc", "return") : ""}
+      <h1>${heading}</h1>
       ${scene === "invite" ? start : scene === "help" ? help : entry}
     </article>
   </section>`;
