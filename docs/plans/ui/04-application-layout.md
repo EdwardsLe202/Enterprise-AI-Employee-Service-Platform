@@ -18,7 +18,7 @@
 
 - [x] Open `/invitation` and `/dashboard` directly at 360, 768 and 1440 pixels. Exclude parenthesized route groups from URLs and prevent duplicate routes.
 - [x] Save layout test results.
-- [ ] During [core plan 02](../02-invitation-login.md), block unverified access before serving private data.
+- [x] During [core plan 02](../02-invitation-login.md), block unverified access before serving private data.
 
 **Next** · [Sign in by invitation and display the schedule](../02-invitation-login.md)
 
