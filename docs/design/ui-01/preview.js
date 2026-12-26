@@ -41,6 +41,9 @@ const scenes = {
   chat: "An · Hỏi đáp",
   missing: "An · Thiếu tài liệu",
   revoked: "An · Nguồn bị thu hồi",
+  it: "IT · Bàn giao thiết bị",
+  conflict: "IT · Lịch đã thay đổi",
+  denied: "IT · Thiếu quyền",
 };
 const actions = {
   hr: () => explain("Liên hệ phòng Nhân sự",
@@ -267,7 +270,12 @@ function go(scene, notice = "") {
   delete actions.retryGuide;
   if (["schedule", "empty", "unavailable"].includes(scene)) schedule(scene, notice);
   else if (["chat", "missing", "revoked"].includes(scene)) chat(scene, questions[notice], notice || "both");
+  else if (["it", "conflict", "denied"].includes(scene)) return handover(scene);
   else invitation(scene, notice);
+  focusTitle();
+}
+
+function focusTitle() {
   const title = main.querySelector("h1");
   title.tabIndex = -1;
   title.focus({ preventScroll: true });
