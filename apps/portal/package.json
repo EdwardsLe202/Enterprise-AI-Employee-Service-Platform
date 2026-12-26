@@ -7,22 +7,32 @@
     "typecheck": "next typegen && tsc --noEmit",
     "build": "next build",
     "start": "next start",
-    "test:status": "node --test tests/status.mjs"
+    "test:status": "node --test tests/status.mjs",
+    "test:components": "vitest run --environment jsdom src"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^6.0.0",
+    "@radix-ui/react-label": "^2.1.22",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.96.0",
     "next": "^16.5.3",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "jsdom": "^31.3.0",
     "playwright": "^1.62.1",
     "postcss": "^8.5.35",
     "tailwindcss": "^4.3.5",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
   }
 }
