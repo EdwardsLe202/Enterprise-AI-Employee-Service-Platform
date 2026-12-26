@@ -12,6 +12,8 @@
 !services/api/migrations/
 !services/api/migrations/**/*.py
 !services/api/migrations/script.py.mako
+!fixtures/
+!fixtures/employee_data.py
 **/.env*
 **/.git
 **/.venv

@@ -15,6 +15,7 @@ COPY services/api/alembic.ini services/api/
 COPY services/api/migrations services/api/migrations
 COPY services/api/tests services/api/tests
 RUN uv sync --locked --package employee-api
+COPY fixtures/employee_data.py fixtures/
 
 FROM build AS production-deps
 RUN uv sync --locked --package employee-api --no-dev --no-editable
