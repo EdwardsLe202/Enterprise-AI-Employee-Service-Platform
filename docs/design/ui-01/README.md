@@ -6,7 +6,9 @@ Two separate sessions share the same product. An needs to know **when to arrive,
 
 ## Try the wireframes
 
-From the repository root on macOS, run `open docs/design/ui-01/index.html`. On other platforms open [index.html](index.html) in a browser from a local checkout. Keep the adjacent CSS, JavaScript, SVG and font files together. No server, Docker stack or network connection is required.
+Open [compare.html](compare.html) locally to compare the two themes at 360 or 1440 pixels. Choose an image to try that screen in the selected theme. The sun or moon button switches themes without clearing form input. The prototype starts in light mode unless opened with `?theme=dark`.
+
+From the repository root on macOS, run `open docs/design/ui-01/index.html`. On other platforms open [index.html](index.html) in a browser from a local checkout. Keep the adjacent CSS, JavaScript, SVG, WebP, screenshot and font files together. No server, Docker stack or network connection is required.
 
 - Choose **Send verification code**, use the sample code button, then verify. On the schedule, try the first suggested question and open either citation.
 - Use the selector at the bottom of the page to jump to an error or switch to IT. The circular arrow restarts the walkthrough. These controls belong to the prototype only. Loading a scene directly starts a new fixture.
@@ -20,7 +22,9 @@ The schedule follows the [plan 01 fixture](../../../fixtures/README.md). Questio
 
 The [Taste Skill workspace guide](https://github.com/Leonxlnx/taste-skill/blob/033b4aa63209158a6a8dd90c8a20bc2e782efbca/skills/taste-skill/subskills/workspace/SKILL.md) informed the layout. An sees the arrival time first, with the location and manager directly below it. Suggestions sit beside the schedule on a wide screen and follow the task on a phone. IT can compare the reservation with the two inputs side by side or read it immediately above them.
 
-The [reception illustration](campus.svg) connects the invitation with the first appointment. On narrow screens the schedule gives that space to the time and place. The preview uses the portal's Be Vietnam Pro typeface. The local Latin and Vietnamese subsets come from `@fontsource/be-vietnam-pro` and include the [SIL Open Font License](fonts/OFL.txt).
+The two visual studies draw on the [XIAS design library](https://github.com/plugin87/ux-ui-agent-skills/tree/615d3196cb8d69641df11424bf77111712619dfb/design-systems). The light study uses Attio's charcoal actions, cool borders and restrained shadows. The dark study uses Mercury's indigo surfaces, lighter headings and rounded controls. The scenes share [one set of color roles](themes.css). The original [morning](dawn.webp) and [evening](dusk.webp) landscapes link the invitation to the first appointment.
+
+The preview uses the portal's Be Vietnam Pro typeface. The local Latin and Vietnamese subsets come from `@fontsource/be-vietnam-pro` and include the [SIL Open Font License](fonts/OFL.txt).
 
 ## An opens an invitation
 

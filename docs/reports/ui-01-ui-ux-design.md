@@ -6,12 +6,14 @@
 
 Open `docs/design/ui-01/index.html` locally. Use the scenario selector at the bottom to reproduce the cases below. The prototype supports 13 starting states. Entering an IT scene starts a separate session. The welcome time and the later laptop reservation serve different purposes.
 
-A browser walkthrough with synthetic data ran in Chromium 151 at **360 × 800**, **768 × 900** and **1440 × 900** CSS pixels. All starting states fit the page width. The walkthrough checked the interactions below at all three sizes. No external requests or JavaScript errors were observed. Full-page captures include content below the fold.
+A browser walkthrough with synthetic data ran in both themes in Chromium 151 at **360 × 800**, **768 × 900** and **1440 × 900** CSS pixels. All starting states fit the page width. The walkthrough checked the interactions below at all three sizes. No external requests or JavaScript errors were observed. Full-page captures include content below the fold.
 
 ## Responsive review
 
-- The [Taste Skill browser check](https://github.com/Leonxlnx/taste-skill/blob/033b4aa63209158a6a8dd90c8a20bc2e782efbca/skills/taste-skill/scripts/look.mjs) inspected the invitation at 320, 390, 768, 1024 and 1440 px. The 11-step interaction passed at 390 and 1440 px. It covered sample code entry, expired invitation guidance, the HR dialog and focus restoration after Escape.
-- A separate Chromium pass checked all 13 starting states at 16 widths from 320 to 1280 px with reduced motion. The 320 px case used 120% root text size. No horizontal overflow was detected in the 208 checks. The final pass followed adjustments to the tablet illustration crop and the narrow navigation labels.
+- Chromium checked 13 starting states in both themes at 16 widths from 320 to 1280 px with reduced motion. The 320 px case used 120% root text size. No horizontal overflow was detected in the 416 checks.
+- Switching themes twice during code entry retained the leading zero. The [comparison page](../design/ui-01/compare.html) loaded all 20 images and linked to the corresponding scenes at both device sizes.
+- [XIAS](https://github.com/plugin87/ux-ui-agent-skills/tree/615d3196cb8d69641df11424bf77111712619dfb/scripts) checked the invitation, verification, schedule, Q&A and IT list in both themes. The rendered text and interactive contrast checks passed for the sampled screens, including default, hover and focus states. The color validator flagged the decorative borders in both themes as low contrast. The essential field borders passed. The measurements do not cover every pixel of the landscape images.
+- The prototype uses short hover and press transitions only when reduced motion is off. Device checks and confirmation remain separate steps.
 
 ## An's first day
 

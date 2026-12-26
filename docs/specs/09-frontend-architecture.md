@@ -12,7 +12,7 @@ Follow [An from invitation to Q&A](../design/ui-01/README.md#an-opens-an-invitat
 
 ### Wireframes by viewport
 
-[Open the local prototype](../design/ui-01/README.md#try-the-wireframes) to try the interactions. Select a screenshot to inspect the full size. Use the selector at the bottom of the prototype to switch scenarios.
+[Open the local prototype](../design/ui-01/README.md#try-the-wireframes) to try the interactions. Use the [theme comparison](../design/ui-01/compare.html) from a local checkout to see both styles. The screenshots below show the light theme. Use the selector at the bottom of the prototype to switch scenarios.
 
 | Screen and design intent | 360 px | 1440 px |
 |---|---|---|
