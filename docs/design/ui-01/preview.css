@@ -104,6 +104,7 @@ body:has(.auth) .bar, .auth { width: min(1320px, 100% - 80px); }
   .container, body:has(.auth) .bar, .auth { width: calc(100% - 48px); }
   .bar { gap: 1rem; }
   .entry { grid-template-columns: 42% 1fr; gap: 32px; }
+  .art img { object-position: 72% center; }
   .entry article { width: 100%; }
 }
 @media (max-width: 700px) {
@@ -227,6 +228,14 @@ nav [aria-current]::after {
 }
 @media (max-width: 560px) {
   .appointment { background: #0b483e; }
+}
+
+@media (max-width: 350px) {
+  .brand { font-size: .9rem; }
+  #tools .icon, nav .icon, .update .icon { display: none; }
+  nav button { padding-inline: .2rem; }
+  .update { gap: 0; }
+  .update small { font-size: .75rem; }
 }
 
 /* I1–I4 · keep each reservation in the same order across breakpoints. */
