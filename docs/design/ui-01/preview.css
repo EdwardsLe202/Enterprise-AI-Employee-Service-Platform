@@ -229,20 +229,44 @@ nav [aria-current]::after {
   .appointment { background: #0b483e; }
 }
 
-/* I1–I4 · the reservation remains visible while IT checks the actual asset. */
-.page-title .kicker { margin-bottom: .4rem; }
+/* I1–I4 · keep each reservation in the same order across breakpoints. */
+.desk, .check-device { background: white; border: 1px solid var(--faint); border-radius: 18px; }
+.scope { padding: 22px 28px; gap: .75rem; }
+.scope p { font-size: .94rem; }
 .bookings { padding: 0; margin: 0; list-style: none; }
-.bookings li {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 148px;
-  gap: 18px; align-items: center; padding: 22px 0; border-top: 1px solid var(--faint);
+.booking-row {
+  display: grid; grid-template-columns: .8fr 1.15fr 1fr 1fr 1.2fr 116px;
+  gap: 16px; align-items: center; padding: 23px 28px; border-top: 1px solid var(--faint);
+  font-variant-numeric: tabular-nums;
 }
-.bookings h3 { margin-top: 4px; }
-.bookings strong { color: var(--teal); }
-.facts { display: grid; grid-template-columns: auto 1fr; gap: .8rem; }
-.facts dd { font-weight: 600; text-align: right; }
+.headings { background: #f2f6f3; color: var(--muted); font-size: .9rem; padding-block: 14px; }
+.done { color: var(--teal); font-size: .875rem; }
+.check-device { display: grid; grid-template-columns: 4fr 5fr; align-items: start; padding: 32px; gap: 5%; }
+.reservation { padding: 28px; border-radius: 14px; background: #e9f3ed; }
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.15rem; align-items: baseline;
+  border-top: 1px solid #cdded3; padding-top: 24px; margin-top: 24px; }
+.facts dd { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+#match { padding: 28px 5% 0 0; }
+#match p { font-size: .94rem; }
 #match input[type=checkbox] { margin: 0; width: 20px; height: 20px; accent-color: var(--teal); flex: none; }
-@media (max-width: 700px) {
-  .bookings li { grid-template-columns: 1fr 1fr; gap: 14px; }
-  .bookings li > :last-child { grid-column: 1 / -1; }
-  .columns:has(#match) > section { grid-row: 1; }
+#match label.row { min-height: 44px; cursor: pointer; }
+#match button + button { margin-top: -.5rem; }
+dialog p:has(+ .effect) { color: var(--ink); margin-bottom: .75rem; }
+.effect { font-size: .93rem; }
+@media (min-width: 861px) {
+  .booking-row small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .booking-row:focus-within, .bookings li:hover { background: #f9fcfa; }
+  .bookings li:last-child { border-radius: 0 0 18px 18px; }
+}
+@media (max-width: 860px) {
+  .scope { padding: 20px; background: #e9f3ed; border-radius: 17px 17px 0 0; }
+  .bookings li { grid-template-columns: 1fr 1fr; padding: 20px; gap: 16px 10px; }
+  .booking-row small { display: block; margin-bottom: 4px; }
+  .headings { display: none; }
+  .bookings .pending { margin: 0; }
+  .done { grid-column: 1 / -1; min-height: 44px; }
+  .check-device { grid-template-columns: 1fr; padding: 0; gap: 22px; border: none; background: none; }
+  .reservation { padding: 20px; }
+  .facts { gap: .55rem; padding-top: 14px; margin-top: 14px; }
+  #match { padding: 0; }
 }
