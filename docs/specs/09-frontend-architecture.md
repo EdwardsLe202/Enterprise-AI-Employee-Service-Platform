@@ -42,6 +42,14 @@ Follow [An from invitation to Q&A](../design/ui-01/README.md#an-opens-an-invitat
 
 The [verification report](../reports/ui-02-design-system.md) includes screenshots and keyboard checks for both themes.
 
+## UI-03 · Component boundaries
+
+The [portal configuration](../../apps/portal/components.json) uses the [manual shadcn/ui setup](https://ui.shadcn.com/docs/installation/manual) with Tailwind 4 and the existing portal palette. The local button, label, input and card in `src/components/ui` use native elements or Radix. Keep their visible names, focus indicators and control sizes when adding variants. Add dialogs and tables when a workflow needs them.
+
+Use `CodeForm` for six-digit input. The caller supplies the instructions, action label and asynchronous verification callback. The form keeps leading zeros, associates errors with the field and guards pending submissions. Session creation, expiry rules and navigation belong to the feature. Pass either an appointment or a feedback state to `ScheduleCard`. Only recoverable errors accept a retry callback.
+
+See the [component test report](../reports/ui-03-ui-component-library.md).
+
 ## Web application structure
 
 ```text
