@@ -28,6 +28,20 @@ Follow [An from invitation to Q&A](../design/ui-01/README.md#an-opens-an-invitat
 
 **Test scenarios.** Include expired invitations, retries, empty and unavailable schedules, lost citation access, swapped asset tags, stale reservations and duplicate confirmation. The [walkthrough report](../reports/ui-01-ui-ux-design.md) records the steps and separates prototype observations from server checks planned for integration.
 
+## UI-02 · Design system
+
+[Shared CSS](../../apps/portal/src/app/globals.css) defines the portal's visual conventions. Tailwind CSS 4 reads the same variables through `@theme inline`. Light is the default. The theme control sets `data-theme="dark"` on the document root for the current page. Keep roles independent of employee permissions.
+
+| Use | Convention |
+|---|---|
+| Page and panels | Use `bg-page`, `bg-surface` and `bg-raised` with `text-ink` or `text-muted`. Use `border-line` for decorative dividers and `border-field` for essential control outlines. |
+| Type | The Vietnamese document loads the Latin and Vietnamese subsets of Be Vietnam Pro at weights 400 and 600. Use `text-heading` for the page title, `text-body` for prose, `text-label` for controls and `text-caption` for secondary information. Allow wrapping and preserve the space above diacritics. |
+| Spacing | The base step is 0.25rem. Use `gap-2` inside controls, `gap-3` or `gap-4` for related content and `px-gutter` for responsive page edges. Let controls wrap or stack on narrow screens. |
+| Actions | Buttons have a minimum target of 2.75rem in each dimension. Pair `bg-action` and `hover:bg-action-hover` with `text-on-action`. Keep the visible focus outline. When using `aria-disabled` to preserve focus, block activation in the handler. |
+| Status | Pair `text-info`, `text-success`, `text-warning` and `text-error` with distinct symbols and Vietnamese messages. Announce updates through a status region. Limit nonessential animation to `motion-safe`. |
+
+The [verification report](../reports/ui-02-design-system.md) includes screenshots and keyboard checks for both themes.
+
 ## Web application structure
 
 ```text
