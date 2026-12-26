@@ -1,9 +1,12 @@
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.exceptions import RequestValidationError
 
 from app.core.config import load_settings
 from app.health import router
+from app.modules.auth.router import invalid_payload, private_requests
+from app.modules.auth.router import router as auth_router
 
 
 @asynccontextmanager
@@ -14,3 +17,6 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Employee API", lifespan=lifespan)
 app.include_router(router)
+app.middleware("http")(private_requests)
+app.add_exception_handler(RequestValidationError, invalid_payload)
+app.include_router(auth_router)

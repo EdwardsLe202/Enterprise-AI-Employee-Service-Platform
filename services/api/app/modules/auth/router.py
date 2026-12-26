@@ -1,0 +1,198 @@
+import hmac
+from datetime import date, datetime
+from uuid import uuid4
+from zoneinfo import ZoneInfo
+
+import psycopg
+from fastapi import APIRouter, BackgroundTasks, Request, Response
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from psycopg.rows import dict_row
+from pydantic import BaseModel, ConfigDict, Field
+
+from app.db.session import connect
+from app.modules.auth.invitations import audit, challenge
+from app.modules.auth.sessions import Unauthorized, authenticated, profile, verify
+from app.modules.onboarding.schedule import schedule_in_scope
+
+router = APIRouter(prefix="/api/v1")
+COOKIE = "portal_session"
+
+
+def failure(request: Request, status: int, kind: str, message: str):
+    return JSONResponse(
+        {"error": {"type": kind, "message": message, "request_id": str(request.state.request_id)}},
+        status_code=status,
+    )
+
+
+async def invalid_payload(request: Request, exc: RequestValidationError):
+    # FastAPI validation details include input values. Never echo a code or token.
+    return failure(request, 422, "invalid_request", "Vui lòng kiểm tra thông tin đã nhập.")
+
+
+async def private_requests(request: Request, call_next):
+    if not request.url.path.startswith("/api/v1/"):
+        return await call_next(request)
+    request.state.request_id = uuid4()
+    settings = request.app.state.settings
+    try:
+        if request.method != "GET" and request.headers.get("origin") != settings.portal_origin:
+            response = failure(request, 403, "invalid_origin", "Yêu cầu không hợp lệ.")
+        elif (
+            any(
+                key != "date" or request.url.path != "/api/v1/me/schedule"
+                for key in request.query_params
+            )
+            or len(request.query_params.getlist("date")) > 1
+        ):
+            response = failure(request, 400, "invalid_query", "Tham số không hợp lệ.")
+        else:
+            response = await call_next(request)
+    except Unauthorized:
+        response = failure(request, 401, "unauthorized", "Vui lòng mở lại thư mời để đăng nhập.")
+    except (psycopg.Error, OSError):
+        response = failure(request, 503, "unavailable", "Hệ thống tạm gián đoạn. Vui lòng thử lại.")
+    response.headers["Cache-Control"] = "no-store"
+    response.headers["X-Request-ID"] = str(request.state.request_id)
+    return response
+
+
+class Challenge(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    token: str = Field(max_length=512)
+
+
+class Verification(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    challenge_id: str = Field(max_length=512)
+    otp: str = Field(pattern=r"^[0-9]{6}$")
+
+
+@router.post("/auth/invitations/challenge", status_code=202)
+async def send(payload: Challenge, request: Request, background: BackgroundTasks):
+    settings = request.app.state.settings
+    async with await connect(settings) as conn:
+        challenge_id = await challenge(
+            conn, settings, payload.token, request.state.request_id, background
+        )
+    return {"challenge_id": challenge_id, "message": "Vui lòng kiểm tra email của bạn."}
+
+
+@router.post("/auth/invitations/verify")
+async def sign_in(payload: Verification, request: Request, response: Response):
+    settings = request.app.state.settings
+    async with await connect(settings) as conn:
+        token = await verify(
+            conn, settings, payload.challenge_id, payload.otp, request.state.request_id
+        )
+        if not token:
+            return failure(
+                request,
+                401,
+                "invalid_code",
+                "Mã không hợp lệ hoặc đã hết hạn. Liên hệ Nhân sự để nhận thư mời mới.",
+            )
+        async with authenticated(conn, settings, token) as identity:
+            response.set_cookie(
+                COOKIE,
+                token,
+                secure=True,
+                httponly=True,
+                samesite="lax",
+                max_age=settings.session_ttl_seconds,
+            )
+            return profile(identity)
+
+
+@router.get("/me")
+async def me(request: Request):
+    settings = request.app.state.settings
+    async with (
+        await connect(settings) as conn,
+        authenticated(conn, settings, request.cookies.get(COOKIE, "")) as identity,
+    ):
+        return profile(identity)
+
+
+@router.delete("/auth/session", status_code=204)
+async def sign_out(request: Request):
+    settings = request.app.state.settings
+    async with (
+        await connect(settings) as conn,
+        authenticated(conn, settings, request.cookies.get(COOKIE, "")) as identity,
+    ):
+        csrf = request.headers.get("x-csrf-token", "")
+        if not csrf.isascii() or not hmac.compare_digest(csrf, identity["csrf_token"]):
+            return failure(request, 403, "invalid_csrf", "Vui lòng tải lại trang.")
+        await conn.execute(
+            "UPDATE sessions SET revoked_at=now() WHERE tenant_id=%s AND id=%s",
+            (identity["tenant_id"], identity["id"]),
+        )
+        await audit(
+            conn,
+            identity["tenant_id"],
+            identity["invitation_id"],
+            "sign_out",
+            request.state.request_id,
+            actor=identity["employee_id"],
+        )
+    response = Response(status_code=204)
+    response.delete_cookie(COOKIE, secure=True, httponly=True, samesite="lax")
+    return response
+
+
+@router.get("/me/schedule")
+async def schedule(request: Request, date: date | None = None):
+    settings = request.app.state.settings
+    async with (
+        await connect(settings) as conn,
+        authenticated(conn, settings, request.cookies.get(COOKIE, "")) as identity,
+    ):
+        day = date or identity["today"]
+        if day.year in (1, 9999):
+            return failure(request, 422, "invalid_date", "Ngày không hợp lệ.")
+        data = await schedule_in_scope(
+            conn, tenant_id=identity["tenant_id"], actor_id=identity["employee_id"], day=day
+        )
+        if not data:
+            raise Unauthorized
+        zone = ZoneInfo(identity["timezone"])
+        manager = next((a.manager for a in data.appointments if a.kind == "WELCOME"), None)
+        return {
+            "date": day,
+            "timezone": identity["timezone"],
+            "as_of_at": datetime.now(zone),
+            "manager": {"display_name": manager} if manager else None,
+            "bookings": [],
+            "appointments": [
+                {
+                    "id": a.id,
+                    "kind": a.kind,
+                    "starts_at": a.starts_at.astimezone(zone),
+                    "ends_at": a.ends_at.astimezone(zone),
+                    "location": a.location,
+                    "version": a.version,
+                    "manager": a.manager,
+                }
+                for a in data.appointments
+            ],
+        }
+
+
+@router.get("/me/tasks")
+async def tasks(request: Request):
+    settings = request.app.state.settings
+    async with (
+        await connect(settings) as conn,
+        authenticated(conn, settings, request.cookies.get(COOKIE, "")) as identity,
+        conn.cursor(row_factory=dict_row) as cur,
+    ):
+        await cur.execute(
+            """
+                SELECT id,label,responsible_role,due_at,completed_at FROM onboarding_tasks
+                WHERE tenant_id=%s AND employee_id=%s ORDER BY due_at,id
+            """,
+            (identity["tenant_id"], identity["employee_id"]),
+        )
+        return {"tasks": await cur.fetchall()}
