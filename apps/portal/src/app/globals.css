@@ -1,113 +1,112 @@
+@import "tailwindcss";
+
 :root {
-  --ink: #122e35;
-  --muted: #50656c;
-  --line: #deebe8;
-  --brand: #006c60;
+  color-scheme: light;
+  --page: #fafafb;
+  --surface: #ffffff;
+  --raised: #f3f4f6;
+  --ink: #1c1d1f;
+  --muted: #505967;
+  --line: #e2e5ea;
+  --field: #818995;
+  --focus: #245bc2;
+  --action: #202124;
+  --action-hover: #383c43;
+  --on-action: #ffffff;
+  --info: #245bc2;
+  --success: #11634a;
+  --warning: #89500a;
+  --error: #b12827;
+  --panel-radius: 1.25rem;
+  --control-radius: .625rem;
+  --panel-shadow: 0 1px 4px #1422430a, 0 8px 24px #14224312, 0 30px 80px #14224324;
+  --heading-weight: 600;
 }
 
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(ellipse at 65% 30%, #e3f5ee, transparent 60%), #f4f8f8;
-  color: var(--ink);
-  font: 400 1rem/1.65 "Be Vietnam Pro", sans-serif;
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #171721;
+  --surface: #1e1e2a;
+  --raised: #2a2a39;
+  --ink: #ededf3;
+  --muted: #c3c3cc;
+  --line: #363644;
+  --field: #88899e;
+  --focus: #acbaff;
+  --action: #475bd1;
+  --action-hover: #3a4ebb;
+  --info: #b4bfff;
+  --success: #8ee0c2;
+  --warning: #ffd399;
+  --error: #ffb4a8;
+  --panel-radius: 1.5rem;
+  --control-radius: 100vmax;
+  --panel-shadow: none;
+  --heading-weight: 400;
 }
 
-main {
-  width: min(49rem, 100% - 2rem);
-  padding: 2rem 0 5rem;
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-focus: var(--focus);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+  --color-info: var(--info);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --radius-panel: var(--panel-radius);
+  --radius-control: var(--control-radius);
+  --shadow-panel: var(--panel-shadow);
 }
 
-header, footer, .summary, .timestamp, button {
-  display: flex;
-  align-items: center;
-  gap: .6rem;
+@theme {
+  --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
+  --spacing: .25rem;
+  --spacing-control: 2.75rem;
+  --spacing-gutter: min(4.5vw, 2.5rem);
+  --text-heading: clamp(1.625rem, 4vw, 2rem);
+  --text-heading--line-height: 1.3;
+  --text-heading--letter-spacing: -.035em;
+  --text-body: 1rem;
+  --text-body--line-height: 1.625;
+  --text-label: .9375rem;
+  --text-label--line-height: 1.5;
+  --text-label--font-weight: 600;
+  --text-caption: .875rem;
+  --text-caption--line-height: 1.5;
 }
 
-header {
-  margin: 0 0 1.5rem .25rem;
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: -.04em;
-}
+@layer base {
+  body {
+    overflow-wrap: anywhere;
+  }
 
-section {
-  --state: #007c61;
-  --inset: clamp(1.25rem, 5vw, 3.25rem);
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 1.5rem;
-  box-shadow: 0 22px 65px #23473d0d, 0 3px 8px #23473d05;
-  padding: 0 var(--inset);
-}
+  h1 {
+    @apply text-heading;
+    font-weight: var(--heading-weight);
+    text-wrap: balance;
+  }
 
-[data-status="unavailable"] { --state: #9b5500; }
-[data-status="unreachable"] { --state: #bc3c31; }
-[data-status="checking"] { --state: #466772; }
+  h2 { @apply text-xl font-semibold; }
+  label { @apply text-label; }
+  small { @apply text-caption; }
 
-.summary, footer { justify-content: space-between; }
-.summary { padding: 2.75rem 0; gap: 1.25rem; }
-.graphic {
-  color: var(--state);
-  width: 32%;
-  flex: none;
-  background: radial-gradient(#d3e8e3 1px, transparent 1.3px) center / 14px 14px;
-}
+  :focus-visible {
+    outline: .1875rem solid var(--focus);
+    outline-offset: .25rem;
+  }
 
-p { margin: 0; max-width: 24rem; color: var(--muted); }
-.label {
-  color: var(--state);
-  font-size: .78rem;
-  font-weight: 600;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-}
+  button {
+    @apply inline-flex min-h-control min-w-control items-center justify-center gap-2 rounded-control text-label;
+    cursor: pointer;
+  }
 
-h1 {
-  margin: .75rem 0;
-  font-size: clamp(1.65rem, 4.6vw, 2.5rem);
-  letter-spacing: -.05em;
-  line-height: 1.25;
-}
-
-footer { border-top: 1px solid var(--line); padding: 1.5rem 0; }
-footer svg {
-  width: 1.2rem;
-  flex: none;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.timestamp { font-size: .875rem; color: var(--muted); }
-time { font-weight: 600; font-variant-numeric: tabular-nums; }
-button {
-  font: inherit;
-  font-weight: 600;
-  background: var(--brand);
-  color: white;
-  border: 0;
-  border-radius: .75rem;
-  padding: .65rem 1.4rem;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-button:hover { background: #005447; }
-button:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; }
-button:disabled { opacity: .7; cursor: wait; }
-
-@media (max-width: 40rem) {
-  main { padding: 1.5rem 0; }
-  header { justify-content: center; }
-  .summary { flex-direction: column-reverse; padding: 1.75rem 0; text-align: center; }
-  .graphic { width: min(10rem, 65%); }
-  footer { flex-direction: column; gap: 1.25rem; }
-  button { justify-content: center; width: 100%; }
+  button:disabled, button[aria-disabled="true"] { cursor: wait; }
 }
