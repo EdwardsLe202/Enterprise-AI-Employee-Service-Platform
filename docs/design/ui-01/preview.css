@@ -127,83 +127,106 @@ body:has(.auth) .bar, .auth { width: min(1320px, 100% - 80px); }
   .review select { flex: 1; width: 0; }
   dialog { padding: 21px; }
 }
+
 /* A3 and A4 · keep reading order independent of the number of columns. */
-nav button { color: var(--muted); }
-nav [aria-current], .badge { color: var(--teal); background: var(--mint); }
-.avatar, .badge { display: inline-grid; place-items: center; border-radius: 50%;
-  width: 38px; height: 38px; flex: none; }
-.avatar { background: #ffead3; color: #88491f; font-weight: 650; }
-.page-title { margin-bottom: 26px; }
-.page-title p { margin-top: 6px; font-size: 1.05rem; }
-.columns { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
-  gap: 24px; align-items: start; }
-.columns > div.stack { gap: 22px; }
-.meeting {
-  padding: 34px;
-  background: url(campus.svg) right 4% bottom 18% / 43% auto no-repeat,
-    linear-gradient(110deg, #e0f5ed 50%, #eef5db);
-  border-color: #cee8de; gap: 1.3rem;
+nav { gap: .4rem; align-self: stretch; }
+nav button { color: var(--muted); position: relative; }
+nav [aria-current] { color: var(--teal); }
+nav [aria-current]::after {
+  content: ""; position: absolute; bottom: -18px; height: 3px; background: currentColor;
+  inset-inline: .75rem; border-radius: 3px 3px 0 0;
 }
-.meeting .row { gap: .85rem; }
-.meeting .badge { background: #ffffffbf; width: 44px; height: 44px; }
-.meeting h3 { margin-top: 3px; }
-.time { font-size: clamp(2.1rem, 3.4vw, 3.15rem); line-height: 1.18;
-  font-weight: 680; letter-spacing: -.05em; color: #084e47; margin-bottom: .45rem; }
-.pill { display: inline-flex; border-radius: 12px; padding: 4px 11px;
-  background: #fff2db; font-size: .83rem; color: #855011; font-weight: 600; }
-.task { padding-top: 16px; border-top: 1px solid var(--faint); gap: 12px; }
-.task p { font-size: .93rem; }
-.update { margin-top: -12px; }
-.update button { padding-inline: .25rem; font-size: .9rem; }
-.prompts { gap: 0; }
-.prompts .row { margin-bottom: 12px; }
-.suggestion { text-align: left; padding: 16px 0; justify-content: space-between;
-  color: var(--ink); letter-spacing: -.01em; line-height: 1.55; font-weight: 500; }
-.suggestion + .suggestion { border-top: 1px solid var(--faint); border-radius: 0; }
-.suggestion:hover { color: var(--teal); background: white; text-decoration: underline; }
-.suggestion .icon { color: var(--teal); }
-.support { gap: 12px; }
-.support button { justify-self: start; }
+.avatar, .badge { display: inline-grid; place-items: center; border-radius: 50%;
+  width: 38px; height: 38px; flex: none; color: var(--teal); background: var(--mint); font-weight: 600; }
+.page-title { margin-bottom: 28px; }
+.update { gap: 1rem; flex-wrap: wrap; }
+.update button { font-size: .9rem; padding-inline: .25rem; }
+.columns { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 48px); align-items: start; }
+.columns > div.stack { gap: 32px; }
+.meeting { padding: 0; overflow: hidden; box-shadow: 0 5px 12px #0e342807; }
+.appointment {
+  background: linear-gradient(90deg, #0b483e 52%, transparent 69%),
+    url(campus.svg) right 58% / 49% auto no-repeat, #0b483e;
+  color: white; padding: 36px; font-size: 1.03rem;
+}
+.appointment h2 { font-size: 1rem; letter-spacing: normal; color: #c6f2db; }
+.time { font-size: clamp(2.1rem, 3.9vw, 3.45rem); line-height: 1.2;
+  font-weight: 600; letter-spacing: -.045em; margin-block: 1.3rem .5rem; }
+.details { display: grid; grid-template-columns: 1fr 1fr; padding: 28px 34px; gap: 18px; }
+.details .row { align-items: start; }
+.details .icon, .task .icon, h2 .icon { color: var(--teal); width: 22px; height: 22px; }
+.appointment .icon { color: inherit; }
+.details h3 { margin-block: 4px; font-size: 1.15rem; }
+.details p, .task p { font-size: .92rem; }
+.task { padding: 20px 4px; margin-top: 16px; border-block: 1px solid var(--faint); gap: 12px; }
+.task .row { gap: 1.15rem; }
+.task p { margin-top: 3px; }
+.pending { font-size: .875rem; color: #805016; }
+.pending::before { content: ""; display: inline-block; border-radius: 50%; width: 8px;
+  height: 8px; background: #de872f; margin: 0 .55rem .1rem 0; }
+.prompts { gap: 0; padding: 26px 26px 10px; background: #e9f3ed; border-radius: 18px; }
+.prompts h2 { margin-bottom: 10px; }
+.suggestion {
+  font-size: .96rem; font-weight: 400; text-align: left; padding: 18px 0;
+  justify-content: space-between; color: var(--ink); line-height: 1.6; border-radius: 0;
+}
+.suggestion + .suggestion { border-top: 1px solid #cdded3; }
+.suggestion:hover { color: var(--teal); background: transparent; text-decoration: underline; }
+.suggestion .icon { width: 17px; color: var(--teal); }
+.support { gap: 12px; padding-inline: 26px; }
+.support p { font-size: .95rem; }
+.support button { justify-self: start; margin-top: .5rem; font-size: .92rem; }
 .bubble { padding: 14px 20px; border-radius: 18px 18px 4px 18px;
-  background: var(--teal); color: white; justify-self: end; max-width: 88%; overflow-wrap: anywhere; }
-.answer { display: grid; justify-items: start; gap: 6px; }
-.answer p { color: var(--ink); }
+  background: #124e44; color: white; justify-self: end; max-width: 88%; overflow-wrap: anywhere; }
+.conversation h2 { font-size: 1rem; letter-spacing: 0; color: var(--teal); margin-top: 6px; }
+.answer { display: grid; justify-items: start; gap: 8px; margin-left: 33px; }
+.answer p { color: var(--ink); line-height: 1.7; max-width: 59ch; text-wrap: pretty; }
 .answer + .answer { border-top: 1px solid var(--faint); padding-top: 18px; }
-.cite { font-size: .9rem; padding: .5rem .75rem; text-align: left; background: #edf6f3; }
-.cite:hover { background: #d9f0e8; }
-.composer { display: flex; padding: 7px; border: 1px solid #a5beba; border-radius: 16px;
-  margin-top: 12px; align-items: end; }
+.cite { font-size: .89rem; padding: .5rem .75rem; text-align: left; border: 1px solid #ceded4; background: white; }
+.cite:hover { background: var(--mint); }
+.composer { display: flex; padding: 8px; border: 1px solid #8ca69a; border-radius: 17px;
+  margin-top: 14px; align-items: end; background: white; box-shadow: 0 5px 12px #0e342809; }
 .composer textarea { background: transparent; padding: .6rem; margin: 0; border: 0; resize: vertical; }
 .composer button { width: 44px; flex: none; height: 44px; }
 .composer .icon { transform: rotate(-90deg); }
-@media (max-width: 1000px) {
-  .columns { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; }
-  .meeting { background-size: 33% auto, cover; padding: 24px; }
-  .bar { gap: 1rem; }
+@media (max-width: 1100px) {
+  .columns { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 24px; }
+  .appointment, .details { padding: 24px; }
+  .details h3 { font-size: 1rem; }
+  .prompts { padding: 22px 20px 6px; }
+  .support { padding-inline: 6px; }
 }
-@media (max-width: 850px) {
+@media (max-width: 900px) {
   .columns { grid-template-columns: minmax(0, 1fr); }
-  .meeting { background-size: 40% auto, cover; }
   nav { gap: 0; }
   #tools .avatar { display: none; }
+  .time { font-size: 2.6rem; }
 }
 @media (max-width: 700px) {
   nav:not(:empty) { order: 1; flex: 0 0 100%; margin-top: 6px; }
+  .bar:has(nav:not(:empty)) { padding-top: 8px; }
   nav button { flex: 1; font-size: .92rem; }
+  nav [aria-current]::after { bottom: 0; inset-inline: 1rem; }
   .page-title { margin-bottom: 16px; }
-  .page-title p { font-size: .96rem; }
-  .columns > div.stack { gap: 16px; }
-  .meeting { background: linear-gradient(110deg, #def5ec, #f0f5da); padding: 20px; gap: 14px; }
-  .meeting .kicker { font-size: .73rem; letter-spacing: .06em; gap: .5rem; }
-  .time { font-size: 2.2rem; margin: 0; }
-  .meeting h3 { font-size: 1rem; }
-  .meeting .badge { width: 38px; height: 38px; }
-  .update { margin-top: -9px; }
-  .update small, .update button { font-size: .82rem; }
+  .columns > div.stack { gap: 24px; }
+  .appointment { font-size: .93rem; padding: 22px 18px; }
+  .appointment h2 { font-size: .93rem; }
+  .time { font-size: clamp(1.8rem, 8.75vw, 2.4rem); margin-block: 1rem .35rem; }
+  .details { grid-template-columns: 1fr; padding: 20px; gap: 16px; }
+  .details h3 { margin-block: 3px; }
+  .details .row { gap: 14px; }
+  .task { padding-block: 16px; }
+  .pending { margin-left: calc(22px + 1.15rem); }
+  .update { gap: .25rem; justify-content: space-between; flex: 1 1 100%; }
+  .update small, .update button { font-size: .8rem; }
   .update .icon { width: 16px; }
   .bubble { max-width: 94%; padding: 12px 14px; }
   .cite { font-size: .85rem; padding-inline: .55rem; }
-  .conversation { padding: 16px; gap: 12px; }
+  .answer { margin-left: 0; }
+}
+@media (max-width: 560px) {
+  .appointment { background: #0b483e; }
 }
 
 /* I1–I4 · the reservation remains visible while IT checks the actual asset. */

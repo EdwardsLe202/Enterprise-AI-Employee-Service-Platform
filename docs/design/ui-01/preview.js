@@ -5,6 +5,7 @@ const modal = document.querySelector("dialog");
 const paths = {
   mail: "M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 6l9 7 9-7",
   help: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3h.01",
+  next: "m9 6 6 6-6 6",
   arrow: "M4 12h16m-6-6 6 6-6 6",
   back: "M20 12H4m6-6-6 6 6 6",
   redo: "M21 11a9 9 0 1 0-2 7M21 4v7h-7",
@@ -17,7 +18,7 @@ const paths = {
   laptop: "M4 17V5h16v12M2 17h20l-1 3H3z",
   check: "M4 12l5 5L20 6",
   exit: "M10 3H4v18h6m-1-9h12m-5-5 5 5-5 5",
-  sparkle: "M10 3q1 9 9 9-8 1-9 10-1-9-9-10 8 0 9-9Zm9-2v6m-3-3h6",
+  headset: "M3 13v-2a9 9 0 0 1 18 0v5a5 5 0 0 1-5 5h-4M3 11h4v7H5q-2 0-2-2zM21 11h-4v7h3",
 };
 function icon(name) {
   return `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[name]}"/></svg>`;
@@ -131,11 +132,11 @@ function employeeHeader(current) {
     ${button("reset", icon("exit") + " Đăng xuất")}`;
 }
 
-function prompts() {
-  return `<section class="stack card prompts">
-    <div class="row"><span class="badge">${icon("sparkle")}</span><h2>Hỏi trợ lý</h2></div>
-    ${Object.entries(questions).map(([id, label]) =>
-      button(id, label + icon("arrow"), "suggestion")).join("")}
+function prompts(title, current) {
+  return `<section class="stack prompts">
+    <h2 class="row">${icon("chat")} ${title}</h2>
+    ${Object.entries(questions).filter(([id]) => id !== current).map(([id, label]) =>
+      button(id, label + icon("next"), "suggestion")).join("")}
   </section>`;
 }
 
@@ -143,21 +144,28 @@ function schedule(scene, notice) {
   employeeHeader("schedule");
   const ready = scene === "schedule";
   const empty = scene === "empty";
-  const meeting = `<section class="meeting card stack">
-      <div class="kicker row">${icon("calendar")} Lịch đón nhân viên mới</div>
-      <div class="time">09:00 – 09:30</div>
-      <div class="row"><span class="badge">${icon("pin")}</span>
-        <div><small>Địa điểm</small><h3>Sảnh lễ tân tầng 1</h3></div>
+  const meeting = `<section class="meeting card">
+      <div class="appointment">
+        <h2 class="row">${icon("calendar")} Lịch đón của bạn</h2>
+        <div class="time">09:00 – 09:30</div>
+        <div>Thứ Hai, 4 tháng 1 năm 2027</div>
       </div>
-      <div class="row"><span class="badge">${icon("person")}</span>
-        <div><small>Người đón bạn</small><h3>Chị Hà · Quản lý trực tiếp</h3></div>
+      <div class="details">
+        <div class="row">${icon("pin")}
+          <div><small>Địa điểm</small><h3>Sảnh lễ tân tầng 1</h3><p>Văn phòng Hà Nội</p></div>
+        </div>
+        <div class="row">${icon("person")}
+          <div><small>Người đón bạn</small><h3>Chị Hà</h3><p>Quản lý trực tiếp</p></div>
+        </div>
       </div>
     </section>
-    <section class="stack card">
-      <h2 class="row">${icon("list")} Việc trong ngày</h2>
+    <section class="tasks">
+      <h2>Việc trong ngày</h2>
       <div class="row between task">
-        <div><strong>Đón nhân viên mới</strong><p>Chị Hà phụ trách · 09:00</p></div>
-        <span class="pill">Chưa hoàn thành</span>
+        <div class="row">${icon("list")}
+          <div><strong>Đón nhân viên mới</strong><p>Chị Hà phụ trách · 09:00</p></div>
+        </div>
+        <span class="pending">Chưa hoàn thành</span>
       </div>
     </section>`;
   const recovery = `<section class="stack card">
@@ -170,24 +178,21 @@ function schedule(scene, notice) {
         ${button("hr", "Liên hệ Nhân sự")}
       </div>
     </section>`;
-  main.innerHTML = `<div class="page-title">
+  main.innerHTML = `<div class="page-title row between">
       <h1>Xin chào, An!</h1>
-      <p>Thứ Hai, 4 tháng 1 năm 2027 · Hà Nội</p>
+      ${ready ? `<div class="row update">
+        <small role="status">${notice || "Cập nhật lúc 20:00 · 03/01/2027"}</small>
+        ${button("refresh", icon("redo") + " Làm mới")}
+      </div>` : "<p>Thứ Hai, 4 tháng 1 năm 2027 · Hà Nội</p>"}
     </div>
     <div class="columns">
+      <div class="stack">${ready ? meeting : recovery}</div>
       <div class="stack">
-        ${ready ? meeting : recovery}
-        ${ready ? `<div class="row between update">
-          <small role="status">${notice || "Cập nhật lúc 20:00 · 03/01/2027"}</small>
-          ${button("refresh", icon("redo") + " Làm mới")}
-        </div>` : ""}
-      </div>
-      <div class="stack">
-        ${ready ? prompts() : ""}
-        <section class="stack card support">
-          <h2>Bạn cần hỗ trợ?</h2>
-          <p>Nếu lịch đón có sai sót, hãy báo cho phòng Nhân sự để được điều chỉnh.</p>
-          ${button("hr", icon("help") + " Liên hệ Nhân sự", "secondary")}
+        ${ready ? prompts("Hỏi trợ lý") : ""}
+        <section class="stack support">
+          <h2 class="row">${icon("headset")} Hỗ trợ từ Nhân sự</h2>
+          <p>Nếu lịch đón cần điều chỉnh, hãy báo cho phòng Nhân sự.</p>
+          ${button("hr", icon("mail") + " Liên hệ Nhân sự", "secondary")}
         </section>
       </div>
     </div>`;
@@ -225,20 +230,20 @@ function chat(scene, question = questions.both, intent = "both", removed = false
   </section>`;
   main.innerHTML = `<div class="page-title"><h1>Hỏi đáp</h1></div>
     <div class="columns">
-      <section class="card stack conversation">
+      <section class="stack conversation">
         <div class="bubble" dir="auto"></div>
-        <div class="row"><span class="badge">${icon("sparkle")}</span><strong>Trợ lý nhân viên</strong></div>
+        <h2 class="row">${icon("chat")} Trợ lý nhân viên</h2>
         <div role="status" class="stack">
           ${wantsTime ? time : ""}
           ${wantsGuide ? (scene === "missing" || removed ? missing : guide) : ""}
-          ${intent === "unknown" ? "<p>Bản mẫu chỉ hỗ trợ câu hỏi về lịch đón và nhận máy. Hãy chọn một câu hỏi gợi ý.</p>" : ""}
+          ${intent === "unknown" ? "<p>Bản mẫu chưa có câu trả lời này. Hãy thử “Ai đón mình?” hoặc chọn một câu hỏi gợi ý.</p>" : ""}
         </div>
         <form class="composer">
           <textarea aria-label="Câu hỏi" rows="1" placeholder="Hỏi về ngày đầu đi làm…" required></textarea>
           <button class="primary" aria-label="Gửi câu hỏi">${icon("arrow")}</button>
         </form>
       </section>
-      ${prompts()}
+      ${prompts("Câu hỏi gợi ý", intent)}
     </div>`;
   // Questions are local to this screen. Never insert user text as markup.
   main.querySelector(".bubble").textContent = question;
@@ -250,7 +255,8 @@ function chat(scene, question = questions.both, intent = "both", removed = false
     if (!message) return input.focus();
     const welcome = /đón|lịch|mấy giờ|giờ đến|đến lúc/i.test(message);
     const pickup = /máy|laptop|thiết bị/i.test(message);
-    chat(scene, message, welcome && pickup ? "both" : welcome ? "welcome" : pickup ? "pickup" : "unknown", removed);
+    const topic = welcome && pickup ? "both" : welcome ? "welcome" : pickup ? "pickup" : "unknown";
+    chat(scene, message, topic, removed);
     main.querySelector("textarea").focus();
   };
   input.onkeydown = event => {
