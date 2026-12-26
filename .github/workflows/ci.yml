@@ -22,7 +22,10 @@ jobs:
           echo "::add-mask::$password"
           app_password=$(openssl rand -hex 24)
           echo "::add-mask::$app_password"
-          sed -e "s/^POSTGRES_PASSWORD=$/POSTGRES_PASSWORD=$password/" \
+          auth_secret=$(openssl rand -hex 32)
+          echo "::add-mask::$auth_secret"
+          sed -e "s/^AUTH_SECRET=$/AUTH_SECRET=$auth_secret/" \
+              -e "s/^POSTGRES_PASSWORD=$/POSTGRES_PASSWORD=$password/" \
               -e "s/^APP_DB_PASSWORD=$/APP_DB_PASSWORD=$app_password/" .env.example > .env
       - run: make check
       - run: docker compose up --wait --wait-timeout 120

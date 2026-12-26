@@ -42,7 +42,7 @@ export function CodeForm({ onVerify, submitLabel, hint, initialCode = "" }: Code
         setCode("");
         setPhase("verified");
       } else {
-        fail(result === "expired" ? "Mã đã hết hạn. Hãy yêu cầu mã mới." : "Mã chưa đúng. Hãy nhập lại.");
+        fail(result === "expired" ? "Mã đã hết hạn. Hãy yêu cầu mã mới." : "Mã chưa đúng hoặc đã hết hạn. Hãy thử lại hoặc liên hệ Nhân sự để nhận thư mời mới.");
       }
     } catch {
       fail("Chưa thể xác minh. Vui lòng thử lại.");

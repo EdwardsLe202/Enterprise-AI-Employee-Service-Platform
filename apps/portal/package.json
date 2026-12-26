@@ -9,7 +9,8 @@
     "start": "next start",
     "test:status": "node --test tests/status.mjs",
     "test:components": "vitest run --environment jsdom src",
-    "test:layout": "node --test tests/layout.mjs"
+    "test:layout": "node --test tests/layout.mjs",
+    "test:login": "node --test tests/login.mjs"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^6.0.0",

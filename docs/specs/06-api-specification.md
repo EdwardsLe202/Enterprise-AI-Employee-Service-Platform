@@ -136,6 +136,8 @@ When An enters the emailed code, the UI sends `POST /auth/invitations/verify`. T
 }
 ```
 
+The [local implementation](../reports/invitation-login.md) also returns `start_date` and `today` in the office time zone. Each appointment carries its own nullable `manager` name when a day includes several meetings.
+
 After verification, An sees a name and office. Retain `csrf_token` for subsequent operations without displaying it.
 
 ```json

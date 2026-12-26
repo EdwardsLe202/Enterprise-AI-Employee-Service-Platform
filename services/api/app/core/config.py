@@ -14,7 +14,16 @@ class Settings(BaseSettings):
     smtp_host: str = Field(pattern=r"\S")
     smtp_port: int = Field(gt=0, le=65535)
 
-    @field_validator("postgres_password")
+    auth_secret: SecretStr = Field(min_length=32)
+    portal_origin: str = "http://localhost:3000"
+    invitation_ttl_hours: int = Field(default=72, gt=0, le=720)
+    otp_ttl_seconds: int = Field(default=300, gt=0, le=900)
+    otp_max_failures: int = Field(default=5, gt=0, le=10)
+    otp_send_limit: int = Field(default=3, gt=0, le=10)
+    otp_window_seconds: int = Field(default=600, gt=0, le=86400)
+    session_ttl_seconds: int = Field(default=28800, gt=0, le=86400)
+
+    @field_validator("postgres_password", "auth_secret")
     @classmethod
     def require_password(cls, value: SecretStr) -> SecretStr:
         if not value.get_secret_value().strip():

@@ -12,6 +12,7 @@ from app.main import app
 @pytest.fixture(autouse=True)
 def settings(monkeypatch):
     for key, value in {
+        "AUTH_SECRET": "x" * 32,
         "APP_ENV": "test",
         "POSTGRES_DB": "test_db",
         "POSTGRES_USER": "test_user",

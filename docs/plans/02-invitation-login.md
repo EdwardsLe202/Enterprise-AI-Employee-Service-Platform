@@ -10,17 +10,19 @@
 
 ## Implementation steps
 
-- [ ] Finish the [shared components](ui/03-ui-component-library.md) and [both layouts](ui/04-application-layout.md) with mock data before connecting live sessions. Use `/invitation` for code entry and `/dashboard` for schedules.
-- [ ] Create tables for invitations, verification codes, sessions, logs and operations. Have `GET /me` return session permissions for personal schedules and tasks. Store only secret verifiers. Configure expiry and failed attempt limits.
-- [ ] Connect invitation issuance, code delivery through Mailpit, verification and session revocation. Use a transaction so two concurrent submissions of the same code create one session.
-- [ ] Build the code entry screen and today's schedule. Identify users by session cookie and recheck permissions on each read. Distinguish an empty schedule from a failed request.
+- [x] Finish the [shared components](ui/03-ui-component-library.md) and [both layouts](ui/04-application-layout.md) with mock data before connecting live sessions. Use `/invitation` for code entry and `/dashboard` for schedules.
+- [x] Create tables for invitations, verification codes, sessions, logs and operations. Have `GET /me` return session permissions for personal schedules and tasks. Store only secret verifiers. Configure expiry and failed attempt limits.
+- [x] Connect invitation issuance, code delivery through Mailpit, verification and session revocation. Use a transaction so two concurrent submissions of the same code create one session.
+- [x] Build the code entry screen and today's schedule. Identify users by session cookie and recheck permissions on each read. Distinguish an empty schedule from a failed request.
 
 The minimum flow calls `POST /auth/invitations/challenge`, then `POST /auth/invitations/verify`, reads `GET /me` and `GET /me/schedule` and signs out with `DELETE /auth/session`.
 
 ## Acceptance criteria
 
-- [ ] Follow the [sign-in flow](../specs/06-api-specification.md#sign-in). An sees 09:00, first-floor reception and Hà's name. Block reused codes, expired invitations, access to Bình's schedule and signed-out sessions.
+- [x] Follow the [sign-in flow](../specs/06-api-specification.md#sign-in). An sees 09:00, first-floor reception and Hà's name. Block reused codes, expired invitations, access to Bình's schedule and signed-out sessions.
 
 **References** · [Sign-in and profiles](../specs/06-api-specification.md#sign-in) · [Database design](../specs/05-database-design.md) · [Frontend](../specs/09-frontend-architecture.md) · [Backend](../specs/10-backend-architecture.md)
+
+[Implementation and test report](../reports/invitation-login.md)
 
 **Next** · [Show navigation by role and session](ui/05-role-based-navigation.md), then [Build the HR onboarding screen](03-hr-onboarding.md)

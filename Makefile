@@ -1,4 +1,4 @@
-.PHONY: up check smoke down migrate seed schedule
+.PHONY: up check smoke down migrate seed schedule invite test-login
 
 up:
 	docker compose up --build --wait --wait-timeout 120
@@ -20,3 +20,12 @@ smoke:
 
 down:
 	docker compose down
+
+PERSON ?= an
+invite:
+	docker compose exec -T api python -m fixtures.invite "$(PERSON)"
+
+test-login:
+	$(MAKE) invite PERSON=binh
+	$(MAKE) invite PERSON=an
+	cd apps/portal && TEST_SECOND_PROFILE=1 npm run test:login

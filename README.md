@@ -26,6 +26,14 @@ Set two different passwords in `.env`. Run `openssl rand -hex 24` separately for
 API login. If upgrading from plan 00, keep the existing owner password and add only
 `APP_DB_PASSWORD`. Reuse both values with the same volume.
 
+Set `AUTH_SECRET` to a separate random value from `openssl rand -hex 32`. For an
+existing checkout that predates plan 02, append the missing setting once without
+printing it. Replacing this key invalidates all existing invitations and sessions.
+
+```sh
+grep -q '^AUTH_SECRET=' .env || printf '\nAUTH_SECRET=%s\n' "$(openssl rand -hex 32)" >> .env
+```
+
 Start the services and run the smoke test. The one-time `migrate` service prepares the
 API login and applies pending migrations before the API starts. `Exited (0)` means it succeeded.
 
@@ -63,6 +71,25 @@ Expect An at 09:00, Bình at 10:00 and David at 14:00. An and David share an emp
 number across two companies. Repeating `make seed` keeps existing rows. `make migrate`
 applies pending migrations without loading fixtures. See the [plan 01 report](docs/reports/employee-data.md)
 for the schema, access checks and verification results.
+
+### Sign in through Mailpit
+
+After `make up` and `make seed`, run `make invite`. This uses the local test HR account
+to issue an invitation for An. Use `make invite PERSON=binh` for Bình. Each new invitation
+revokes that profile's previous invitation and sessions.
+
+1. Open [Mailpit](http://localhost:8025) and follow the link in the newest invitation
+   for `an@example.test`. Keep the `localhost` hostname from the link.
+2. Request a code. Open the second message in Mailpit and enter its six digits in the
+   original tab. Reloading the tab discards the invitation token. Reopen the link if needed.
+3. Check January 4, 2027 for the 09:00 meeting with Hà at first-floor reception.
+   Choose January 5 to check an empty schedule. Sign out and try opening
+   [the dashboard](http://localhost:3000/dashboard) again.
+
+For the automated journey, install Node 24, run `npm ci` and `npx playwright install chromium`
+in `apps/portal`, then run `make test-login` at the repository root. This replaces both
+sample invitations, switches from An to Bình in one tab and signs both out. See the
+[plan 02 report](docs/reports/invitation-login.md) for settings, test coverage and limits.
 
 ### Check and restart
 
