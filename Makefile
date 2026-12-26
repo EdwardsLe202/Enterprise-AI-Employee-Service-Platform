@@ -1,4 +1,4 @@
-.PHONY: up check smoke down migrate seed schedule invite test-login hr-login
+.PHONY: up check smoke down migrate seed schedule invite test-login hr-login hr-sample
 
 up:
 	docker compose up --build --wait --wait-timeout 120
@@ -24,6 +24,9 @@ down:
 PERSON ?= an
 invite:
 	docker compose exec -T api python -m fixtures.invite "$(PERSON)"
+
+hr-sample:
+	docker compose exec -T api python -m fixtures.invite sample
 
 hr-login:
 	docker compose exec -T api python -m fixtures.hr_login
