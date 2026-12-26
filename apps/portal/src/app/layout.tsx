@@ -6,7 +6,10 @@ import "@fontsource/be-vietnam-pro/vietnamese-600.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Trạng thái hệ thống · Cổng nhân viên",
+  title: {
+    default: "Trạng thái hệ thống · Cổng nhân viên",
+    template: "%s · Cổng nhân viên",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

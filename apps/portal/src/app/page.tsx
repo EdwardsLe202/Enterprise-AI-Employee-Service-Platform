@@ -1,11 +1,10 @@
 "use client";
 
+import { PublicLayout } from "@/components/layouts/public-layout";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { checkReadiness, type Readiness } from "../lib/api";
 import { StatusGraphic } from "./status-graphic";
-import { ThemeToggle } from "./theme-toggle";
-import styles from "./status.module.css";
 
 const messages = {
   checking: {
@@ -49,58 +48,42 @@ export default function Home() {
   }, [checking]);
 
   return (
-    <div className={styles.scene}>
-      <header className="flex items-center justify-between gap-2 px-gutter py-4 sm:py-6">
-        <div className="flex min-w-0 items-center gap-2 font-semibold tracking-tight sm:text-lg">
-          <svg aria-hidden="true" viewBox="0 0 36 36" className="size-8 max-w-[10vw] shrink-0">
-            <rect width="36" height="36" rx="11" className="fill-action" />
-            <g className="fill-on-action">
-              <circle cx="18" cy="11" r="4" />
-              <path d="M7 16q12 0 12 13Q7 28 7 16" opacity=".66" />
-              <path d="M29 16Q17 16 17 29Q29 28 29 16" />
-            </g>
-          </svg>
-          Cổng nhân viên
-        </div>
-        <ThemeToggle />
-      </header>
-      <main className="grid grow grid-cols-1 place-items-center px-gutter pt-4 pb-16 sm:pb-24">
-        <section
-          aria-label="Trạng thái hệ thống"
-          data-status={status}
-          className="w-full min-w-0 max-w-lg rounded-panel border border-line bg-surface px-gutter shadow-panel"
-        >
-          <div role="status" aria-atomic="true" className="flex flex-col items-center gap-3 py-8 text-center">
-            <div className={tone}>
-              <StatusGraphic status={status} />
-            </div>
-            <p className="text-caption text-muted">Trạng thái hệ thống</p>
-            <h1>{title}</h1>
-            <p className="max-w-sm text-muted text-pretty">{detail}</p>
+    <PublicLayout>
+      <section
+        aria-label="Trạng thái hệ thống"
+        data-status={status}
+        className="w-full min-w-0 max-w-lg rounded-panel border border-line bg-surface px-gutter shadow-panel"
+      >
+        <div role="status" aria-atomic="true" className="flex flex-col items-center gap-3 py-8 text-center">
+          <div className={tone}>
+            <StatusGraphic status={status} />
           </div>
-          <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-line py-6">
-            <p className="grow text-center text-caption text-muted sm:text-left">
-              Kiểm tra lần cuối{" "}
-              <time className="font-semibold tabular-nums" dateTime={lastCheck?.toISOString()}>
-                {lastCheck?.toLocaleTimeString("vi-VN") ?? "—"}
-              </time>
-            </p>
-            <Button
-              type="button"
-              aria-disabled={checking}
-              onClick={() => { if (!checking) setStatus("checking"); }}
-              className="w-full px-3 py-3 sm:w-auto sm:px-5"
-            >
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"
-                className={checking ? "size-5 shrink-0 motion-safe:animate-spin" : "size-5 shrink-0"}>
-                <path d="M20 10a8.2 8.2 0 1 0-.8 6M20 4v6h-6" />
-              </svg>
-              {checking ? "Đang kiểm tra" : "Thử lại"}
-            </Button>
-          </footer>
-        </section>
-      </main>
-    </div>
+          <p className="text-caption text-muted">Trạng thái hệ thống</p>
+          <h1>{title}</h1>
+          <p className="max-w-sm text-muted text-pretty">{detail}</p>
+        </div>
+        <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-line py-6">
+          <p className="grow text-center text-caption text-muted sm:text-left">
+            Kiểm tra lần cuối{" "}
+            <time className="font-semibold tabular-nums" dateTime={lastCheck?.toISOString()}>
+              {lastCheck?.toLocaleTimeString("vi-VN") ?? "—"}
+            </time>
+          </p>
+          <Button
+            type="button"
+            aria-disabled={checking}
+            onClick={() => { if (!checking) setStatus("checking"); }}
+            className="w-full px-3 py-3 sm:w-auto sm:px-5"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"
+              className={checking ? "size-5 shrink-0 motion-safe:animate-spin" : "size-5 shrink-0"}>
+              <path d="M20 10a8.2 8.2 0 1 0-.8 6M20 4v6h-6" />
+            </svg>
+            {checking ? "Đang kiểm tra" : "Thử lại"}
+          </Button>
+        </footer>
+      </section>
+    </PublicLayout>
   );
 }
