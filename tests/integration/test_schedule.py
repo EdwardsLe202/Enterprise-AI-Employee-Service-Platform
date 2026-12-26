@@ -63,7 +63,9 @@ def test_row_security_denies_missing_context_and_resets_after_failure():
             with pytest.raises(psycopg.errors.InsufficientPrivilege):
                 async with tenant_transaction(conn, fixture_id("B")):
                     assert await visible(conn) == [(fixture_id("B"),)]
-                    await conn.execute("UPDATE appointments SET location = 'Invalid'")
+                    changed = await conn.execute("UPDATE appointments SET location = 'Invalid'")
+                    assert changed.rowcount == 0
+                    await conn.execute("UPDATE appointments SET employee_id = employee_id")
             assert await visible(conn) == []
 
     asyncio.run(check())
