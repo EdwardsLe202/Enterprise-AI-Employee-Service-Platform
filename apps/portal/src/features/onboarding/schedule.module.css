@@ -1,0 +1,27 @@
+.banner {
+  --sky: #eff6ff;
+  --landscape: url("../../app/dawn.webp");
+  background:
+    linear-gradient(90deg, var(--sky) 36%, transparent 82%),
+    var(--landscape) right 56% / 74% auto no-repeat var(--sky);
+}
+
+:global([data-theme="dark"]) .banner {
+  --sky: #23243e;
+  --landscape: url("../../app/dusk.webp");
+}
+
+@media (max-width: 38rem) {
+  .banner {
+    background-size: 100% 100%, cover;
+    background-position: center, center 55%;
+    background-image: linear-gradient(90deg, var(--sky) 52%, transparent 96%), var(--landscape);
+  }
+}
+
+/* Leave a solid reading surface when enlarged text spans the full card. */
+@container (width < 18rem) {
+  .banner {
+    background-image: none;
+  }
+}
