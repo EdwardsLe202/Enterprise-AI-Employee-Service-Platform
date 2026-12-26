@@ -10,3 +10,20 @@ docker compose run --rm --no-deps -T api sh -ec '
   ruff format --check services/api
   python -m pytest services/api/tests
 '
+
+# Keep migration and fixture tests off the developer's database, even with a live stack.
+project="employee-check-$(date +%s)-$$"
+check_compose() {
+  docker compose -p "$project" "$@"
+}
+trap 'check_compose down --volumes --rmi local' EXIT
+# Track the built image as a service so down --rmi local can remove its temporary tag.
+check_compose create --build migrate
+check_compose up --wait --wait-timeout 90 db
+check_compose run --rm --no-deps -T -e APP_ENV=test -e PGHOST=db -e PGPORT=5432 migrate sh -ec '
+  python -m migrations.bootstrap
+  cd /workspace
+  ruff check fixtures tests/integration
+  ruff format --check fixtures tests/integration
+  python -m pytest tests/integration
+'

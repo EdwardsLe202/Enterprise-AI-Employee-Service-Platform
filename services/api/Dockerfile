@@ -11,8 +11,12 @@ RUN uv sync --locked --package employee-api --no-dev --no-install-workspace
 COPY services/api/app services/api/app
 
 FROM build AS test
+COPY services/api/alembic.ini services/api/
+COPY services/api/migrations services/api/migrations
 COPY services/api/tests services/api/tests
 RUN uv sync --locked --package employee-api
+COPY fixtures/employee_data.py fixtures/show_schedule.py fixtures/
+COPY tests/integration tests/integration
 
 FROM build AS production-deps
 RUN uv sync --locked --package employee-api --no-dev --no-editable
