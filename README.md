@@ -21,9 +21,13 @@ Create the configuration file once.
 test -f .env || cp .env.example .env
 ```
 
-Set `POSTGRES_PASSWORD` in `.env` to a private password before starting Docker Compose.
-You can generate one with `openssl rand -hex 24`. Keep the password when reusing the same
-volume. Save the file, then start the services and run the smoke test.
+Set two different passwords in `.env`. Run `openssl rand -hex 24` separately for each.
+`POSTGRES_PASSWORD` belongs to the database owner and `APP_DB_PASSWORD` to the restricted
+API login. If upgrading from plan 00, keep the existing owner password and add only
+`APP_DB_PASSWORD`. Reuse both values with the same volume.
+
+Start the services and run the smoke test. The one-time `migrate` service prepares the
+API login and applies pending migrations before the API starts. `Exited (0)` means it succeeded.
 
 ```sh
 docker compose config --quiet
@@ -45,6 +49,21 @@ For port conflicts, change `WEB_PORT`, `API_PORT` or `MAIL_UI_PORT` in `.env` an
 `make up`. Internal addresses stay the same. The smoke test discovers published ports
 automatically. PostgreSQL and SMTP are accessible only within the Compose network.
 
+### Preview employee schedules
+
+With the local stack running, load the [synthetic profiles](fixtures/README.md) and read
+the appointments for January 4, 2027 through the API's database login.
+
+```sh
+make seed
+make schedule
+```
+
+Expect An at 09:00, Bình at 10:00 and David at 14:00. An and David share an employee
+number across two companies. Repeating `make seed` keeps existing rows. `make migrate`
+applies pending migrations without loading fixtures. See the [plan 01 report](docs/reports/employee-data.md)
+for the schema, access checks and verification results.
+
 ### Check and restart
 
 ```sh
@@ -56,7 +75,8 @@ make smoke
 ```
 
 `make check` builds images using both lockfiles, checks TypeScript types, builds Next.js
-and runs Ruff and pytest. `make down` preserves the PostgreSQL volume. After code changes,
+and runs Ruff and pytest. The integration suite uses a disposable PostgreSQL project
+and removes its test volume after the run. `make down` preserves the local PostgreSQL volume. After code changes,
 run `make up` to rebuild images. Removing the Mailpit container resets the test mailbox.
 
 With uv and Git installed locally, run `uvx pre-commit run --all-files` to check all files.

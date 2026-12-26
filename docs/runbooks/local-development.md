@@ -8,13 +8,27 @@ repository root using the same `.env` file and Compose project name.
 1. Run `docker version` and `docker compose version`. Start Docker Desktop if
    the server version is missing. Check that `docker compose up --help` lists
    `--wait`.
-2. Run `docker compose config --quiet`. If `POSTGRES_PASSWORD` is missing,
-   set it in `.env`. For an existing volume, reuse the original credentials.
+2. Run `docker compose config --quiet`. Set distinct `POSTGRES_PASSWORD` and
+   `APP_DB_PASSWORD` values in `.env`. For an existing volume, reuse the original credentials.
    Changing environment variables leaves existing database accounts unchanged.
 3. Resolve port conflicts by changing host ports as described in the README.
    Run `make up`, then inspect `docker compose ps` and
    `docker compose logs --tail=50 api portal db mailpit`. Share only sanitized
    logs. Keep configuration files and passwords private.
+
+## Check database setup
+
+- Run `docker compose ps -a`. The `migrate` service exits with code zero on success.
+  For a failed migration, inspect `docker compose logs --tail=50 migrate`. Verify both
+  passwords against the credentials used when the volume was initialized. For volumes
+  from plan 00, add the API password and leave the database owner password unchanged.
+- Run `make migrate` to retry pending revisions, then `make up`. Check the applied revision
+  with `docker compose run --rm -T migrate alembic current` and the revision sequence
+  with `docker compose run --rm -T migrate alembic history`.
+- For missing sample profiles, run `make seed` followed by `make schedule`. The preview
+  uses fixed synthetic identities in local or test environments. It does not sign users in.
+- Downgrading can drop business tables. Use a disposable project for rollback tests.
+  Keep the development volume and its data intact when troubleshooting.
 
 ## Test outages in an isolated project
 
