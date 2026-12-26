@@ -102,6 +102,7 @@ def test_identity_schedule_and_logout(browser):
     assert me.json() == signed.json()
     assert me.json()["display_name"] == "An"
     assert me.json()["capabilities"] == ["view_own_schedule", "view_own_tasks"]
+    assert client.get(SCHEDULE, headers={"X-CSRF-Token": "stale"}).status_code == 401
     assert client.get(SCHEDULE).json()["date"] == me.json()["today"]
     result = client.get(SCHEDULE + "?date=2027-01-04")
     assert result.headers["cache-control"] == "no-store"

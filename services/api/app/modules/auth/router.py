@@ -13,6 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.db.session import connect
 from app.modules.auth.invitations import audit, challenge
 from app.modules.auth.sessions import Unauthorized, authenticated, profile, verify
+from app.modules.auth.tokens import digest
 from app.modules.onboarding.schedule import schedule_in_scope
 
 router = APIRouter(prefix="/api/v1")
@@ -37,6 +38,12 @@ async def private_requests(request: Request, call_next):
     request.state.request_id = uuid4()
     settings = request.app.state.settings
     try:
+        # A tab can change accounts between /me and the parallel personal reads.
+        expected = request.headers.get("x-csrf-token")
+        if request.method == "GET" and expected is not None:
+            current = digest(settings, "csrf", request.cookies.get(COOKIE, "")).hex()
+            if not expected.isascii() or not hmac.compare_digest(expected, current):
+                raise Unauthorized
         if request.method != "GET" and request.headers.get("origin") != settings.portal_origin:
             response = failure(request, 403, "invalid_origin", "Yêu cầu không hợp lệ.")
         elif (
