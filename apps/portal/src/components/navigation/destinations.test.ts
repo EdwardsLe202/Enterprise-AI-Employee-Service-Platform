@@ -5,7 +5,6 @@ import { available, destinations } from "./destinations";
 const planned = [
   ["view_leave", "/leave"],
   ["view_reports", "/manager"],
-  ["issue_invitations", "/hr"],
   ["manage_handover", "/it"],
   ["review_installations", "/security"],
 ].map(([permission, href]) => ({ label: permission, href, requires: [permission] }));
@@ -18,15 +17,20 @@ describe("session menu", () => {
     ["invitee", [], []],
     ["employee", ["view_leave"], ["/leave"]],
     ["manager", ["view_reports"], ["/manager"]],
-    ["HR", ["issue_invitations"], ["/hr"]],
+    ["invitation issuer", ["issue_invitations"], []],
     ["IT", ["manage_handover"], ["/it"]],
     ["Security", ["review_installations"], ["/security"]],
-    ["HR and manager", ["issue_invitations", "view_reports", "view_reports"], ["/manager", "/hr"]],
+    ["two grants", ["issue_invitations", "view_reports", "view_reports"], ["/manager"]],
   ] as const)("%s sees exactly the authorized, implemented destinations", (_, grants, extra) => {
     const me = { display_name: "HR", capabilities: [...personal, ...grants] };
     expect(available(destinations, me.capabilities).map(item => item.href)).toEqual(live);
     expect(available([...destinations, ...planned], me.capabilities).map(item => item.href))
       .toEqual([...live, ...extra]);
+  });
+
+  it("shows HR only with the onboarding capability", () => {
+    expect(available(destinations, [...personal, "manage_onboarding"]).map(item => item.href))
+      .toEqual([...live, "/hr"]);
   });
 
   it("blocks old links and never trusts a name, route or malformed permission list", () => {
