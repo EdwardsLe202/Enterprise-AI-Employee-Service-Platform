@@ -11,6 +11,7 @@ from app.modules.auth.router import invalid_payload, private_requests
 from app.modules.auth.router import router as auth_router
 from app.modules.employees.hr import router as employees_router
 from app.modules.onboarding.access import Rejected, reject
+from app.modules.onboarding.appointments import router as appointments_router
 
 
 @asynccontextmanager
@@ -28,3 +29,4 @@ app.add_exception_handler(InvalidInvitation, reject_invitation)
 app.include_router(issuance_router)
 app.add_exception_handler(Rejected, reject)
 app.include_router(employees_router)
+app.include_router(appointments_router)

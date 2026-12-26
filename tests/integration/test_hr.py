@@ -123,3 +123,45 @@ def test_office_grant_rechecked_on_save(hr):
                 "UPDATE role_grants SET revoked_at=NULL WHERE tenant_id=%s AND employee_id=%s",
                 (TENANT, fixture_id("HR01")),
             )
+
+
+@pytest.mark.parametrize("kind", ["WELCOME", "ORIENTATION"])
+def test_schedule_rejects_a_stale_window(hr, kind):
+    new = hr.post(EMPLOYEES, json=data(), headers=key()).json()
+    path = EMPLOYEES + "/" + new["id"]
+    payload = {
+        "kind": kind,
+        "office_id": OFFICE,
+        "location": "Hall",
+        "starts_at": "2027-02-04T08:00:00+07:00",
+        "ends_at": "2027-02-04T09:00:00+07:00",
+    }
+    create = path + "/appointments"
+    for changed in [
+        {"office_id": str(fixture_id("HCM"))},
+        {"kind": "BAD"},
+        {"ends_at": payload["starts_at"]},
+        {"starts_at": "2027-02-04T08:00:00"},
+    ]:
+        assert hr.post(create, json=payload | changed, headers=key()).status_code in (404, 422)
+    headers = key()
+    result = hr.post(create, json=payload, headers=headers)
+    assert result.status_code == 201
+    assert hr.post(create, json=payload, headers=headers).json() == result.json()
+    (first,) = hr.get(path).json()["appointments"]
+    (second,) = hr.get(path).json()["appointments"]
+    url = HR + "/appointments/" + first["id"]
+    headers = key()
+    update = {"version": first["version"], "starts_at": "2027-02-04T08:30:00+07:00"}
+    saved = hr.patch(url, json=update, headers=headers)
+    assert saved.status_code == 200 and saved.json()["version"] == 2
+    assert hr.patch(url, json=update, headers=headers).json() == saved.json()
+    conflict = hr.patch(
+        url, json={"version": second["version"], "location": "Room B"}, headers=key()
+    )
+    assert conflict.status_code == 409 and conflict.json()["error"]["type"] == "stale_version"
+    (latest,) = hr.get(path).json()["appointments"]
+    assert latest["starts_at"] == saved.json()["starts_at"] and latest["location"] == "Hall"
+    assert hr.patch(
+        url, json={"version": latest["version"], "location": "Room B"}, headers=key()
+    ).is_success
