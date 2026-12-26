@@ -1,21 +1,18 @@
 """Exercise the HTTP boundary with the restricted login in the disposable check database."""
 
 import asyncio
-import os
 import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
-from secrets import token_hex
 from threading import Barrier
 from uuid import uuid4
 
 import psycopg
 import pytest
-from fastapi.testclient import TestClient
 
 from app.db.session import connect, tenant_transaction
 from app.main import app
-from app.modules.auth import mail, router
+from app.modules.auth import router
 from app.modules.auth.invitations import issue
 from fixtures.employee_data import fixture_id
 
@@ -25,30 +22,6 @@ CHALLENGE = BASE + "/auth/invitations/challenge"
 VERIFY = BASE + "/auth/invitations/verify"
 SCHEDULE = BASE + "/me/schedule"
 SESSION = BASE + "/auth/session"
-
-
-@pytest.fixture
-def browser(monkeypatch):
-    for name, value in {
-        "POSTGRES_DB": os.environ["PGDATABASE"],
-        "POSTGRES_USER": "employee_app",
-        "POSTGRES_PASSWORD": os.environ["APP_DB_PASSWORD"],
-        "DB_HOST": "db",
-        "DB_PORT": "5432",
-        "SMTP_HOST": "mailpit",
-        "SMTP_PORT": "1025",
-        "AUTH_SECRET": token_hex(32),
-        "PORTAL_ORIGIN": ORIGIN,
-        "OTP_MAX_FAILURES": "2",
-        "OTP_SEND_LIMIT": "2",
-    }.items():
-        monkeypatch.setenv(name, value)
-    inbox = []
-    monkeypatch.setattr(
-        mail, "deliver", lambda settings, to, subject, body: inbox.append((to, body))
-    )
-    with TestClient(app, base_url=ORIGIN, headers={"origin": ORIGIN}) as client:
-        yield client, inbox
 
 
 def invite(inbox, company="A"):
@@ -294,7 +267,12 @@ def test_account_capabilities_follow_live_grants_and_account_status(browser):
     headers = {"Cookie": f"portal_session={token}"}
     profile = client.get(BASE + "/me", headers=headers).json()
     assert profile["session_type"] == "account"
-    assert profile["capabilities"] == ["view_own_schedule", "view_own_tasks", "issue_invitations"]
+    assert profile["capabilities"] == [
+        "view_own_schedule",
+        "view_own_tasks",
+        "issue_invitations",
+        "manage_onboarding",
+    ]
     assert client.get(SCHEDULE + "?date=2027-01-04", headers=headers).json()["appointments"] == []
     assert client.get(BASE + "/me/tasks", headers=headers).json() == {"tasks": []}
     grant = fixture_id("role/HR01")

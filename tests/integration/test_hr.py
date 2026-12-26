@@ -1,0 +1,125 @@
+"""Use disposable accounts and the normal restricted API connection."""
+
+from uuid import uuid4
+
+import psycopg
+import pytest
+
+from app.main import app
+from app.modules.auth.tokens import digest, handle
+from fixtures.employee_data import fixture_id
+
+TENANT = fixture_id("A")
+OFFICE = str(fixture_id("HN"))
+HR = "/api/v1/hr"
+EMPLOYEES = HR + "/employees"
+AN = EMPLOYEES + "/" + str(fixture_id("EMP001"))
+
+
+def account(number="HR01"):
+    settings = app.state.settings
+    token = handle(settings, "session", TENANT)
+    with psycopg.connect() as conn:
+        conn.execute(
+            """INSERT INTO sessions (tenant_id,employee_id,account_id,token_digest,expires_at)
+            VALUES (%s,%s,%s,%s,now()+interval '1 minute')""",
+            (
+                TENANT,
+                fixture_id(number),
+                fixture_id("account/" + number),
+                digest(settings, "lookup", token),
+            ),
+        )
+    return {
+        "Cookie": f"portal_session={token}",
+        "X-CSRF-Token": digest(settings, "csrf", token).hex(),
+    }
+
+
+@pytest.fixture
+def hr(browser):
+    client, _ = browser
+    client.headers.update(account())
+    return client
+
+
+def key():
+    return {"Idempotency-Key": str(uuid4())}
+
+
+def data():
+    return {
+        "employee_no": uuid4().hex,
+        "display_name": "Lan",
+        "office_id": OFFICE,
+        "department_id": str(fixture_id("ENG")),
+        "manager_id": str(fixture_id("MGR01")),
+        "start_date": "2027-02-04",
+    }
+
+
+def test_directory_and_profile_scope(browser):
+    client, _ = browser
+    for path in [HR + "/directory", EMPLOYEES, AN]:
+        assert client.get(path).status_code == 401
+        assert client.get(path, headers=account("MGR01")).status_code == 403
+    client.headers.update(account())
+    directory = client.get(HR + "/directory").json()
+    assert [m["name"] for m in directory["managers"]] == ["Hà"]
+    assert [o["id"] for o in directory["offices"]] == [OFFICE]
+    assert client.get(AN).json()["display_name"] == "An"
+    assert client.get(EMPLOYEES + "?office_id=" + str(fixture_id("HCM"))).status_code == 404
+    assert client.get(EMPLOYEES + "?start_date=2027-01-01&start_date=2027-01-02").status_code == 400
+    assert client.get(EMPLOYEES + "?tenant=A").status_code == 400
+
+
+def test_initial_assignment_and_replay(hr):
+    payload, headers = data(), key()
+    assert hr.post(EMPLOYEES, json=payload).status_code == 400
+    assert (
+        hr.post(EMPLOYEES, json=payload, headers={**headers, "X-CSRF-Token": "wrong"}).status_code
+        == 403
+    )
+    for field, number in [
+        ("manager_id", "MGR02"),
+        ("manager_id", "HR01"),
+        ("office_id", "HCM"),
+        ("department_id", "unknown"),
+    ]:
+        assert (
+            hr.post(
+                EMPLOYEES, json={**payload, field: str(fixture_id(number))}, headers=headers
+            ).status_code
+            == 404
+        )
+    result = hr.post(EMPLOYEES, json=payload, headers=headers)
+    assert result.status_code == 201
+    assert result.json()["manager"] == "Hà"
+    assert hr.post(EMPLOYEES, json=payload, headers=headers).json() == result.json()
+    assert hr.post(EMPLOYEES, json=payload, headers=key()).status_code == 409
+    assert (
+        hr.post(EMPLOYEES, json=dict(payload, display_name="Y"), headers=headers).status_code == 409
+    )
+    assert (
+        result.json()
+        in hr.get(
+            EMPLOYEES, params={"office_id": OFFICE, "start_date": payload["start_date"]}
+        ).json()["employees"]
+    )
+
+
+def test_office_grant_rechecked_on_save(hr):
+    assert hr.get(AN).is_success
+    with psycopg.connect(autocommit=True) as conn:
+        try:
+            conn.execute(
+                "UPDATE role_grants SET revoked_at=now() WHERE tenant_id=%s AND employee_id=%s",
+                (TENANT, fixture_id("HR01")),
+            )
+            assert hr.get(AN).status_code == 403
+            assert hr.post(EMPLOYEES, json=data(), headers=key()).status_code == 403
+        finally:
+            conn.execute(
+                "UPDATE role_grants SET revoked_at=NULL WHERE tenant_id=%s AND employee_id=%s",
+                (TENANT, fixture_id("HR01")),
+            )
