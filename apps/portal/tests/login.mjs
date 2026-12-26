@@ -123,6 +123,15 @@ test("Mailpit invitation, keyboard correction, protected schedule and sign-out",
     await main.getByText("09:00 – 09:30").waitFor();
     await checkNavigation(page, portal);
     const sibling = await page.context().newPage();
+    let hrReads = 0;
+    sibling.on("request", req => {
+      if (new URL(req.url()).pathname.startsWith("/api/v1/hr/")) hrReads++;
+    });
+    await sibling.goto(`${portal}/hr`);
+    await sibling.getByText("Bạn không có quyền truy cập trang này.").waitFor();
+    assert.equal(hrReads, 0);
+    assert.equal(await sibling.locator('a[href="/hr"]').count(), 0);
+    assert.equal((await sibling.request.get(`${portal}/api/v1/hr/employees`)).status(), 403);
     await sibling.goto(`${portal}/dashboard`);
     await sibling.getByRole("heading", { name: "Xin chào, An!" }).waitFor();
     await button("Đăng xuất").click();

@@ -91,6 +91,18 @@ in `apps/portal`, then run `make test-login` at the repository root. This replac
 sample invitations, switches from An to Bình in one tab and signs both out. See the
 [plan 02 report](docs/reports/invitation-login.md) for settings, test coverage and limits.
 
+### Preview the HR workspace
+
+After `make up` and `make seed`, run `make hr-login`. Open the newest message for
+`linh@example.test` in [Mailpit](http://localhost:8025), follow the link and select
+the HR sign-in button. The local link works once for 15 minutes. A fresh link
+replaces the need to copy a session cookie. Use separate browser profiles for HR
+and an invitee if you need to stay signed in as both.
+
+Run `make hr-sample` to prepare 30 synthetic hires and invitations. A repeat run skips
+active invitations. With the Chromium setup above, `make test-hr` exercises the
+[HR workflow](docs/reports/hr-onboarding.md) and adds one local QA profile per run.
+
 ### Check and restart
 
 ```sh

@@ -2,19 +2,32 @@ import type { NextRequest } from "next/server";
 
 // Only these endpoints share the portal's origin. Never forward arbitrary headers or paths.
 const allowed = new Set([
+  "POST /api/v1/auth/local-hr",
   "POST /api/v1/auth/invitations/challenge",
   "POST /api/v1/auth/invitations/verify",
   "DELETE /api/v1/auth/session",
+  "GET /api/v1/hr/directory",
+  "GET /api/v1/hr/employees",
+  "POST /api/v1/hr/employees",
   "GET /api/v1/me",
   "GET /api/v1/me/schedule",
   "GET /api/v1/me/tasks",
 ]);
 
+const uuid = "[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}";
+const scoped = [
+  new RegExp(`^GET /api/v1/hr/employees/${uuid}$`),
+  new RegExp(`^POST /api/v1/hr/employees/${uuid}/(appointments|invitations)$`),
+  new RegExp(`^POST /api/v1/hr/invitations/${uuid}/revoke$`),
+  new RegExp(`^PATCH /api/v1/hr/appointments/${uuid}$`),
+];
+
 async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
-  if (!allowed.has(`${request.method} ${pathname}`)) return new Response(null, { status: 404 });
+  const route = `${request.method} ${pathname}`;
+  if (!allowed.has(route) && !scoped.some(pattern => pattern.test(route))) return new Response(null, { status: 404 });
   const headers = new Headers();
-  for (const name of ["content-type", "origin", "x-csrf-token"]) {
+  for (const name of ["content-type", "origin", "x-csrf-token", "idempotency-key"]) {
     const value = request.headers.get(name);
     if (value) headers.set(name, value);
   }
@@ -26,7 +39,7 @@ async function proxy(request: NextRequest) {
     const result = await fetch(new URL(pathname + search, process.env.API_INTERNAL_URL), {
       method: request.method,
       headers,
-      body: request.method === "POST" ? await request.text() : undefined,
+      body: ["POST", "PATCH"].includes(request.method) ? await request.text() : undefined,
       redirect: "error",
       cache: "no-store",
       signal: AbortSignal.timeout(8000),
@@ -41,4 +54,4 @@ async function proxy(request: NextRequest) {
   }
 }
 
-export { proxy as GET, proxy as POST, proxy as DELETE };
+export { proxy as GET, proxy as POST, proxy as PATCH, proxy as DELETE };

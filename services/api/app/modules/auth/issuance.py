@@ -2,9 +2,10 @@
 
 import hmac
 from datetime import UTC, datetime, timedelta
+from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Depends, Request
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from app.db.session import connect, tenant_transaction
@@ -12,6 +13,7 @@ from app.modules.auth.invitations import issue
 from app.modules.auth.router import COOKIE, failure
 from app.modules.auth.sessions import Unauthorized
 from app.modules.auth.tokens import digest, unpack
+from app.modules.onboarding.access import HR, Rejected, authorize
 
 router = APIRouter(prefix="/api/v1/hr")
 
@@ -122,3 +124,41 @@ class InvalidInvitation(Exception):
 
 async def reject_invitation(request: Request, exc: InvalidInvitation):
     return failure(request, 422, "invalid_invitation", "Kiểm tra hồ sơ và hạn thư mời.")
+
+
+class Revocation(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+@router.post("/invitations/{invitation_id}/revoke")
+async def revoke(
+    invitation_id: UUID,
+    payload: Revocation,
+    hr: Annotated[HR, Depends(authorize, scope="function")],
+):
+    invitation = await hr.one(
+        """
+        SELECT i.id,i.revoked_at FROM invitations i
+        JOIN employees e ON (e.tenant_id,e.id)=(i.tenant_id,i.employee_id)
+        WHERE i.tenant_id=%s AND i.id=%s AND e.office_id=ANY(%s)
+        FOR UPDATE OF i
+    """,
+        (hr.tenant, invitation_id, hr.offices),
+    )
+    operation, ref = await hr.begin("invitation.revoked", invitation_id, payload)
+    if ref:
+        return invitation
+    if invitation["revoked_at"]:
+        raise Rejected(409, "invalid_state", "Thư mời đã được thu hồi. Vui lòng tải lại hồ sơ.")
+    row = await hr.one(
+        """UPDATE invitations SET revoked_at=clock_timestamp()
+                        WHERE tenant_id=%s AND id=%s RETURNING id,revoked_at""",
+        (hr.tenant, invitation_id),
+    )
+    await hr.cur.execute(
+        """UPDATE sessions SET revoked_at=now()
+                            WHERE tenant_id=%s AND invitation_id=%s AND revoked_at IS NULL""",
+        (hr.tenant, invitation_id),
+    )
+    await hr.complete(operation, "invitation", row, 200)
+    return row

@@ -15,6 +15,7 @@
 !fixtures/
 !fixtures/employee_data.py
 !fixtures/invite.py
+!fixtures/hr_login.py
 !fixtures/show_schedule.py
 !tests/
 !tests/integration/

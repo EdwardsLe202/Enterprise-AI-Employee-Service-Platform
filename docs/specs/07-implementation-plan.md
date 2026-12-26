@@ -60,7 +60,7 @@ Use the [local architecture](04-system-architecture.md) with a FastAPI applicati
 
 ### Week 2 · HR updates schedules, assignments and policies
 
-- [ ] **Build the HR onboarding screen.** Connect [role-based navigation](../plans/ui/05-role-based-navigation.md). Support profile lookup and creation, office and manager selection, invitation reissue and revocation, welcome appointments and orientation sessions. Prepare 30 test invitations. Reuse [API](06-api-specification.md#conventions) version and idempotency checks.
+- [x] **[Build the HR onboarding screen](../reports/hr-onboarding.md).** Connect [role-based navigation](../plans/ui/05-role-based-navigation.md). Support profile lookup and creation, office and manager selection, invitation reissue and revocation, welcome appointments and orientation sessions. Prepare 30 test invitations. Reuse [API](06-api-specification.md#conventions) version and idempotency checks.
   - **Verification** · Open the schedule in two windows. Have HR change the time in the first. The second must reload before overwriting. Reissuing an invitation must invalidate the old one.
 - [ ] **Build the line manager's page.** Display assigned new hires, schedules and tasks. Let HR change managers from a specified effective time. Only assignees can complete their tasks.
   - **Verification** · Transfer An from Hà to another manager. Hà must lose access on the next read. Nobody can mark a device as handed over on this page.

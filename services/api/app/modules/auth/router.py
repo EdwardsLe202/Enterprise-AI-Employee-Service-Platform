@@ -32,6 +32,16 @@ async def invalid_payload(request: Request, exc: RequestValidationError):
     return failure(request, 422, "invalid_request", "Vui lòng kiểm tra thông tin đã nhập.")
 
 
+def valid_query(request: Request) -> bool:
+    filters = {
+        "/api/v1/me/schedule": {"date"},
+        "/api/v1/hr/employees": {"office_id", "start_date"},
+    }
+    query = request.query_params
+    allowed = filters.get(request.url.path, set()) if request.method == "GET" else set()
+    return all(key in allowed and len(query.getlist(key)) == 1 for key in query)
+
+
 async def private_requests(request: Request, call_next):
     if not request.url.path.startswith("/api/v1/"):
         return await call_next(request)
@@ -46,13 +56,7 @@ async def private_requests(request: Request, call_next):
                 raise Unauthorized
         if request.method != "GET" and request.headers.get("origin") != settings.portal_origin:
             response = failure(request, 403, "invalid_origin", "Yêu cầu không hợp lệ.")
-        elif (
-            any(
-                key != "date" or request.url.path != "/api/v1/me/schedule"
-                for key in request.query_params
-            )
-            or len(request.query_params.getlist("date")) > 1
-        ):
+        elif not valid_query(request):
             response = failure(request, 400, "invalid_query", "Tham số không hợp lệ.")
         else:
             response = await call_next(request)
