@@ -10,11 +10,11 @@ for (const base of [portal, mailpit]) {
   assert.match(base, /^http:\/\/(localhost|127\.0\.0\.1):\d+$/);
 }
 
-async function latest(subject, skip) {
+async function latest(subject, skip, recipient = "an@example.test") {
   for (let attempt = 0; attempt < 25; attempt++) {
     const result = await fetch(`${mailpit}/api/v1/messages`);
     const message = (await result.json()).messages.find(item =>
-      item.Subject === subject && item.To[0].Address === "an@example.test" && item.ID !== skip);
+      item.Subject === subject && item.To[0].Address === recipient && item.ID !== skip);
     if (message) return message.ID;
     if (skip === undefined) return null;
     await delay(200);
@@ -114,6 +114,31 @@ test("Mailpit invitation, keyboard correction, protected schedule and sign-out",
     await page.goto(`${portal}/dashboard`);
     await page.waitForURL(`${portal}/invitation`);
     assert.equal((await page.request.get(`${portal}/api/v1/me/schedule`)).status(), 401);
+
+    if (process.env.TEST_SECOND_PROFILE === "1") {
+      const recipient = "binh@example.test";
+      const id = await latest("Thư mời nhận việc", undefined, recipient);
+      assert.ok(id, "Issue the second invitation through make test-login");
+      const next = (await content(id)).split("\n").find(line => line.startsWith(`${portal}/invitation#token=`));
+      const prior = await latest("Mã xác minh đăng nhập", undefined, recipient);
+      assert.ok(next);
+      await page.goto(next).catch(() => { throw new Error("Second invitation failed to load"); });
+      await button("Gửi mã xác minh").click();
+      await field.waitFor();
+      const verification = await latest("Mã xác minh đăng nhập", prior, recipient);
+      const digits = (await content(verification)).match(/\b[0-9]{6}\b/)?.[0];
+      assert.ok(digits);
+      await field.fill(digits);
+      await press("Enter");
+      await page.waitForURL(`${portal}/dashboard`);
+      await main.getByRole("heading", { name: "Xin chào, Bình!" }).waitFor();
+      await date.fill("2027-01-04");
+      await main.getByText("10:00 – 10:30").waitFor();
+      await main.getByText("Phòng họp B").waitFor();
+      assert.doesNotMatch(await main.innerText(), /Xin chào, An|Sảnh lễ tân tầng 1|09:00/);
+      await button("Đăng xuất").click();
+      await page.waitForURL(`${portal}/invitation`);
+    }
   } finally {
     await browser.close();
   }

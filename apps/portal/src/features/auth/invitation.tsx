@@ -19,9 +19,20 @@ export function Invitation() {
   const form = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const secret = new URLSearchParams(location.hash.slice(1)).get("token");
-    if (location.hash) history.replaceState(history.state, "", location.pathname);
-    setToken(current => current ?? secret ?? "");
+    function openLink() {
+      const secret = new URLSearchParams(location.hash.slice(1)).get("token");
+      if (location.hash) history.replaceState(history.state, "", location.pathname);
+      if (secret) {
+        setChallenge("");
+        setFailed(false);
+        setToken(secret);
+      } else {
+        setToken(current => current ?? "");
+      }
+    }
+    openLink();
+    window.addEventListener("hashchange", openLink);
+    return () => window.removeEventListener("hashchange", openLink);
   }, []);
 
   useEffect(() => {
