@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 104" fill="none">
+  <defs>
+    <linearGradient id="fold" x2=".4" y2="1">
+      <stop stop-color="#beddff"/><stop offset="1" stop-color="#4679ff"/>
+    </linearGradient>
+    <linearGradient id="flap" x2=".5" y2="1">
+      <stop stop-color="#b0d8ff"/><stop offset="1" stop-color="#3869ed"/>
+    </linearGradient>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".6" stop-color="#f1f6ff"/><stop offset="1" stop-color="#b4cbff"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-9 60 55)">
+    <path d="M11 43 53 10Q60 5 67 10l42 33v43q0 9-9 9H20q-9 0-9-9z" fill="#325ad4"/>
+    <rect x="22" y="17" width="76" height="68" rx="6" fill="url(#paper)" stroke="#d1ddff"/>
+    <g fill="#426fee">
+      <circle cx="60" cy="33" r="4.6"/><path d="M48 39Q60 39 60 53Q48 53 48 39" opacity=".55"/>
+      <path d="M72 39Q60 39 60 53Q72 53 72 39"/>
+    </g>
+    <path d="M11 43 60 70l49-27v43q0 9-9 9H20q-9 0-9-9Z" fill="url(#fold)"/>
+    <path d="M13 91 54 64q6-4 12 0l41 27q-2 4-8 4H21q-6 0-8-4" fill="url(#flap)"/>
+    <path d="M13 91 54 64q6-4 12 0l41 27" stroke="#d7eaff" stroke-opacity=".55"/>
+  </g>
+</svg>

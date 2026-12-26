@@ -1,0 +1,261 @@
+/* Offline UI-01 studies. Both palettes live in themes.css. */
+* { box-sizing: border-box; }
+:root {
+  font: 100%/1.55 "Be Vietnam Pro", system-ui, sans-serif;
+  color: var(--ink); background: var(--paper);
+}
+body, h1, h2, h3, p, dl, dd, form { margin: 0; }
+body { display: flex; flex-direction: column; min-height: 100dvh; overflow-wrap: anywhere; }
+p, small, dt { color: var(--muted); }
+p { max-width: 65ch; text-wrap: pretty; }
+h1, h2, h3, strong { font-weight: 600; }
+h1, h2, h3 { line-height: 1.3; letter-spacing: var(--tracking); text-wrap: balance; }
+h1 { font-weight: var(--weight); font-size: clamp(1.65rem, 2.5vw, 2.15rem); }
+h2 { font-size: 1.15rem; }
+h3 { font-size: 1rem; }
+small, dt { font-size: .84rem; }
+input, textarea, button, select { font: inherit; color: inherit; min-width: 0; max-width: 100%; }
+button, select { cursor: pointer; touch-action: manipulation; }
+button, .row, .brand, .utilities, .bar, nav, #tools, .review .container {
+  display: flex; align-items: center; gap: .62rem;
+}
+button {
+  display: inline-flex; justify-content: center; border: 1px solid transparent;
+  background: none; min-height: var(--target); border-radius: var(--control);
+  padding: .54rem .85rem; font-weight: 600; line-height: 1.4; font-size: .9rem;
+}
+button:hover, .secondary:hover { background: var(--raised); }
+button:disabled { opacity: .65; cursor: wait; }
+:focus-visible { outline: var(--ring); outline-offset: .18rem; }
+h1:focus { outline: none; }
+svg { flex: none; }
+.icon { width: 1.15rem; height: 1.15rem; stroke: currentColor; fill: none;
+  stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.primary { background: var(--action); color: var(--on-action); padding: .8rem 1.3rem; }
+.primary:hover { background: var(--hover); }
+.secondary, .cite { background: var(--panel); border-color: var(--line); box-shadow: var(--shadow); }
+[data-theme=dark] :is(.secondary,.cite) { background: var(--raised); }
+[data-theme=dark] :is(.secondary,.cite):hover { background: var(--tint); }
+.wide { width: 100%; }
+.between { justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+.container { width: min(71rem, 100% - 5rem); margin-inline: auto; }
+header { background: var(--panel); border-bottom: 1px solid var(--line); }
+.bar { min-height: 4.6rem; justify-content: space-between; gap: 1.5rem; }
+.brand { font-size: 1.1rem; letter-spacing: -.04em; font-weight: 600; }
+.brand svg { width: 2rem; height: 2rem; }
+nav { gap: .25rem; }
+nav button, #tools button, .return, .review, #theme { color: var(--muted); font-weight: 400; }
+nav [aria-current] { background: var(--raised); color: var(--ink); font-weight: 600; }
+#theme, .review button { width: var(--target); padding: 0; flex: none; }
+#tools button { padding-inline: .45rem; }
+.avatar, .badge { display: inline-grid; place-items: center; flex: none; color: var(--accent);
+  background: var(--tint); font-weight: 600; font-size: .83rem; border-radius: 50%; width: 2.2rem; height: 2.2rem; }
+main { flex: 1; padding-block: clamp(2rem, 5vh, 3.5rem); }
+.review { padding: .85rem 0; font-size: .8rem; }
+.review .container { width: fit-content; max-width: calc(100% - 2rem); gap: .55rem;
+  background: var(--panel); padding: .2rem .3rem .2rem 1rem; box-shadow: var(--shadow);
+  border-radius: var(--radius); border: 1px solid var(--line); }
+.review strong { font-weight: 400; white-space: nowrap; }
+.review select { background: var(--panel); padding: 0 .5rem; height: var(--target);
+  border: none; border-left: 1px solid var(--line); }
+.stack { display: grid; align-content: start; gap: 1rem; min-width: 0; }
+.card, dialog, .prompts, .support, .conversation, .tasks, .desk, .check-device, .entry {
+  border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel);
+  padding: var(--gutter); box-shadow: var(--shadow);
+}
+label { font-size: .9rem; font-weight: 600; }
+input:not([type=checkbox]), textarea {
+  width: 100%; display: block; border: 1px solid var(--field); border-radius: .6rem;
+  padding: .8rem; background: var(--panel); margin-top: .5rem; font-size: 1rem; font-weight: 400;
+}
+::placeholder { color: var(--muted); opacity: 1; }
+input[aria-invalid=true] { border-color: var(--error); }
+.error { color: var(--error); font-size: .9rem; }
+.error:empty { display: none; }
+dialog { width: min(27rem, 100% - 2rem); color: var(--ink); box-shadow: var(--float); }
+dialog::backdrop { background: var(--veil); backdrop-filter: blur(.25rem); }
+dialog p { margin-block: .9rem 1.5rem; }
+@media (prefers-reduced-motion: no-preference) {
+  button { transition: background-color var(--fast), transform var(--fast), color var(--fast); }
+  button:active { transform: scale(.98); }
+  .suggestion .icon, .entry .primary .icon { transition: transform var(--fast); }
+  .suggestion:hover .icon, .entry .primary:hover .icon { transform: translateX(.2rem); }
+}
+
+/* A1 and A2. The landscape is decorative. Keep every control on a solid surface. */
+body:has(.auth) { background: var(--sky) var(--landscape) center / cover no-repeat; }
+body:has(.auth) header { background: transparent; border: none; }
+body:has(.auth) .bar { width: calc(100% - 5rem); min-height: 5.75rem; }
+body:has(.auth) :is(#tools button,#theme) { color: var(--ink); }
+body:has(.auth) .utilities { gap: .3rem; }
+.auth { display: grid; place-items: center; padding-block: 2rem; }
+.entry {
+  width: min(100%, 28rem); text-align: center; box-shadow: var(--float);
+  padding: 2.1rem 2.4rem 1.75rem; border-radius: calc(var(--radius) + .45rem);
+}
+.entry h1 { font-size: 1.95rem; }
+.entry p { font-size: .97rem; line-height: 1.7; }
+.entry .primary { margin-top: .75rem; font-size: .97rem; }
+.entry .return { padding: 0; justify-self: start; }
+.entry form { text-align: left; margin-top: .4rem; }
+.entry form .primary { margin-top: .3rem; }
+.entry .row button { font-size: .87rem; padding-inline: .1rem; }
+.entry [data-action=help] { color: var(--muted); font-weight: 400; }
+.letter { margin: 0 auto .4rem; }
+#otp { font-size: 1.5rem; text-align: center; letter-spacing: .44em;
+  padding: .7rem .25rem .7rem .65em; font-variant-numeric: tabular-nums; }
+#otp::placeholder { letter-spacing: .12em; }
+.hint { background: var(--raised); font-size: .85rem; }
+.hint:hover { background: var(--tint); }
+
+/* A3 and A4. One appointment above the work list, with help to the side. */
+.page-title { margin-bottom: 1.65rem; }
+.update { gap: .8rem; flex-wrap: wrap; }
+.update button { font-size: .84rem; padding-inline: .6rem; }
+.columns { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.columns > div.stack { gap: 1.5rem; }
+.meeting, .desk { padding: 0; overflow: hidden; }
+.appointment {
+  background: linear-gradient(90deg, var(--sky) 40%, transparent 75%),
+    var(--landscape) right 47% / 95% auto no-repeat, var(--sky);
+  color: var(--ink); padding: var(--gutter); font-size: .95rem;
+}
+.appointment h2 { font-size: .98rem; letter-spacing: 0; }
+.time { font-size: clamp(2.25rem, 3.65vw, 3.25rem); line-height: 1.2; font-weight: var(--weight);
+  letter-spacing: -.045em; margin-block: 1.3rem .45rem; }
+.details { display: grid; grid-template-columns: 1fr 1fr; padding: 1.7rem var(--gutter); gap: 1rem; }
+.details .row { align-items: start; gap: .9rem; }
+.details .icon, .task .icon, .prompts h2 .icon, .support h2 .icon {
+  width: 2.4rem; height: 2.4rem; padding: .6rem; border-radius: .7rem; color: var(--accent); background: var(--tint);
+}
+.details h3 { margin-block: .25rem; }
+.details p, .task p, .support p, .scope p { font-size: .9rem; }
+.tasks, .prompts, .support { padding: 1.45rem 1.6rem; }
+.task { padding-top: 1.25rem; margin-top: 1rem; border-top: 1px solid var(--line); gap: .8rem; }
+.task .row { gap: .9rem; font-size: .96rem; }
+.task p { margin-top: .2rem; }
+.pending { font-size: .8rem; color: var(--waiting); background: var(--pending);
+  border-radius: 100vmax; padding: .3rem .6rem; width: fit-content; }
+.pending::before { content: ""; display: inline-block; border-radius: 50%; width: .4rem;
+  height: .4rem; background: currentColor; margin: 0 .45rem .1rem 0; }
+.prompts { gap: 0; padding-bottom: .5rem; }
+.prompts h2 { margin-bottom: .55rem; }
+.suggestion {
+  font-size: .92rem; font-weight: 400; text-align: left; padding: 1rem 0;
+  justify-content: space-between; line-height: 1.6; border-radius: 0;
+}
+.suggestion + .suggestion { border-top: 1px solid var(--line); }
+.suggestion:hover { color: var(--accent); background: transparent; }
+.suggestion .icon { width: 1rem; color: var(--muted); }
+.support { gap: .8rem; }
+.support button { justify-self: start; margin-top: .3rem; }
+.support h2 .icon, .task .icon { background: var(--raised); color: var(--muted); }
+.bubble { padding: .9rem 1.2rem; border-radius: 1.15rem 1.15rem .25rem 1.15rem;
+  background: var(--tint); justify-self: end; max-width: 90%; overflow-wrap: anywhere; }
+.conversation h2 { font-size: .95rem; letter-spacing: 0; color: var(--accent); margin-top: .45rem; }
+.answer { display: grid; justify-items: start; gap: .55rem; margin-left: 1.8rem; }
+.answer p { color: var(--ink); line-height: 1.7; font-size: .95rem; }
+.answer + .answer { border-top: 1px solid var(--line); padding-top: 1rem; }
+.cite { font-size: .83rem; padding: .5rem .75rem; text-align: left; }
+.composer { display: flex; padding: .5rem; border: 1px solid var(--field); border-radius: 1rem;
+  margin-top: .8rem; align-items: end; background: var(--panel); box-shadow: var(--shadow); }
+.composer textarea { background: transparent; padding: .6rem; margin: 0; border: 0; resize: vertical; }
+.composer button { width: var(--target); flex: none; height: var(--target); padding: 0; }
+.composer .icon { transform: rotate(-90deg); }
+
+/* I1 to I4. Keep the reservation visible during the device check. */
+.scope { padding: 1.375rem 1.75rem; gap: .75rem; }
+.scope p { font-size: .94rem; }
+.bookings { padding: 0; margin: 0; list-style: none; }
+.booking-row {
+  display: grid; grid-template-columns: .8fr 1.15fr 1fr 1fr 1.2fr 7.25rem;
+  gap: 1rem; align-items: center; padding: 1.4rem 1.75rem; border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.headings { background: var(--raised); color: var(--muted); font-size: .9rem; padding-block: 0.875rem; }
+.done { color: var(--success); font-size: .875rem; }
+.check-device { display: grid; grid-template-columns: 4fr 5fr; align-items: start; padding: 2rem; gap: 5%; }
+.reservation { padding: 1.75rem; border-radius: 0.875rem; background: var(--raised); }
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.15rem; align-items: baseline;
+  border-top: 1px solid var(--line); padding-top: 1.5rem; margin-top: 1.5rem; }
+.facts dd { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+#match { padding: 1.75rem 5% 0 0; }
+#match p { font-size: .94rem; }
+#match input[type=checkbox] { margin: 0; width: 1.25rem; height: 1.25rem; accent-color: var(--action); flex: none; }
+#match label.row { min-height: 2.75rem; cursor: pointer; }
+#match button + button { margin-top: -.5rem; }
+dialog p:has(+ .effect) { color: var(--ink); margin-bottom: .75rem; }
+.effect { font-size: .93rem; }
+@media (min-width: 54rem) {
+  .booking-row small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .booking-row:focus-within, .bookings li:hover { background: var(--raised); }
+  .bookings li:last-child { border-radius: 0 0 var(--radius) var(--radius); }
+}
+@media (width < 54rem) {
+  .scope { padding: 1.25rem; background: var(--raised); border-radius: var(--radius) var(--radius) 0 0; }
+  .bookings li { grid-template-columns: 1fr 1fr; padding: 1.25rem; gap: 1rem 0.625rem; }
+  .booking-row small { display: block; margin-bottom: 0.25rem; }
+  .headings { display: none; }
+  .bookings .pending { margin: 0; }
+  .done { grid-column: 1 / -1; min-height: 2.75rem; }
+  .check-device { grid-template-columns: 1fr; padding: 0; gap: 1.375rem; border: none; background: none; }
+  .reservation { padding: 1.25rem; }
+  .facts { gap: .55rem; padding-top: 0.875rem; margin-top: 0.875rem; }
+  #match { padding: 0; }
+}
+
+@media (max-width: 68rem) {
+  .container, body:has(.auth) .bar { width: calc(100% - 3rem); }
+  .bar, .columns, .columns > div.stack { gap: 1rem; }
+  .tasks, .prompts, .support { padding-inline: 1.2rem; }
+  .details .row { gap: .5rem; }
+}
+@media (max-width: 57rem) {
+  .columns { grid-template-columns: minmax(0, 1fr); }
+  .time { font-size: 2.65rem; }
+  .bar, .utilities, nav { gap: .2rem; }
+  .avatar { display: none; }
+}
+@media (max-width: 44rem) {
+  .container, body:has(.auth) .bar { width: calc(100% - 2rem); }
+  .bar, body:has(.auth) .bar { flex-wrap: wrap; min-height: 4.3rem; }
+  .brand { font-size: .98rem; gap: .45rem; }
+  .brand svg { width: 1.75rem; height: 1.75rem; }
+  #tools button { font-size: .82rem; padding-inline: .15rem; }
+  nav:not(:empty) { order: 1; flex: 0 0 100%; padding-bottom: .5rem; }
+  .bar:has(nav:not(:empty)) { padding-top: .5rem; }
+  nav button { flex: 1; }
+  main { padding-block: 1.4rem; }
+  .auth { padding-block: 1rem; }
+  .entry { padding: 1.55rem 1.2rem 1.2rem; }
+  .entry h1 { font-size: 1.6rem; }
+  .entry p { font-size: .93rem; }
+  .review strong span { display: none; }
+  .review select { flex: 1; }
+  .page-title { margin-bottom: 1rem; }
+  .page-title:has(.update) { gap: .1rem; }
+  .appointment, .appointment h2 { font-size: .87rem; }
+  .time { font-size: clamp(1.7rem, 8.5vw, 2.45rem); margin-block: 1rem .4rem; }
+  .details { grid-template-columns: 1fr; padding: 1.2rem; }
+  .details .row { gap: .85rem; }
+  .details h3 { margin-block: .15rem; }
+  .task { padding-top: 1rem; }
+  .task .pending { margin-left: 3.3rem; }
+  .update { gap: .15rem; justify-content: space-between; flex: 1 1 100%; }
+  .update small, .update button { font-size: .77rem; }
+  .update button { padding-inline: .1rem; }
+  .update .icon { width: 1rem; }
+  .bubble { max-width: 95%; padding: .75rem .85rem; }
+  .conversation { padding: 1rem; }
+  .answer { margin-left: 0; }
+}
+@media (max-width: 34rem) {
+  .appointment { background-size: 100% 100%, auto 100%; background-position: center, right center; }
+  .appointment { background-image: linear-gradient(90deg, var(--sky) 58%, transparent 98%), var(--landscape); }
+  body:has(.auth) { background-position: 48% center; }
+}
+@media (max-width: 23rem) {
+  #tools .icon, nav .icon, .update .icon { display: none; }
+  nav button { padding-inline: .15rem; }
+  .update small { font-size: .75rem; }
+}

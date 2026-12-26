@@ -6,6 +6,28 @@
 
 An opens an invitation on a phone, checks the schedule and asks about device pickup. IT uses the same portal on a desktop to confirm handover. Both see consistent forms and status indicators. Current permissions determine navigation and actions.
 
+## UI-01 · Screen map and interaction notes
+
+Follow [An from invitation to Q&A](../design/ui-01/README.md#an-opens-an-invitation) or [IT from the handover list to a receipt](../design/ui-01/README.md#it-verifies-a-device). Each map identifies permission checks, data changes and [recovery actions](../design/ui-01/README.md#recovery-and-accessibility).
+
+### Wireframes by viewport
+
+[Open the local prototype](../design/ui-01/README.md#try-the-wireframes) to try the interactions. Use the [theme comparison](../design/ui-01/compare.html) from a local checkout to see both styles. The screenshots below show the light theme. Use the selector at the bottom of the prototype to switch scenarios.
+
+| Screen and design intent | 360 px | 1440 px |
+|---|---|---|
+| **A1 · Invitation.** Explain what verification unlocks. Keep the request button and expired invitation help together. | [Mobile](../design/ui-01/screens/invite-360.png) | [Desktop](../design/ui-01/screens/invite-1440.png) |
+| **A2 · Verification.** Keep the code in one field. Place resend and HR help below the main action. | [Mobile](../design/ui-01/screens/code-360.png) | [Desktop](../design/ui-01/screens/code-1440.png) |
+| **A3 · Schedule.** Show the local time, location and manager before the task list. Place suggested questions below the meeting on small screens. | [Mobile](../design/ui-01/screens/schedule-360.png) | [Desktop](../design/ui-01/screens/schedule-1440.png) |
+| **A4 · Q&A.** Keep each citation beside the answer it supports. Preserve verified parts if another source disappears. | [Mobile](../design/ui-01/screens/chat-360.png) | [Desktop](../design/ui-01/screens/chat-1440.png) |
+| **I1 · IT list.** Keep each person's time, code and asset together when the row stacks. | [Mobile](../design/ui-01/screens/it-360.png) | [Desktop](../design/ui-01/screens/it-1440.png) |
+| **I2 · Device check.** Keep the reserved codes beside the form on desktop and above it on mobile. | [Mobile](../design/ui-01/screens/match-360.png) | [Desktop](../design/ui-01/screens/match-1440.png) |
+| **I3 · Confirmation.** Repeat the details in a dialog. Put initial focus on returning to the checks. | [Mobile](../design/ui-01/screens/review-360.png) | [Desktop](../design/ui-01/screens/review-1440.png) |
+
+![Desktop schedule showing An's 09:00 appointment with Hà at first-floor reception and links to questions](../design/ui-01/screens/schedule-1440.png)
+
+**Test scenarios.** Include expired invitations, retries, empty and unavailable schedules, lost citation access, swapped asset tags, stale reservations and duplicate confirmation. The [walkthrough report](../reports/ui-01-ui-ux-design.md) records the steps and separates prototype observations from server checks planned for integration.
+
 ## Web application structure
 
 ```text

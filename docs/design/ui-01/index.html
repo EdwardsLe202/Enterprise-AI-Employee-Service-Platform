@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>UI-01 · Cổng nhân viên</title>
+  <link rel="stylesheet" href="fonts/font.css">
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="preview.css">
+  <script defer src="handover.js"></script>
+  <script defer src="preview.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container bar">
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 36 36" width="36" height="36">
+          <rect width="36" height="36" rx="11" fill="var(--action)"/>
+          <circle cx="18" cy="11" r="4" fill="var(--on-action)"/>
+          <path d="M7 16q12 0 12 13Q7 28 7 16" fill="var(--on-action)" opacity=".66"/>
+          <path d="M29 16Q17 16 17 29Q29 28 29 16" fill="var(--on-action)"/>
+        </svg>
+        Cổng nhân viên
+      </div>
+      <nav aria-label="Điều hướng"></nav>
+      <div class="utilities">
+        <button id="theme" type="button" aria-label="Giao diện tối" aria-pressed="false"></button>
+        <div id="tools"></div>
+      </div>
+    </div>
+  </header>
+  <main class="container"></main>
+  <aside aria-label="Điều khiển bản mẫu" class="review">
+    <div class="container">
+      <strong>UI-01 <span>· Bản mẫu</span></strong>
+      <select id="scene" aria-label="Chọn kịch bản mẫu"></select>
+      <button data-action="reset" aria-label="Đặt lại bản mẫu" title="Đặt lại bản mẫu"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
+    </div>
+  </aside>
+  <dialog aria-labelledby="dialog-title"></dialog>
+  <noscript>Bật JavaScript để thử các màn hình mẫu.</noscript>
+</body>
+</html>
