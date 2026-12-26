@@ -6,6 +6,7 @@ import { PageHeading } from "@/components/layouts/page-heading";
 import { ScheduleCard } from "@/components/shared/schedule-card";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { useWorkspace } from "../auth/workspace";
 import { request, type Profile } from "../auth/session";
 import styles from "./schedule.module.css";
 
@@ -25,7 +26,7 @@ type Task = {
   due_at: string | null;
   completed_at: string | null;
 };
-type View = { profile: Profile; schedule: Schedule; tasks: Task[] };
+type View = { profile: Profile; schedule: Schedule; tasks: Task[] | null };
 
 const labels: Record<string, string> = {
   "First-floor reception": "Sảnh lễ tân tầng 1",
@@ -45,27 +46,42 @@ function translate(value: string) {
   return labels[value] ?? value;
 }
 
-async function load(day: string, signal: AbortSignal): Promise<View> {
-  async function read(path: string, csrf?: string) {
-    const result = await request(path, { signal, headers: csrf ? { "X-CSRF-Token": csrf } : {} });
+async function load(profile: Profile, day: string, signal: AbortSignal, deny: () => void): Promise<View> {
+  async function read(path: string) {
+    const result = await request(path, { signal, headers: { "X-CSRF-Token": profile.csrf_token } });
     if (result.status === 401 || result.status === 403) {
-      if (!signal.aborted) window.location.replace("/invitation");
+      if (!signal.aborted) {
+        if (result.status === 401) window.location.replace("/invitation");
+        else deny();
+      }
       throw new Error();
     }
     if (!result.ok) throw new Error();
     return result.json();
   }
-  const profile: Profile = await read("/me");
   if (!profile.capabilities.includes("view_own_schedule")) throw new Error();
   const date = day || (profile.start_date > profile.today ? profile.start_date : profile.today);
   const [schedule, checklist] = await Promise.all([
-    read(`/me/schedule?date=${encodeURIComponent(date)}`, profile.csrf_token),
-    profile.capabilities.includes("view_own_tasks") ? read("/me/tasks", profile.csrf_token) : null,
+    read(`/me/schedule?date=${encodeURIComponent(date)}`),
+    profile.capabilities.includes("view_own_tasks") ? read("/me/tasks") : null,
   ]);
-  return { profile, schedule, tasks: checklist?.tasks ?? [] };
+  return { profile, schedule, tasks: checklist?.tasks ?? null };
 }
 
 function Details({ profile, schedule, tasks }: View) {
+  const [blocked, setBlocked] = useState(false);
+  useEffect(() => {
+    function followLink() {
+      const hash = location.hash;
+      setBlocked(hash === "#tasks" && !tasks);
+      if (hash === "#tasks" || hash === "#support") {
+        document.getElementById(hash.slice(1))?.focus();
+      }
+    }
+    followLink();
+    window.addEventListener("hashchange", followLink);
+    return () => window.removeEventListener("hashchange", followLink);
+  }, [tasks]);
   const timeZone = profile.office.timezone;
   const time = (value: string) => new Date(value).toLocaleTimeString("vi-VN", {
     timeZone, hour: "2-digit", minute: "2-digit",
@@ -92,26 +108,29 @@ function Details({ profile, schedule, tasks }: View) {
               role: meeting.manager ? "Quản lý trực tiếp" : "Liên hệ Nhân sự",
             }} />
         ))}
-        <Card className="p-5 sm:p-6">
-          <h2>Việc cần làm khi nhận việc</h2>
-          {!tasks.length && <p className="mt-3 text-muted">Chưa có công việc nào.</p>}
-          {tasks.map(task => (
-            <div key={task.id} className="mt-4 flex flex-wrap items-center gap-4 border-t border-line pt-5">
-              <span className="rounded-xl bg-raised p-2.5 text-muted"><ListChecks size={20} aria-hidden="true" /></span>
-              <div className="grow">
-                <p className="font-semibold">{translate(task.label)}</p>
-                <p className="mt-1 text-caption text-muted">
-                  {translate(task.responsible_role)}
-                  {task.due_at && ` · ${time(task.due_at)} · ${new Date(task.due_at).toLocaleDateString("vi-VN", { timeZone })}`}
-                </p>
+        {blocked && <p role="alert" className="text-warning">Bạn không có quyền xem danh sách công việc.</p>}
+        {tasks && (
+          <Card id="tasks" tabIndex={-1} className="p-5 sm:p-6">
+            <h2>Việc cần làm khi nhận việc</h2>
+            {!tasks.length && <p className="mt-3 text-muted">Chưa có công việc nào.</p>}
+            {tasks.map(task => (
+              <div key={task.id} className="mt-4 flex flex-wrap items-center gap-4 border-t border-line pt-5">
+                <span className="rounded-xl bg-raised p-2.5 text-muted"><ListChecks size={20} aria-hidden="true" /></span>
+                <div className="grow">
+                  <p className="font-semibold">{translate(task.label)}</p>
+                  <p className="mt-1 text-caption text-muted">
+                    {translate(task.responsible_role)}
+                    {task.due_at && ` · ${time(task.due_at)} · ${new Date(task.due_at).toLocaleDateString("vi-VN", { timeZone })}`}
+                  </p>
+                </div>
+                <span className={`rounded-full px-3 py-1 text-caption ${task.completed_at
+                  ? "bg-success/10 text-success" : "bg-warning/10 text-warning"}`}>
+                  {task.completed_at ? "Đã hoàn thành" : "Chưa hoàn thành"}
+                </span>
               </div>
-              <span className={`rounded-full px-3 py-1 text-caption ${task.completed_at
-                ? "bg-success/10 text-success" : "bg-warning/10 text-warning"}`}>
-                {task.completed_at ? "Đã hoàn thành" : "Chưa hoàn thành"}
-              </span>
-            </div>
-          ))}
-        </Card>
+            ))}
+          </Card>
+        )}
       </div>
       <aside id="support" tabIndex={-1} className="grid gap-5">
         <Card className="p-5 sm:p-6">
@@ -145,6 +164,7 @@ function Details({ profile, schedule, tasks }: View) {
 }
 
 export function Dashboard() {
+  const { profile, deny } = useWorkspace();
   const [day, setDay] = useState("");
   const [refresh, setRefresh] = useState(0);
   const [view, setView] = useState<View | "loading" | "error">("loading");
@@ -157,33 +177,19 @@ export function Dashboard() {
   useEffect(() => {
     const controller = new AbortController();
     const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(12000)]);
-    load(day, signal).then(data => {
+    load(profile, day, signal, deny).then(data => {
       if (!controller.signal.aborted) setView(data);
     }).catch(() => {
       if (!controller.signal.aborted) setView("error");
     });
-    function clear() {
-      controller.abort();
-      setView("loading");
-    }
-    function visibility() {
-      if (document.hidden) clear();
-      else reload();
-    }
-    window.addEventListener("pagehide", clear);
-    document.addEventListener("visibilitychange", visibility);
-    return () => {
-      controller.abort();
-      window.removeEventListener("pagehide", clear);
-      document.removeEventListener("visibilitychange", visibility);
-    };
-  }, [day, refresh]);
+    return () => controller.abort();
+  }, [day, refresh, profile, deny]);
 
   if (view === "loading") return <ScheduleCard title="Lịch đón" state="loading" message="Đang tải lịch đón…" />;
   if (view === "error") return (
     <ScheduleCard title="Lịch đón" state="error" message="Chưa tải được lịch đón. Vui lòng thử lại." onRetry={reload} />
   );
-  const { profile, schedule } = view;
+  const { schedule } = view;
   return (
     <>
       <PageHeading title={`Xin chào, ${profile.display_name}!`}>
