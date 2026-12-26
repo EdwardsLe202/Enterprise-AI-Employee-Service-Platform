@@ -8,6 +8,11 @@ Open `docs/design/ui-01/index.html` locally. Use the scenario selector at the bo
 
 A browser walkthrough with synthetic data ran in Chromium 151 at **360 × 800**, **768 × 900** and **1440 × 900** CSS pixels. All starting states fit the page width. The walkthrough checked the interactions below at all three sizes. No external requests or JavaScript errors were observed. Full-page captures include content below the fold.
 
+## Responsive review
+
+- The [Taste Skill browser check](https://github.com/Leonxlnx/taste-skill/blob/033b4aa63209158a6a8dd90c8a20bc2e782efbca/skills/taste-skill/scripts/look.mjs) inspected the invitation at 320, 390, 768, 1024 and 1440 px. The 11-step interaction passed at 390 and 1440 px. It covered sample code entry, expired invitation guidance, the HR dialog and focus restoration after Escape.
+- A separate Chromium pass checked all 13 starting states at 16 widths from 320 to 1280 px with reduced motion. The 320 px case used 120% root text size. No horizontal overflow was detected in the 208 checks. The final pass followed adjustments to the tablet illustration crop and the narrow navigation labels.
+
 ## An's first day
 
 | Scenario | Action | Observed result |
@@ -27,10 +32,11 @@ A browser walkthrough with synthetic data ran in Chromium 151 at **360 × 800**,
 | Scenario | Action | Observed result |
 |---|---|---|
 | Missing permission | Select the denied IT scene. | The page shows access guidance and hides recipient names, booking codes, device tags and handover controls. |
+| Return to list | Open Bình's reservation and cancel verification. | Focus returns to the check button on Bình's row. |
 | Swapped devices | Choose An. Enter Bình's code and device tag, check the recipient and submit. Correct only the booking code and try again. | The code mismatch blocks review first. The incorrect asset tag still blocks review after correcting the booking code. |
 | Review without writing | Enter An's matching details and open the confirmation dialog. Press Escape. | The dialog repeats An, `HN-241` and `LT-014`. Closing it returns focus to review without recording success. |
 | Changed reservation | Choose the conflict scene. Verify the correct details and confirm. | A conflict replaces the form. Reloading the list requires a new check. No receipt appears. |
-| Successful handover | Confirm An's reservation in the normal IT scene, then return to the list. | The receipt identifies the assigned device. Only Bình's row still offers a handover action. |
+| Successful handover | Confirm An's reservation in the normal IT scene, then return to the list. | The receipt identifies the assigned device. Only Bình's row still offers a handover action. After completing Bình's handover, both rows show completion and neither offers another action. |
 
 ## Follow-up checks for implementation
 

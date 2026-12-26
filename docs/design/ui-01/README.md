@@ -6,7 +6,7 @@ Two separate sessions share the same product. An needs to know **when to arrive,
 
 ## Try the wireframes
 
-From the repository root on macOS, run `open docs/design/ui-01/index.html`. On other platforms open [index.html](index.html) in a browser from a local checkout. Keep the adjacent CSS, JavaScript and SVG files together. No server, Docker stack or network connection is required.
+From the repository root on macOS, run `open docs/design/ui-01/index.html`. On other platforms open [index.html](index.html) in a browser from a local checkout. Keep the adjacent CSS, JavaScript, SVG and font files together. No server, Docker stack or network connection is required.
 
 - Choose **Send verification code**, use the sample code button, then verify. On the schedule, try the first suggested question and open either citation.
 - Use the selector at the bottom of the page to jump to an error or switch to IT. The circular arrow restarts the walkthrough. These controls belong to the prototype only. Loading a scene directly starts a new fixture.
@@ -15,6 +15,12 @@ From the repository root on macOS, run `open docs/design/ui-01/index.html`. On o
 The schedule follows the [plan 01 fixture](../../../fixtures/README.md). Questions use scripted answers based on the [example conversation](../../specs/06-api-specification.md#questions). The IT list is a separate, later scenario with invented reservation and asset identifiers. Nothing sends email, authenticates a user, calls a model or writes to PostgreSQL. The product copy is Vietnamese. Colors and component details are provisional until UI-02 and UI-03.
 
 [Screen comparisons](../../specs/09-frontend-architecture.md#wireframes-by-viewport) · [Fixture walkthrough and results](../../reports/ui-01-ui-ux-design.md)
+
+## Visual direction
+
+The [Taste Skill workspace guide](https://github.com/Leonxlnx/taste-skill/blob/033b4aa63209158a6a8dd90c8a20bc2e782efbca/skills/taste-skill/subskills/workspace/SKILL.md) informed the layout. An sees the arrival time first, with the location and manager directly below it. Suggestions sit beside the schedule on a wide screen and follow the task on a phone. IT can compare the reservation with the two inputs side by side or read it immediately above them.
+
+The [reception illustration](campus.svg) connects the invitation with the first appointment. On narrow screens the schedule gives that space to the time and place. The preview uses the portal's Be Vietnam Pro typeface. The local Latin and Vietnamese subsets come from `@fontsource/be-vietnam-pro` and include the [SIL Open Font License](fonts/OFL.txt).
 
 ## An opens an invitation
 
