@@ -6,6 +6,10 @@
 
 An opens an invitation on a phone, checks the schedule and asks about device pickup. IT uses the same portal on a desktop to confirm handover. Both see consistent forms and status indicators. Current permissions determine navigation and actions.
 
+## UI-01 · Screen map and interaction notes
+
+Follow [An from invitation to Q&A](../design/ui-01/README.md#an-opens-an-invitation) or [IT from the handover list to a receipt](../design/ui-01/README.md#it-verifies-a-device). Each map identifies permission checks, data changes and [recovery actions](../design/ui-01/README.md#recovery-and-accessibility).
+
 ## Web application structure
 
 ```text
