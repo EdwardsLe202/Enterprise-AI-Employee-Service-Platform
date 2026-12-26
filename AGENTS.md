@@ -14,6 +14,14 @@
 - Stage specific paths or hunks with `git add -- <path>` or `git add -p`. Before each commit, verify the branch and review `git diff --cached` and `git diff --cached --check`. Write specific English subjects following [CONTRIBUTING.md](CONTRIBUTING.md#commit-scope).
 - Preserve individual commits during review. Do not squash them or rewrite branch history on your own.
 
+## API documentation (OpenAPI and Swagger UI)
+
+- Document every new or changed API endpoint in English in the same PR as its implementation. Complete and verify the OpenAPI documentation before merging.
+- Group operations by feature using tags such as `Authentication`, `Employees`, `Onboarding` and `Health`. Give each operation a clear summary and describe its purpose, permissions and side effects.
+- Define the parameters, request body and response schemas. Include realistic examples using synthetic data. Document each applicable success and error status, the error body and how the caller should respond.
+- Declare authentication and required headers, including `X-CSRF-Token` and `Idempotency-Key` where applicable. Explain how to use **Try it out** with a local test account. Never expose credentials or weaken access controls to make an example work.
+- Check `/openapi.json` against the implementation and inspect the affected operations in Swagger UI at `/docs`. Test **Try it out** with synthetic data where supported. Record the results and any limitations in the PR.
+
 ## Before handover and merge
 
 - Review the diff, run relevant tests and update the documentation in English. Identify skipped and failed checks. Keep `.env`, secrets and real employee data out of Git, handover notes and PRs.
