@@ -2,6 +2,7 @@ import type { NextRequest } from "next/server";
 
 // Only these endpoints share the portal's origin. Never forward arbitrary headers or paths.
 const allowed = new Set([
+  "POST /api/v1/auth/local-hr",
   "POST /api/v1/auth/invitations/challenge",
   "POST /api/v1/auth/invitations/verify",
   "DELETE /api/v1/auth/session",

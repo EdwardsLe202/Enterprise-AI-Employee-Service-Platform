@@ -11,6 +11,7 @@ import styles from "./invitation.module.css";
 
 export function Invitation() {
   const [token, setToken] = useState<string>();
+  const [localHR, setLocalHR] = useState(false);
   const [challenge, setChallenge] = useState("");
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -20,7 +21,9 @@ export function Invitation() {
 
   useEffect(() => {
     function openLink() {
-      const secret = new URLSearchParams(location.hash.slice(1)).get("token");
+      const params = new URLSearchParams(location.hash.slice(1));
+      const secret = params.get("hr") || params.get("token");
+      if (secret) setLocalHR(!!params.get("hr"));
       if (location.hash) history.replaceState(history.state, "", location.pathname);
       if (secret) {
         setChallenge("");
@@ -46,6 +49,13 @@ export function Invitation() {
     setFailed(false);
     setChallenge("");
     try {
+      if (localHR) {
+        const response = await post("/auth/local-hr", { token });
+        if (!response.ok) throw new Error();
+        notifySessionChange();
+        window.location.replace("/hr");
+        return;
+      }
       const response = await post("/auth/invitations/challenge", { token });
       if (response.status !== 202) throw new Error();
       setChallenge((await response.json()).challenge_id);
@@ -72,6 +82,15 @@ export function Invitation() {
       setPending(false);
     }
   }
+
+  if (localHR) return (
+    <Card className="grid w-full max-w-md gap-5 p-8 text-center shadow-panel">
+      <h1>Không gian nhân sự</h1>
+      <p className="text-muted">Bạn đang mở tài khoản HR mẫu của Linh trên máy này.</p>
+      <Button onClick={send} disabled={pending}>{pending ? "Đang mở…" : "Vào trang nhân sự"}</Button>
+      {failed && <p role="alert" className="text-error">Liên kết không còn hiệu lực. Hãy tạo liên kết mới.</p>}
+    </Card>
+  );
 
   return (
     <Card className="w-full max-w-[28rem] px-5 py-7 text-center shadow-panel sm:p-10">

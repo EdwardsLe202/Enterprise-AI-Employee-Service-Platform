@@ -165,3 +165,21 @@ def test_schedule_rejects_a_stale_window(hr, kind):
     assert hr.patch(
         url, json={"version": latest["version"], "location": "Room B"}, headers=key()
     ).is_success
+
+
+def test_local_handoff_is_single_use_and_unavailable_outside_local(browser, monkeypatch):
+    import asyncio
+
+    from fixtures.hr_login import main
+
+    client, inbox = browser
+    url = "/api/v1/auth/local-hr"
+    assert client.post(url, json={"token": "sample"}).status_code == 404
+    monkeypatch.setenv("APP_ENV", "local")
+    monkeypatch.setattr(app.state.settings, "app_env", "local")
+    asyncio.run(main())
+    link = inbox[-1][1].split("#hr=")[1].strip()
+    assert client.post(url, json={"token": "sample"}).status_code == 401
+    assert client.post(url, json={"token": link}).status_code == 204
+    assert client.post(url, json={"token": link}).status_code == 401
+    assert client.get(AN).is_success
