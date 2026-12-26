@@ -183,3 +183,41 @@ def test_local_handoff_is_single_use_and_unavailable_outside_local(browser, monk
     assert client.post(url, json={"token": link}).status_code == 204
     assert client.post(url, json={"token": link}).status_code == 401
     assert client.get(AN).is_success
+
+
+def test_office_transfer_changes_session_scope_and_denies_old_links(hr):
+    profile = hr.get("/api/v1/me").json()
+    assert profile["hr_offices"] == [OFFICE]
+    meeting = hr.get(AN).json()["appointments"][0]
+    other = uuid4()
+    with psycopg.connect(autocommit=True) as conn:
+        conn.execute(
+            """INSERT INTO offices (tenant_id,id,code,name,timezone)
+                        VALUES (%s,%s,'OTHER','Other','Asia/Ho_Chi_Minh')""",
+            (TENANT, other),
+        )
+        try:
+            conn.execute(
+                "UPDATE role_grants SET office_id=%s WHERE tenant_id=%s AND employee_id=%s",
+                (other, TENANT, fixture_id("HR01")),
+            )
+            next_profile = hr.get("/api/v1/me").json()
+            assert next_profile["capabilities"] == profile["capabilities"]
+            assert next_profile["hr_offices"] == [str(other)]
+            assert hr.get(AN).status_code == 404
+            assert hr.get(EMPLOYEES).json()["employees"] == []
+            assert hr.get(HR + "/directory").json()["managers"] == []
+            assert (
+                hr.patch(
+                    HR + "/appointments/" + meeting["id"],
+                    headers=key(),
+                    json={"version": meeting["version"], "location": "Other"},
+                ).status_code
+                == 404
+            )
+        finally:
+            conn.execute(
+                "UPDATE role_grants SET office_id=%s WHERE tenant_id=%s AND employee_id=%s",
+                (OFFICE, TENANT, fixture_id("HR01")),
+            )
+            conn.execute("DELETE FROM offices WHERE tenant_id=%s AND id=%s", (TENANT, other))

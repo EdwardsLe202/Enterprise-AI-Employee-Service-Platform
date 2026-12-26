@@ -129,18 +129,7 @@ async def authorize(request: Request):
             except ValueError:
                 raise Rejected(400, "invalid_key", "Thiếu mã yêu cầu.") from None
         tenant, actor = identity["tenant_id"], identity["employee_id"]
-        await cur.execute(
-            """
-            SELECT DISTINCT o.id FROM offices o JOIN role_grants g ON g.tenant_id=o.tenant_id
-            AND (g.office_id IS NULL OR g.office_id=o.id)
-            WHERE o.tenant_id=%s AND g.employee_id=%s AND g.role_code='HR_OPERATIONS'
-            AND g.granted_at<=now() AND g.revoked_at IS NULL
-        """,
-            (tenant, actor),
-        )
-        offices = [row["id"] for row in await cur.fetchall()]
-        if not offices:
-            raise Rejected(403, "forbidden", "Bạn không có quyền quản lý hồ sơ.")
+        offices = identity["hr_offices"]
         if key:
             await cur.execute("SELECT set_config('app.hr_actor',%s,true)", (str(actor),))
         yield HR(cur, request, tenant, actor, offices, key)

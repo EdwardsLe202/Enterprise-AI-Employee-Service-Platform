@@ -126,12 +126,15 @@ async def authenticated(conn: AsyncConnection, settings: Settings, token: str):
                     SELECT s.id, s.tenant_id, s.employee_id, s.invitation_id, e.display_name,
                            e.start_date, e.office_id, o.name, o.timezone,
                            (now() AT TIME ZONE o.timezone)::date AS today,
-                           EXISTS (
-                               SELECT FROM role_grants g
+                           ARRAY(
+                               SELECT DISTINCT office.id FROM role_grants g
+                               JOIN offices office ON office.tenant_id=g.tenant_id
+                                 AND (g.office_id IS NULL OR g.office_id=office.id)
                                WHERE (g.tenant_id,g.employee_id)=(s.tenant_id,s.employee_id)
                                  AND g.role_code='HR_OPERATIONS'
                                  AND g.granted_at<=now() AND g.revoked_at IS NULL
-                           ) AS can_issue
+                               ORDER BY office.id
+                           ) AS hr_offices
                     FROM sessions s
                     JOIN accounts a ON (a.tenant_id,a.id,a.employee_id)=
                                        (s.tenant_id,s.account_id,s.employee_id)
@@ -148,7 +151,7 @@ async def authenticated(conn: AsyncConnection, settings: Settings, token: str):
         if not identity:
             raise Unauthorized
         identity["capabilities"] = ["view_own_schedule", "view_own_tasks"]
-        if identity.get("can_issue"):
+        if identity.get("hr_offices"):
             # The HR endpoint still checks the target office and grant on each write.
             identity["capabilities"].extend(["issue_invitations", "manage_onboarding"])
         identity["csrf_token"] = digest(settings, "csrf", token).hex()
@@ -167,5 +170,7 @@ def profile(identity: dict):
             "timezone": identity["timezone"],
         },
         "capabilities": identity["capabilities"],
+        # A change of office scope invalidates a cached HR screen even if the role remains.
+        **({"hr_offices": identity["hr_offices"]} if identity.get("hr_offices") else {}),
         "csrf_token": identity["csrf_token"],
     }
