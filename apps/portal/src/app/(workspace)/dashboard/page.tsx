@@ -1,4 +1,4 @@
-import { Dashboard } from "@/features/onboarding/dashboard";
+import { Dashboard } from "@/features/onboarding/dashboard/dashboard";
 
 export const metadata = { title: "Lịch đón" };
 

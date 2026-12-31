@@ -1,74 +1,15 @@
-"use client";
-
 import { useEffect, useState } from "react";
-import { CircleHelp, Headphones, ListChecks, RefreshCw } from "lucide-react";
-import { PageHeading } from "@/components/layouts/page-heading";
+import { CircleHelp, Headphones, ListChecks } from "lucide-react";
 import { ScheduleCard } from "@/components/shared/schedule-card";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { useWorkspace } from "../auth/workspace";
-import { request, type Profile } from "../auth/session";
+import type { Profile } from "../../auth/types";
+import type { Schedule, Task } from "./types";
+import { translate } from "./labels";
 import styles from "./schedule.module.css";
 
-type Meeting = {
-  id: string;
-  starts_at: string;
-  ends_at: string;
-  kind: string;
-  location: string;
-  manager: string | null;
-};
-type Schedule = { date: string; as_of_at: string; appointments: Meeting[] };
-type Task = {
-  id: string;
-  label: string;
-  responsible_role: string;
-  due_at: string | null;
-  completed_at: string | null;
-};
 type View = { profile: Profile; schedule: Schedule; tasks: Task[] | null };
 
-const labels: Record<string, string> = {
-  "First-floor reception": "Sảnh lễ tân tầng 1",
-  "Meeting room B": "Phòng họp B",
-  "Main lobby": "Sảnh chính",
-  "Hanoi": "Hà Nội",
-  "Ho Chi Minh City": "TP. Hồ Chí Minh",
-  "Welcome the new employee": "Đón nhân viên mới",
-  LINE_MANAGER: "Quản lý trực tiếp",
-  EMPLOYEE: "Nhân viên",
-  HR_OPERATIONS: "Nhân sự",
-  IT_HELPDESK: "Hỗ trợ IT",
-  SECURITY: "An ninh",
-};
-
-function translate(value: string) {
-  return labels[value] ?? value;
-}
-
-async function load(profile: Profile, day: string, signal: AbortSignal, deny: () => void): Promise<View> {
-  async function read(path: string) {
-    const result = await request(path, { signal, headers: { "X-CSRF-Token": profile.csrf_token } });
-    if (result.status === 401 || result.status === 403) {
-      if (!signal.aborted) {
-        if (result.status === 401) window.location.replace("/invitation");
-        else deny();
-      }
-      throw new Error();
-    }
-    if (!result.ok) throw new Error();
-    return result.json();
-  }
-  if (!profile.capabilities.includes("view_own_schedule")) throw new Error();
-  const date = day || (profile.start_date > profile.today ? profile.start_date : profile.today);
-  const [schedule, checklist] = await Promise.all([
-    read(`/me/schedule?date=${encodeURIComponent(date)}`),
-    profile.capabilities.includes("view_own_tasks") ? read("/me/tasks") : null,
-  ]);
-  return { profile, schedule, tasks: checklist?.tasks ?? null };
-}
-
-function Details({ profile, schedule, tasks }: View) {
+export function Details({ profile, schedule, tasks }: View) {
   const [blocked, setBlocked] = useState(false);
   useEffect(() => {
     function followLink() {
@@ -160,58 +101,5 @@ function Details({ profile, schedule, tasks }: View) {
         </Card>
       </aside>
     </div>
-  );
-}
-
-export function Dashboard() {
-  const { profile, deny } = useWorkspace();
-  const [day, setDay] = useState("");
-  const [refresh, setRefresh] = useState(0);
-  const [view, setView] = useState<View | "loading" | "error">("loading");
-
-  function reload() {
-    setView("loading");
-    setRefresh(value => value + 1);
-  }
-
-  useEffect(() => {
-    const controller = new AbortController();
-    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(12000)]);
-    load(profile, day, signal, deny).then(data => {
-      if (!controller.signal.aborted) setView(data);
-    }).catch(() => {
-      if (!controller.signal.aborted) setView("error");
-    });
-    return () => controller.abort();
-  }, [day, refresh, profile, deny]);
-
-  if (view === "loading") return <ScheduleCard title="Lịch đón" state="loading" message="Đang tải lịch đón…" />;
-  if (view === "error") return (
-    <ScheduleCard title="Lịch đón" state="error" message="Chưa tải được lịch đón. Vui lòng thử lại." onRetry={reload} />
-  );
-  const { schedule } = view;
-  return (
-    <>
-      <PageHeading title={`Xin chào, ${profile.display_name}!`}>
-        <p className="text-caption text-muted">Cập nhật lúc {new Date(schedule.as_of_at).toLocaleTimeString("vi-VN", {
-          timeZone: profile.office.timezone,
-        })}</p>
-        <label className="text-caption">
-          <span className="sr-only">Ngày xem lịch</span>
-          <input type="date" className="min-h-control max-w-full rounded-control border border-field bg-surface px-3"
-            value={schedule.date} onChange={event => {
-              const selected = event.target.value;
-              if (selected && selected !== schedule.date) {
-                setView("loading");
-                setDay(selected);
-              }
-            }} />
-        </label>
-        <Button variant="ghost" onClick={reload} className="px-1 text-caption sm:px-2">
-          <RefreshCw size={16} aria-hidden="true" /> Làm mới
-        </Button>
-      </PageHeading>
-      <Details {...view} />
-    </>
   );
 }
