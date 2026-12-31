@@ -6,10 +6,10 @@ from uuid import UUID
 from fastapi import APIRouter, Depends
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
-from app.modules.onboarding.access import HR, Rejected, authorize
+from app.modules.onboarding.access import Access, Rejected, authorize
 
 router = APIRouter(prefix="/api/v1/hr")
-Scope = Annotated[HR, Depends(authorize, scope="function")]
+Scope = Annotated[Access, Depends(authorize, scope="function")]
 COLUMNS = "id,employee_id,office_id,kind,starts_at,ends_at,location,version"
 
 

@@ -1,12 +1,14 @@
-"""One session, tenant scope and transaction per HR request."""
+"""One authenticated account and tenant transaction per onboarding request."""
 
 import hmac
+from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from uuid import UUID
 
 from fastapi import Request
 from psycopg import AsyncCursor
 from psycopg.rows import dict_row
+from psycopg.types.json import Jsonb
 from pydantic import BaseModel
 
 from app.db.session import connect
@@ -27,13 +29,21 @@ async def reject(request: Request, exc: Rejected):
 
 
 @dataclass
-class HR:
+class Access:
     cur: AsyncCursor
     request: Request
     tenant: UUID
     actor: UUID
     offices: list[UUID]
     key: UUID | None
+    manager_offices: list[UUID]
+
+    async def lock_employee(self, employee_id: UUID):
+        # Serialize transfers and completion, then re-read access after any wait.
+        await self.cur.execute(
+            "SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))",
+            (f"{self.tenant}/{employee_id}",),
+        )
 
     def check(self, office: UUID):
         if office not in self.offices:
@@ -73,14 +83,16 @@ class HR:
             raise Rejected(409, "key_reused", "Mã yêu cầu đã được sử dụng.")
         return old["id"], old["result_ref"]
 
-    async def complete(self, operation: UUID, kind: str, row: dict, status: int):
+    async def complete(
+        self, operation: UUID, kind: str, row: dict, status: int, *, result_ref: UUID | None = None
+    ):
         correlation = self.request.state.request_id
         await self.cur.execute(
             """
             UPDATE operations SET result_code=%s,result_ref=%s,completed_at=now()
             WHERE tenant_id=%s AND id=%s RETURNING action
         """,
-            (str(status), row["id"], self.tenant, operation),
+            (str(status), result_ref or row["id"], self.tenant, operation),
         )
         action = (await self.cur.fetchone())["action"]
         await self.cur.execute(
@@ -103,21 +115,49 @@ class HR:
         await self.cur.execute(
             """
             INSERT INTO outbox_events (tenant_id,event_type,aggregate_type,aggregate_id,
-                aggregate_version,schema_version,correlation_id)
-            VALUES (%s,%s,%s,%s,%s,1,%s)
+                aggregate_version,schema_version,correlation_id,payload)
+            VALUES (%s,%s,%s,%s,%s,1,%s,%s)
         """,
-            (self.tenant, action, kind, row["id"], row.get("version", 2), correlation),
+            (
+                self.tenant,
+                action,
+                kind,
+                row["id"],
+                row.get("version", 2),
+                correlation,
+                Jsonb(
+                    {"valid_from_at": row["valid_from_at"].isoformat()}
+                    if "valid_from_at" in row
+                    else {}
+                ),
+            ),
         )
 
 
-async def authorize(request: Request):
+def require_scope(capability: str):
+    async def dependency(request: Request):
+        async with account_scope(request, capability) as access:
+            yield access
+
+    return dependency
+
+
+authorize = require_scope("manage_onboarding")
+manager_scope = require_scope("view_reports")
+
+
+@asynccontextmanager
+async def account_scope(request: Request, capability: str):
     settings = request.app.state.settings
     async with (
         await connect(settings) as conn,
         authenticated(conn, settings, request.cookies.get(COOKIE, "")) as identity,
         conn.cursor(row_factory=dict_row) as cur,
     ):
-        if "manage_onboarding" not in identity["capabilities"]:
+        if capability not in identity["capabilities"] and not (
+            capability == "read_onboarding"
+            and (identity.get("hr_offices") or identity.get("manager_offices"))
+        ):
             raise Rejected(403, "forbidden", "Bạn không có quyền quản lý hồ sơ.")
         key = None
         if request.method != "GET":
@@ -129,7 +169,15 @@ async def authorize(request: Request):
             except ValueError:
                 raise Rejected(400, "invalid_key", "Thiếu mã yêu cầu.") from None
         tenant, actor = identity["tenant_id"], identity["employee_id"]
-        offices = identity["hr_offices"]
         if key:
-            await cur.execute("SELECT set_config('app.hr_actor',%s,true)", (str(actor),))
-        yield HR(cur, request, tenant, actor, offices, key)
+            setting = "app.manager_actor" if capability == "view_reports" else "app.hr_actor"
+            await cur.execute("SELECT set_config(%s,%s,true)", (setting, str(actor)))
+        yield Access(
+            cur,
+            request,
+            tenant,
+            actor,
+            identity.get("hr_offices", []),
+            key,
+            identity.get("manager_offices", []),
+        )
