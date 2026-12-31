@@ -46,6 +46,8 @@ Commit lockfiles with dependency changes. Use `git add -p` to stage independent 
 
 ## Checks and pull requests
 
+When a change introduces or revises an architectural decision shared across features, record the rationale and implementation status in [`docs/adr/`](docs/adr/README.md) and link it from the relevant specification.
+
 1. Compare the changes with the acceptance criteria. Update documentation and record results and untested areas. Include only files within scope.
 2. Run `git diff --cached --check` and inspect `git diff --cached` before committing. For application code, run `make check`. For changes to service connectivity, also run `make up` and `make smoke` as described in the [README](README.md). For documentation-only changes, check links and formatting.
 3. Review the full change with `git diff --stat origin/main...HEAD`. Push the working branch with `git push -u origin HEAD` and open a PR targeting `main` using the [PR template](.github/pull_request_template.md). Write the title and description in English.

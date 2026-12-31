@@ -121,4 +121,4 @@ run `make up` to rebuild images. Removing the Mailpit container resets the test 
 With uv and Git installed locally, run `uvx pre-commit run --all-files` to check all files.
 Use `uvx pre-commit install` to run hooks on commit.
 
-[Troubleshooting](docs/runbooks/local-development.md) · [Technical decisions](docs/adr/0001-local-bootstrap.md) · [Test results](docs/reports/project-bootstrap.md)
+[Troubleshooting](docs/runbooks/local-development.md) · [Architecture decisions](docs/adr/README.md) · [Test results](docs/reports/project-bootstrap.md)
