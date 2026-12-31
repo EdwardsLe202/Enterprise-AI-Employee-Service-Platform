@@ -14,6 +14,10 @@ export type Employee = {
   timezone: string;
   start_date: string;
   department: string | null;
+  department_id: string | null;
+  manager_id: string | null;
+  valid_from_at: string | null;
+  version: number;
   manager: string | null;
   invitation_status: "sent" | "none" | "revoked" | "expired";
   appointment_count: number;
@@ -31,4 +35,4 @@ export type Detail = Employee & {
   appointments: Meeting[];
 };
 
-export type Mode = "new" | "detail" | "invite" | "revoke" | "schedule";
+export type Mode = "new" | "detail" | "invite" | "revoke" | "schedule" | "transfer";

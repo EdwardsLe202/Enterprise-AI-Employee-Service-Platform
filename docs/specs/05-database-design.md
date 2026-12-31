@@ -56,6 +56,8 @@ erDiagram
 
 **Manager changes.** Close the previous interval at the effective time and start the next one. Access to welcome schedules and tasks requires both `LINE_MANAGER` and a current direct reporting relationship. For historical reports use the relationship at event time. If An transfers on the 15th, late events from the 14th still belong to the old team.
 
+[Migration 008](../../services/api/migrations/versions/008_manager_tasks.py) restricts HR updates to the profile version and assignment end time. Manager updates can set the completion time and actor once for eligible tasks. [ADR 0004](../adr/0004-manager-access.md) describes how both operations coordinate and why the appointment date never determines current access.
+
 ## 3. Documents and citations
 
 ```mermaid

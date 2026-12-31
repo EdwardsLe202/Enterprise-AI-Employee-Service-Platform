@@ -10,6 +10,7 @@ from fastapi.responses import JSONResponse
 from psycopg.rows import dict_row
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.contracts import SESSION, TRY, SessionProfile, errors
 from app.db.session import connect
 from app.modules.auth.invitations import challenge
 from app.modules.auth.sessions import Unauthorized, authenticated, profile, verify
@@ -34,6 +35,7 @@ async def invalid_payload(request: Request, exc: RequestValidationError):
 
 def valid_query(request: Request) -> bool:
     filters = {
+        "/api/v1/manager/onboarding": {"date", "limit", "cursor"},
         "/api/v1/me/schedule": {"date"},
         "/api/v1/hr/employees": {"office_id", "start_date"},
     }
@@ -116,7 +118,17 @@ async def sign_in(payload: Verification, request: Request, response: Response):
             return profile(identity)
 
 
-@router.get("/me")
+@router.get(
+    "/me",
+    tags=["Authentication"],
+    summary="Read the current session and navigation grants",
+    description="Any signed-in user can read their own profile, current office grants and CSRF token. No writes."
+    + TRY,
+    response_model=SessionProfile,
+    response_model_exclude_none=True,
+    dependencies=SESSION,
+    responses=errors(400, 401, 422, 503),
+)
 async def me(request: Request):
     settings = request.app.state.settings
     async with (

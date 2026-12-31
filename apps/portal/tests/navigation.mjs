@@ -49,7 +49,7 @@ export async function checkNavigation(page, portal) {
   await mock("Quản lý", ["view_own_schedule", "view_own_tasks", "view_reports"]);
   await main.getByText("Xin chào, Quản lý!").waitFor();
   await tasks.waitFor();
-  assert.deepEqual((await nav.getByRole("link").allTextContents()).map(text => text.trim()), ["Lịch đón", "Công việc", "Trợ giúp"]);
+  assert.deepEqual((await nav.getByRole("link").allTextContents()).map(text => text.trim()), ["Lịch đón", "Công việc", "Trợ giúp", "Nhóm của tôi"]);
   assert.equal(reads, 1);
 
   await mock("HR", undefined);

@@ -8,13 +8,13 @@ import { Card } from "@/components/ui/card";
 import styles from "./invitation.module.css";
 
 export function Invitation() {
-  const { form, token, challenge, pending, failed, localHR, send, verify } = useInvitation();
+  const { form, token, challenge, pending, failed, localRole, send, verify } = useInvitation();
 
-  if (localHR) return (
+  if (localRole) return (
     <Card className="grid w-full max-w-md gap-5 p-8 text-center shadow-panel">
-      <h1>Không gian nhân sự</h1>
-      <p className="text-muted">Bạn đang mở tài khoản HR mẫu của Linh trên máy này.</p>
-      <Button onClick={send} disabled={pending}>{pending ? "Đang mở…" : "Vào trang nhân sự"}</Button>
+      <h1>{localRole === "hr" ? "Không gian nhân sự" : "Không gian quản lý"}</h1>
+      <p className="text-muted">{localRole === "hr" ? "Bạn đang mở tài khoản HR mẫu của Linh trên máy này." : "Bạn đang mở tài khoản quản lý mẫu trên máy này."}</p>
+      <Button onClick={send} disabled={pending}>{pending ? "Đang mở…" : localRole === "hr" ? "Vào trang nhân sự" : "Vào trang quản lý"}</Button>
       {failed && <p role="alert" className="text-error">Liên kết không còn hiệu lực. Hãy tạo liên kết mới.</p>}
     </Card>
   );

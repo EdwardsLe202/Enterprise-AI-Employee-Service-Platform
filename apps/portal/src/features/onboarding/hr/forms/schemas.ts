@@ -48,3 +48,27 @@ export function scheduleSchema(zone: string) {
 
 export type ProfileValues = z.infer<typeof profileSchema>;
 export type ScheduleValues = z.infer<ReturnType<typeof scheduleSchema>>;
+
+export function transferSchema(zone: string) {
+  return z
+    .object({
+      manager_id: z.string().min(1, "Chọn quản lý mới."),
+      department_id: z.string().min(1, "Chọn phòng ban."),
+      effective: z.string(),
+    })
+    .transform(({ effective, ...fields }, ctx) => {
+      if (!effective) return { ...fields, valid_from_at: "now" };
+      try {
+        const valid_from_at = instant(effective, zone);
+        if (Date.parse(valid_from_at) > Date.now()) return { ...fields, valid_from_at };
+      } catch {
+        // An invalid local time cannot be scheduled.
+      }
+      ctx.addIssue({
+        code: "custom",
+        path: ["effective"],
+        message: "Chọn giờ hợp lệ trong tương lai hoặc để trống để đổi ngay.",
+      });
+      return z.NEVER;
+    });
+}

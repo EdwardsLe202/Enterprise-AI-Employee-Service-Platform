@@ -13,7 +13,7 @@ from app.modules.auth.invitations import issue
 from app.modules.auth.router import COOKIE, failure
 from app.modules.auth.sessions import Unauthorized
 from app.modules.auth.tokens import digest, unpack
-from app.modules.onboarding.access import HR, Rejected, authorize
+from app.modules.onboarding.access import Access, Rejected, authorize
 
 router = APIRouter(prefix="/api/v1/hr")
 
@@ -134,7 +134,7 @@ class Revocation(BaseModel):
 async def revoke(
     invitation_id: UUID,
     payload: Revocation,
-    hr: Annotated[HR, Depends(authorize, scope="function")],
+    hr: Annotated[Access, Depends(authorize, scope="function")],
 ):
     invitation = await hr.one(
         """

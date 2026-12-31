@@ -29,10 +29,21 @@ export function Overview({
           <dd>{row.department || "—"}</dd>
         </div>
         <div>
-          <dt>Quản lý trực tiếp</dt>
+          <dt>Phân công gần nhất</dt>
           <dd>{row.manager || "—"}</dd>
         </div>
       </dl>
+      <div className={s.actions}>
+        {row.valid_from_at && (
+          <p>
+            Hiệu lực từ {day(localTime(row.valid_from_at, row.timezone))} ·{" "}
+            {localTime(row.valid_from_at, row.timezone).slice(11)}
+          </p>
+        )}
+        <Button variant="outline" onClick={() => open("transfer")}>
+          Đổi quản lý
+        </Button>
+      </div>
       <section>
         <h3>
           <Mail size={18} />

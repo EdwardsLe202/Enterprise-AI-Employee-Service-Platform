@@ -9,6 +9,7 @@ export const destinations = [
   { label: "Lịch đón", href: "/dashboard", requires: ["view_own_schedule"] },
   { label: "Công việc", href: "/dashboard#tasks", requires: ["view_own_schedule", "view_own_tasks"] },
   { label: "Trợ giúp", href: "/dashboard#support", requires: ["view_own_schedule"] },
+  { label: "Nhóm của tôi", href: "/manager", requires: ["view_reports"] },
   { label: "Tiếp nhận", href: "/hr", requires: ["manage_onboarding"] },
 ] as const satisfies readonly Destination[];
 

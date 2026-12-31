@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { notifySessionChange } from "./session";
-import { requestCode, startLocalHR, verifyCode } from "./api";
+import { requestCode, startLocalAccount, verifyCode } from "./api";
 
 export function useInvitation() {
   const [token, setToken] = useState<string>();
-  const [localHR, setLocalHR] = useState(false);
+  const [localRole, setLocalRole] = useState<"hr" | "manager">();
   const [challenge, setChallenge] = useState("");
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -16,8 +16,9 @@ export function useInvitation() {
   useEffect(() => {
     function openLink() {
       const params = new URLSearchParams(location.hash.slice(1));
-      const secret = params.get("hr") || params.get("token");
-      if (secret) setLocalHR(!!params.get("hr"));
+      const role = params.get("hr") ? "hr" : params.get("manager") ? "manager" : undefined;
+      const secret = params.get(role ?? "token");
+      if (secret) setLocalRole(role);
       if (location.hash) history.replaceState(history.state, "", location.pathname);
       if (secret) {
         setChallenge("");
@@ -43,10 +44,10 @@ export function useInvitation() {
     setFailed(false);
     setChallenge("");
     try {
-      if (localHR) {
-        await startLocalHR(token);
+      if (localRole) {
+        await startLocalAccount(token, localRole);
         notifySessionChange();
-        window.location.replace("/hr");
+        window.location.replace("/" + localRole);
         return;
       }
       setChallenge(await requestCode(token));
@@ -72,5 +73,5 @@ export function useInvitation() {
     }
   }
 
-  return { form, token, challenge, pending, failed, localHR, send, verify };
+  return { form, token, challenge, pending, failed, localRole, send, verify };
 }

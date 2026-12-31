@@ -4,7 +4,7 @@ import { ScheduleCard } from "@/components/shared/schedule-card";
 import { Card } from "@/components/ui/card";
 import type { Profile } from "../../auth/types";
 import type { Schedule, Task } from "./types";
-import { translate } from "./labels";
+import { translate } from "../labels";
 import styles from "./schedule.module.css";
 
 type View = { profile: Profile; schedule: Schedule; tasks: Task[] | null };

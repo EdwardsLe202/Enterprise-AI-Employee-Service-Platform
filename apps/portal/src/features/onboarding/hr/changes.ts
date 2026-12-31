@@ -3,6 +3,11 @@ import type { Meeting } from "./types";
 
 export type Command =
   | { mode: "new"; values: ProfileValues }
+  | {
+      mode: "transfer";
+      employeeId: string;
+      values: { manager_id: string; department_id: string; valid_from_at: string; version: number };
+    }
   | { mode: "invite"; employeeId: string; recipient: string; ttlHours: number }
   | { mode: "revoke"; employeeId: string; invitationId: string }
   | {
@@ -27,6 +32,14 @@ function buildChange(command: Command): Change {
   if (command.mode === "new") return { path, method: "POST", key, data: command.values };
   const { employeeId } = command;
   switch (command.mode) {
+    case "transfer":
+      return {
+        employeeId,
+        path: `${path}/${employeeId}/assignments`,
+        method: "POST",
+        key,
+        data: command.values,
+      };
     case "invite": {
       const expires_at = new Date(Date.now() + command.ttlHours * 3600000 - 60000).toISOString();
       return {

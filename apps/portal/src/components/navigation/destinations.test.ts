@@ -4,7 +4,6 @@ import { available, destinations } from "./destinations";
 // Only the test registry includes unshipped pages.
 const planned = [
   ["view_leave", "/leave"],
-  ["view_reports", "/manager"],
   ["manage_handover", "/it"],
   ["review_installations", "/security"],
 ].map(([permission, href]) => ({ label: permission, href, requires: [permission] }));
@@ -23,7 +22,7 @@ describe("session menu", () => {
     ["two grants", ["issue_invitations", "view_reports", "view_reports"], ["/manager"]],
   ] as const)("%s sees exactly the authorized, implemented destinations", (_, grants, extra) => {
     const me = { display_name: "HR", capabilities: [...personal, ...grants] };
-    expect(available(destinations, me.capabilities).map(item => item.href)).toEqual(live);
+    expect(available(destinations, me.capabilities).map(item => item.href)).toEqual([...live, ...extra.filter(href => href === "/manager")]);
     expect(available([...destinations, ...planned], me.capabilities).map(item => item.href))
       .toEqual([...live, ...extra]);
   });

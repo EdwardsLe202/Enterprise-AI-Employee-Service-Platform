@@ -48,6 +48,7 @@ def seed(conn: psycopg.Connection) -> None:
             staff += [
                 ("EMP002", "Bình", None),
                 ("MGR01", "Hà", "LINE_MANAGER"),
+                ("MGR03", "Mai", "LINE_MANAGER"),
                 ("HR01", "Linh", "HR_OPERATIONS"),
             ]
         else:
@@ -103,7 +104,16 @@ def seed(conn: psycopg.Connection) -> None:
             employee_id=employee,
             department_id=fixture_id("ENG"),
             manager_id=fixture_id(manager),
-            valid_from_at="2027-01-01 00:00+07",
+            valid_from_at="2026-01-01 00:00+07",
+        )
+        # Upgrade only untouched copies of the original future-dated fixture.
+        conn.execute(
+            """UPDATE assignments SET valid_from_at='2026-01-01 00:00+07'
+            WHERE tenant_id=%s AND id=%s AND valid_from_at='2027-01-01 00:00+07'
+            AND valid_to_at IS NULL AND NOT EXISTS (
+                SELECT FROM assignments other WHERE other.tenant_id=assignments.tenant_id
+                AND other.employee_id=assignments.employee_id AND other.id<>assignments.id)""",
+            (tenant, fixture_id(f"assignment/{number}")),
         )
         start = f"2027-01-04 {hour}:00+07"
         insert(
@@ -128,6 +138,21 @@ def seed(conn: psycopg.Connection) -> None:
             label="Welcome the new employee",
             responsible_role="LINE_MANAGER",
             due_at=start,
+        )
+
+    for code, label, role in [
+        ("DEVICE_PICKUP", "Nhận thiết bị", "IT_HELPDESK"),
+        ("READ_GUIDE", "Đọc hướng dẫn nhận việc", "EMPLOYEE"),
+    ]:
+        insert(
+            conn,
+            "onboarding_tasks",
+            f"{code}/EMP001",
+            tenant_id=fixture_id("A"),
+            employee_id=fixture_id("EMP001"),
+            task_code=code,
+            label=label,
+            responsible_role=role,
         )
 
 

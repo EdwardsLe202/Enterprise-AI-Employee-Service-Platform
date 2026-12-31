@@ -10,8 +10,8 @@ function post(path: string, payload: Record<string, string>) {
   });
 }
 
-export async function startLocalHR(token: string) {
-  const response = await post("/auth/local-hr", { token });
+export async function startLocalAccount(token: string, role: "hr" | "manager") {
+  const response = await post("/auth/local-" + role, { token });
   if (!response.ok) throw new Error();
 }
 

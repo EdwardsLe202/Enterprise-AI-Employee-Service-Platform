@@ -11,8 +11,10 @@ from app.modules.auth.local import router as local_router
 from app.modules.auth.router import invalid_payload, private_requests
 from app.modules.auth.router import router as auth_router
 from app.modules.employees.hr import router as employees_router
+from app.modules.employees.transfers import router as transfer_router
 from app.modules.onboarding.access import Rejected, reject
 from app.modules.onboarding.appointments import router as appointments_router
+from app.modules.onboarding.manager import router as manager_router
 
 
 @asynccontextmanager
@@ -32,3 +34,5 @@ app.include_router(issuance_router)
 app.add_exception_handler(Rejected, reject)
 app.include_router(employees_router)
 app.include_router(appointments_router)
+app.include_router(manager_router)
+app.include_router(transfer_router)
