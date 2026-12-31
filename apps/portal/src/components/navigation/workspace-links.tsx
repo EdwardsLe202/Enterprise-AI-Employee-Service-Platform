@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CalendarDays, CircleHelp, ListChecks, UsersRound } from "lucide-react";
+import { UserRoundCheck, CalendarDays, CircleHelp, ListChecks, UsersRound } from "lucide-react";
 import type { destinations } from "./destinations";
 
 export type WorkspaceLinks = readonly (typeof destinations)[number][];
 const icons = {
   "/hr": UsersRound,
+  "/manager": UserRoundCheck,
   "/dashboard": CalendarDays,
   "/dashboard#tasks": ListChecks,
   "/dashboard#support": CircleHelp,

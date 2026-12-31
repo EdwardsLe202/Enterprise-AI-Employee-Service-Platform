@@ -6,6 +6,7 @@ import type { Meeting, Mode } from "./types";
 
 const notices = {
   new: "Đã tạo hồ sơ.",
+  transfer: "Đã lưu phân công quản lý.",
   invite: "Đã gửi thư mời.",
   revoke: "Đã thu hồi thư mời.",
   schedule: "Đã lưu lịch hẹn.",

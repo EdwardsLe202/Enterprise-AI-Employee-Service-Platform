@@ -166,7 +166,7 @@ export function Onboarding() {
                 <tr>
                   <th>Nhân viên</th>
                   <th>Văn phòng</th>
-                  <th>Quản lý</th>
+                  <th>Quản lý đã phân công</th>
                   <th aria-sort={reverse ? "descending" : "ascending"}>
                     <button
                       onClick={() => {

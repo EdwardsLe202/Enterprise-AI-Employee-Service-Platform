@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { ChevronLeft, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Feedback } from "@/components/shared/feedback";
+import { TransferForm } from "./forms/transfer-form";
 import { NewProfileForm } from "./forms/new-profile-form";
 import { ScheduleForm } from "./forms/schedule-form";
 import { InvitationForm } from "./forms/invitation-form";
@@ -18,6 +19,7 @@ type Props = {
   close: () => void;
 };
 const title = {
+  transfer: "Đổi quản lý",
   new: "Thêm hồ sơ",
   detail: "Hồ sơ nhân viên",
   invite: "Gửi thư mời",
@@ -25,6 +27,7 @@ const title = {
   schedule: "Lịch hẹn",
 };
 const labels = {
+  transfer: "Xác nhận đổi quản lý",
   new: "Tạo hồ sơ",
   invite: "Gửi thư mời",
   revoke: "Xác nhận thu hồi",
@@ -108,6 +111,14 @@ export function Editor({ id, office, directory, close }: Props) {
                 <NewProfileForm
                   directory={directory}
                   office={office}
+                  disabled={busy || conflict}
+                  save={save}
+                />
+              )}
+              {mode === "transfer" && row && (
+                <TransferForm
+                  row={row}
+                  directory={directory}
                   disabled={busy || conflict}
                   save={save}
                 />

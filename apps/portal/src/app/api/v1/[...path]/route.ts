@@ -3,6 +3,8 @@ import type { NextRequest } from "next/server";
 // Only these endpoints share the portal's origin. Never forward arbitrary headers or paths.
 const allowed = new Set([
   "POST /api/v1/auth/local-hr",
+  "POST /api/v1/auth/local-manager",
+  "GET /api/v1/manager/onboarding",
   "POST /api/v1/auth/invitations/challenge",
   "POST /api/v1/auth/invitations/verify",
   "DELETE /api/v1/auth/session",
@@ -16,8 +18,10 @@ const allowed = new Set([
 
 const uuid = "[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}";
 const scoped = [
+  new RegExp(`^GET /api/v1/employees/${uuid}/onboarding$`),
+  new RegExp(`^POST /api/v1/tasks/${uuid}/complete$`),
   new RegExp(`^GET /api/v1/hr/employees/${uuid}$`),
-  new RegExp(`^POST /api/v1/hr/employees/${uuid}/(appointments|invitations)$`),
+  new RegExp(`^POST /api/v1/hr/employees/${uuid}/(appointments|invitations|assignments)$`),
   new RegExp(`^POST /api/v1/hr/invitations/${uuid}/revoke$`),
   new RegExp(`^PATCH /api/v1/hr/appointments/${uuid}$`),
 ];

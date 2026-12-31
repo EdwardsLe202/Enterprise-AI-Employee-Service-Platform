@@ -1,4 +1,4 @@
-.PHONY: up check smoke down migrate seed schedule invite test-login hr-login hr-sample test-hr
+.PHONY: up check smoke down migrate seed schedule invite test-login hr-login hr-sample test-hr manager-login test-manager
 
 up:
 	docker compose up --build --wait --wait-timeout 120
@@ -38,3 +38,10 @@ test-login:
 
 test-hr: hr-login
 	cd apps/portal && npm run test:hr
+
+MANAGER ?= ha
+manager-login:
+	docker compose exec -T api python -m fixtures.hr_login "$(MANAGER)"
+
+test-manager:
+	sh tests/security/manager.sh
