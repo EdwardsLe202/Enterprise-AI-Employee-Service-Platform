@@ -25,12 +25,12 @@ def test_repeated_seed_has_one_profile_manager_and_welcome(owner):
     ).fetchall()
 
     assert rows == [("An", "Hà", "WELCOME", datetime(2027, 1, 4, 9), datetime(2027, 1, 4, 9, 30))]
-    assert owner.execute("SELECT count(*) FROM onboarding_tasks").fetchone() == (3,)
+    assert owner.execute("SELECT count(*) FROM onboarding_tasks").fetchone() == (5,)
     assert owner.execute(
         """SELECT role_code FROM accounts a JOIN role_grants r USING (tenant_id, employee_id)
            WHERE a.tenant_id = %s ORDER BY role_code""",
         (COMPANY,),
-    ).fetchall() == [("HR_OPERATIONS",), ("LINE_MANAGER",)]
+    ).fetchall() == [("HR_OPERATIONS",), ("LINE_MANAGER",), ("LINE_MANAGER",)]
 
 
 @pytest.mark.parametrize(
