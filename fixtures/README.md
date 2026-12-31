@@ -5,6 +5,12 @@ Keep only small, reproducible synthetic datasets here. Use addresses under
 database copies out of Git. The [smoke test](../tests/smoke/check.sh) sends
 a separate message with a unique subject on each run.
 
+## Policy research
+
+The [source catalog and collection guide](documents/README.md) describe the
+inputs for Company A. Raw files stay under local `artifacts/documents/`.
+Running `make seed` does not download or publish them.
+
 ## Employee onboarding
 
 Run `make up`, then `make seed` and `make schedule` from the repository root.
