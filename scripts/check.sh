@@ -6,9 +6,9 @@ docker compose config --quiet
 # The portal build runs npm ci, typecheck and next build in the same image.
 docker compose build api portal
 docker compose run --rm --no-deps -T api sh -ec '
-  ruff check services/api
-  ruff format --check services/api
-  python -m pytest services/api/tests
+  ruff check services/api scripts/documents tests/documents
+  ruff format --check services/api scripts/documents tests/documents
+  python -m pytest services/api/tests tests/documents
 '
 
 # Keep migration and fixture tests off the developer's database, even with a live stack.

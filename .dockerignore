@@ -17,7 +17,14 @@
 !fixtures/invite.py
 !fixtures/hr_login.py
 !fixtures/show_schedule.py
+!fixtures/documents/
+!fixtures/documents/sources.json
+!scripts/
+!scripts/documents/
+!scripts/documents/collect.py
 !tests/
+!tests/documents/
+!tests/documents/test_collect.py
 !tests/integration/
 !tests/integration/**/*.py
 **/.env*

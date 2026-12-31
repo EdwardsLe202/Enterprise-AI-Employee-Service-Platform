@@ -17,6 +17,9 @@ COPY services/api/tests services/api/tests
 RUN uv sync --locked --package employee-api
 COPY fixtures/employee_data.py fixtures/invite.py fixtures/hr_login.py fixtures/show_schedule.py fixtures/
 COPY tests/integration tests/integration
+COPY fixtures/documents/sources.json fixtures/documents/
+COPY scripts/documents/collect.py scripts/documents/
+COPY tests/documents/test_collect.py tests/documents/
 
 FROM build AS production-deps
 RUN uv sync --locked --package employee-api --no-dev --no-editable

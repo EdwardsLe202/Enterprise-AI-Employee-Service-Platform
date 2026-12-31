@@ -1,0 +1,110 @@
+[
+  {
+    "id": "clef",
+    "publisher": "Clef",
+    "url": "https://github.com/clef/handbook",
+    "revision": "a9a576eb7362d76a5435de69b83bdb650bd86e90",
+    "reviewed_on": "2026-12-31",
+    "retrieved_on": "2026-12-31",
+    "license": "CC0-1.0",
+    "terms_url": "https://github.com/clef/handbook/blob/a9a576eb7362d76a5435de69b83bdb650bd86e90/LICENSE",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "CC0 has no attribution requirement. Retain the original URL and revision for provenance.",
+    "permitted_uses": [
+      "collect",
+      "adapt",
+      "redistribute"
+    ],
+    "files": {
+      "Benefits and Perks/Continuing Education.md": "e5efc16dde638d1ab8dff3eb8089d5f355db6dafcea9a75c5bd0c4f16fe22299",
+      "Benefits and Perks/Healthcare and Disability Insurance.md": "4c64cd5cd1201ca98fd0206695eaefcea23a8f3ce56603c38ac54787df7213e5",
+      "Benefits and Perks/Holiday List.md": "b0bc7e3198c7f7dd9e9f4125113f2c7854503a0aba33ab33cb516c948b19a9c0",
+      "Benefits and Perks/New Parent Leave.md": "9b3b99614ae038e8207eb5ef27f178426015b65df313f9f422f76146ca591009",
+      "Benefits and Perks/Other Protected Absences.md": "06c9dacc5774b4725031af4828fa1bea5c1056b4ad24fe2c2922193723fc7f3b",
+      "Benefits and Perks/Referral Bonuses.md": "82634eea6b034c0c1ad119dc4b262b2f9a3fa4d057c2b5190ddb805d63fdcbd3",
+      "Benefits and Perks/Sabbatical.md": "80679745216746c625a6283f0c083ad9a4567885e882cd735921f1b15deb4387",
+      "Benefits and Perks/Vacation and Sick Leave.md": "137d4eedf56d2637bee1f9730d47b0b13d08dee3a2a3018099dc60b26bcdbd0c",
+      "Clef Values.md": "1fa6513b9fe64a24cac25a2e5022f6033d92eb554f0d6dadb6dd3014b988fcd5",
+      "Employment Policies/Drug and Alcohol Policy.md": "8eb206b04650a0a53cbc37649b7cb19d1f82263648f18f236aa0b78af649376d",
+      "Employment Policies/Employee Privacy.md": "46ff06b1049f01a8c2775bf05d4476838644abd2958d781d0b6bfe4c95d098f7",
+      "Employment Policies/Equal Opportunity Employment.md": "267cc33b2bb005a0af720717e5eab6fe13a47b29eca7b83b7c6527dacaea8b2a",
+      "Employment Policies/Salary and Equity Compensation.md": "4dbf13d80e84c5d215ef96d145ad19f4eb0df2cd117a415c91aa7f06066a7902",
+      "Onboarding Documents/Communication and Transparency.md": "3a41c19fde4b34374cfbef786859319a8bb0c4bc6bb432edd02471aaef93340a",
+      "Onboarding Documents/Objectives and Key Results.md": "e16768c946666c4cb72d48f2d3e3c67ecaa99c503cdc014c98aa83ff37c377d7",
+      "Onboarding Documents/One on Ones.md": "795d44f0270ffc29f097048faeca93075dcd1b237b7ce8d98c15ce30d0c887f3",
+      "Onboarding Documents/Product Manifesto.md": "6cb3828d616c3c5f4097a94fb921e18aa7e1f1bf42d1770394004ad280d0d22f",
+      "Operations Documents/Budgeting.md": "f7b732bcd34ad0c325321a6de4468e25d0f90b4e487bf0e4f8422de7e760eb55",
+      "Operations Documents/Effective Meetings.md": "5804686cab6b0d726c73e2fd5faf0d146fa6234625b7364da2286779cc16e81e",
+      "Operations Documents/Hack Weeks.md": "ee27d7ab9cf81b3b2da64aa3b38bf0b767f6465dfc66b2a518bac855caed76bf",
+      "Operations Documents/Interview Process.md": "c4a311b9ee4692b533bf6869bfebf46bf834f98b1b214dffabe7e11ca80a784c",
+      "Operations Documents/Sourcing Candidates.md": "4de93cc061879f6d231e27206e5f73dfcad1defb6a89d87ef8b1bbc2cacae48b",
+      "Policy Changes.md": "2bf07207d0f50bf6d1b8c53a613e7e28060419b9ec1e36baa9b6572ba84d8ae0"
+    }
+  },
+  {
+    "id": "gitlab",
+    "publisher": "GitLab",
+    "url": "https://handbook.gitlab.com/handbook/",
+    "revision": "3648f36ca0cbccf725678428a8d1e6a5fb123053",
+    "reviewed_on": "2026-12-31",
+    "retrieved_on": "2026-12-31",
+    "license": "CC-BY-SA-4.0",
+    "terms_url": "https://handbook.gitlab.com/handbook/about/handbook-usage/",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "When sharing, credit GitLab and other designated creators, link to the source and license, preserve supplied notices and indicate changes. Share adaptations under CC BY-SA 4.0 or a compatible license without additional restrictions.",
+    "permitted_uses": [
+      "collect",
+      "adapt_with_attribution_and_sharealike",
+      "redistribute_with_license_terms"
+    ],
+    "files": {
+      "people-group/general-onboarding/_index.md": "86790b9b2bdda7aea84c8481b6529de9b5a91be7a029c910dcda2d033d24892f",
+      "people-group/general-onboarding/onboarding-buddies.md": "0421e283dcdb917015b6c4a1536169b3ba9d1fab014c2b3457f0b3c0e00bf610",
+      "communication/deep-dives.md": "50ef328f6dd3b345aebc59751e83c6cfa31c0ab124d62606f0174d8999d4a211",
+      "communication/power-of-the-pause.md": "90f8d4ab6e238af0b77c6f8609ce11d98fe8abbe72afc61b8e8871e2e0354681",
+      "communication/sync-vs-async-culture.md": "228d8b9f05f24791373468dabb01adf13904d87750e8b48608fcacc93e6fc0fe",
+      "engineering/workflow/developer-onboarding.md": "f79efe0ebbc1c5e28d725063ebb5adc5a1be8ab003ac010d752840c248ff767e",
+      "engineering/workflow/iteration.md": "f5634d5711a22769df0b619eb7449044b069a1a41bb8d1f388ff77fc86116e04",
+      "security/corporate/services/phones/_index.md": "edf7e6535dbd2faa3e78fec2b46b11713ff8a27bd7058b8cd9a2ad52bb48c8e8",
+      "security/security-change-management-procedure.md": "2ed9dc90e0c637eeec64e02dcae8b51650542ce5bd8667422280d110d491e3fa",
+      "security/learning-and-development.md": "796b9b8b80be2cbb35d2b31d34aeaf29a793e9234296c55609e63204dc9e2e33",
+      "finance/spending-company-money.md": "d08dca36457b978e0206e65a390fe827c2fd14bbdcfd1913c6e662d1b6c85846",
+      "people-group/learning-and-development/self-paced-learning.md": "1a9483452c411b19f79265dc30baf4104421dfeab33f0a083f9a7e6e7dd21ca7",
+      "people-group/learning-and-development/growth-and-development/_index.md": "48edab1174f2d921061c5fe8850cb9669cc87ee6308e475631eacd1099b2ec64",
+      "people-group/learning-and-development/manager-development/_index.md": "270b5326be753e09b9cf3a7916eb10419370a3795e4b4eaf3b5266eb2c070f7e",
+      "people-group/learning-and-development/team-workshops/_index.md": "2a2abf72a37c742deea098a7a5ee8088accf65fe4f0fe69ff513d520a7511413"
+    }
+  },
+  {
+    "id": "novagroup",
+    "publisher": "NovaGroup",
+    "url": "https://novatorconnect.novagroup.vn/handbook",
+    "revision": null,
+    "reviewed_on": "2026-12-31",
+    "retrieved_on": null,
+    "license": "All rights reserved",
+    "terms_url": "https://novatorconnect.novagroup.vn/handbook",
+    "license_url": null,
+    "attribution": "No reuse permission established. Keep the link only for Vietnamese onboarding research.",
+    "permitted_uses": [
+      "reference_only"
+    ],
+    "files": {}
+  },
+  {
+    "id": "37signals",
+    "publisher": "37signals",
+    "url": "https://github.com/basecamp/handbook",
+    "revision": "c9536061f26d0b5bd9f2f900d63e27e9f4deb4ed",
+    "reviewed_on": "2026-12-31",
+    "retrieved_on": null,
+    "license": null,
+    "terms_url": "https://github.com/basecamp/handbook/tree/c9536061f26d0b5bd9f2f900d63e27e9f4deb4ed",
+    "license_url": null,
+    "attribution": "No handbook reuse license identified in the reviewed tree. Keep the link only for process research.",
+    "permitted_uses": [
+      "reference_only"
+    ],
+    "files": {}
+  }
+]
