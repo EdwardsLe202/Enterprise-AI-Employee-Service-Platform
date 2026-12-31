@@ -1,87 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useInvitation } from "./use-invitation";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { CodeForm } from "@/components/shared/code-form";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { notifySessionChange, post } from "./session";
 import styles from "./invitation.module.css";
 
 export function Invitation() {
-  const [token, setToken] = useState<string>();
-  const [localHR, setLocalHR] = useState(false);
-  const [challenge, setChallenge] = useState("");
-  const [pending, setPending] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const busy = useRef(false);
-  const router = useRouter();
-  const form = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    function openLink() {
-      const params = new URLSearchParams(location.hash.slice(1));
-      const secret = params.get("hr") || params.get("token");
-      if (secret) setLocalHR(!!params.get("hr"));
-      if (location.hash) history.replaceState(history.state, "", location.pathname);
-      if (secret) {
-        setChallenge("");
-        setFailed(false);
-        setToken(secret);
-      } else {
-        setToken(current => current ?? "");
-      }
-    }
-    openLink();
-    window.addEventListener("hashchange", openLink);
-    return () => window.removeEventListener("hashchange", openLink);
-  }, []);
-
-  useEffect(() => {
-    if (challenge) form.current?.querySelector("input")?.focus();
-  }, [challenge]);
-
-  async function send() {
-    if (!token || busy.current) return;
-    busy.current = true;
-    setPending(true);
-    setFailed(false);
-    setChallenge("");
-    try {
-      if (localHR) {
-        const response = await post("/auth/local-hr", { token });
-        if (!response.ok) throw new Error();
-        notifySessionChange();
-        window.location.replace("/hr");
-        return;
-      }
-      const response = await post("/auth/invitations/challenge", { token });
-      if (response.status !== 202) throw new Error();
-      setChallenge((await response.json()).challenge_id);
-    } catch {
-      setFailed(true);
-    } finally {
-      busy.current = false;
-      setPending(false);
-    }
-  }
-
-  async function verify(otp: string): Promise<"verified" | "invalid"> {
-    busy.current = true;
-    setPending(true);
-    try {
-      const response = await post("/auth/invitations/verify", { challenge_id: challenge, otp });
-      if (response.status === 401) return "invalid";
-      if (!response.ok) throw new Error();
-      notifySessionChange();
-      router.replace("/dashboard");
-      return "verified";
-    } finally {
-      busy.current = false;
-      setPending(false);
-    }
-  }
+  const { form, token, challenge, pending, failed, localHR, send, verify } = useInvitation();
 
   if (localHR) return (
     <Card className="grid w-full max-w-md gap-5 p-8 text-center shadow-panel">

@@ -1,6 +1,7 @@
 "use client";
 
-import { notifySessionChange, request } from "@/features/auth/session";
+import { endSession } from "@/features/auth/api";
+import { notifySessionChange } from "@/features/auth/session";
 import { NavigationLinks, type WorkspaceLinks } from "@/components/navigation/workspace-links";
 import { useEffect, useRef, useState } from "react";
 import { LogOut, Menu, X } from "lucide-react";
@@ -19,12 +20,7 @@ export function WorkspaceHeader({ links, csrf, onStale }: Props) {
     setSigningOut(true);
     setFailed(false);
     try {
-      const result = await request("/auth/session", {
-        method: "DELETE",
-        headers: { "X-CSRF-Token": csrf },
-      });
-      if (result.status === 403) return onStale();
-      if (!result.ok && result.status !== 401) throw new Error();
+      if (await endSession(csrf) === "stale") return onStale();
       notifySessionChange();
       window.location.replace("/invitation");
     } catch {
