@@ -103,6 +103,18 @@ Run `make hr-sample` to prepare 30 synthetic hires and invitations. A repeat run
 active invitations. With the Chromium setup above, `make test-hr` exercises the
 [HR workflow](docs/reports/hr-onboarding.md) and adds one local QA profile per run.
 
+### Preview the manager workspace
+
+With the same local stack and seed, run `make manager-login MANAGER=ha`. Open the
+newest message for `ha@example.test` in [Mailpit](http://localhost:8025) and follow
+the link to **Nhóm của tôi**. Select An to see the schedule and tasks by owner.
+Use `make manager-login MANAGER=mai` for the second manager.
+
+For the [transfer walkthrough](docs/reports/manager-tasks.md), run `make test-manager`
+with the Chromium setup above. It signs in as both managers and HR using an isolated
+Compose project and removes that project's data on exit. A manual transfer in your
+usual stack persists across seeds and changes the initial conditions for `make test-login`.
+
 ### Check and restart
 
 ```sh

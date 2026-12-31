@@ -19,9 +19,13 @@ The sample start date is January 4, 2027. All times use `Asia/Ho_Chi_Minh`.
 [employee_data.py](employee_data.py) assigns stable IDs. An and David share an
 employee number and profile UUID, so the company must be part of every lookup.
 The fixture also creates a welcome task per new hire, mock manager accounts for
-Hà and Minh, and a mock HR account for Linh. No real identity provider is involved.
+Hà, Mai and Minh, and a mock HR account for Linh. Mai starts with no direct reports.
+An also has an employee reading task and an IT pickup task. Both appear as read-only
+on the [manager page](../docs/reports/manager-tasks.md). No real identity provider is involved.
 
-The seed runs in one transaction. It skips existing fixture IDs and leaves local edits
-in place. A conflicting unique business key with a different ID fails the operation.
+The seed runs in one transaction. Assignments start on January 1, 2026 so a
+manager can prepare for the 2027 start date. Seeding upgrades the original open
+fixture dated January 1, 2027 only when its employee has no other assignments.
+It skips other existing fixture IDs and preserves transfers and completed tasks. A conflicting unique business key with a different ID fails the operation.
 [show_schedule.py](show_schedule.py) reads each personal schedule separately with
 the restricted API login. Both commands require `APP_ENV=local` or `APP_ENV=test`.

@@ -158,6 +158,8 @@ After verification, An sees a name and office. Retain `csrf_token` for subsequen
 
 For an active account session, the API also returns `issue_invitations` when a current HR Operations grant exists. Issuance rechecks the target office against that grant. A capability alone never authorizes a write. See the [UI-05 matrix](../reports/ui-05-role-based-navigation.md).
 
+An active line manager receives `view_reports` and `manager_offices` from `GET /me`. A local fixture link sends a single-use `token` to `POST /auth/local-manager` or `POST /auth/local-hr` at the configured portal origin. The matching active account grant is required. Success sets the session cookie and returns `204`. Expired, consumed or mismatched links return `401`. Request a new local link. These exchanges are available only in the local environment.
+
 After corporate sign-in, `session_type` is `account`. Use corporate single sign-on, optionally with a mock identity provider for the project. Match accounts by verified issuer and subject, never by display name.
 
 Expired or revoked invitations get a similar challenge response with an unusable temporary identifier. Incorrect, expired, consumed or revoked codes return `401` and guidance to request a new invitation from HR. Check expiry and mark consumption in one transaction. Limit both delivery attempts and incorrect submissions.
@@ -194,7 +196,15 @@ Expired or revoked invitations get a similar challenge response with an unusable
 | Activated An | `GET /me/leave-balance` | Return `period_start_date, remaining_days, as_of_at` for the current period. For 4.5 remaining days, `remaining_days` is `4.5`. Invitation sessions receive `403`. Never substitute zero for missing data. |
 | Line manager | `GET /manager/onboarding?date=2027-01-04` | Return direct reports, welcome schedules and tasks. |
 | Line manager or HR | `GET /employees/{employee_id}/onboarding` | Return onboarding schedule, manager and tasks. Check the active relationship on every read. Exclude leave balances and private tickets. |
-| Task owner | `POST /tasks/{task_id}/complete` | Empty body `{}`. Return the task with completion time. Only IT handover can complete device pickup. |
+| Current line manager | `POST /tasks/{task_id}/complete` | Send `{}`. Return the completed task with `completed_at` and `can_complete: false`. Only IT handover can complete device pickup. |
+
+### Manager access during transfers
+
+`GET /manager/onboarding` returns `items` and `next_cursor` in employee ID order. Use `limit` from 1 to 100 (default 20) and the returned UUID as `cursor`. The optional `date` filters appointment starts in the employee's office time zone. Omitting it returns all active appointments. Neither the checklist nor the reporting relationship depends on this filter.
+
+Each item and the individual onboarding response contain only `id, employee_no, display_name, start_date, office, timezone, manager, appointments, tasks`. Only current direct reports in the manager's offices with status `PRE_HIRE` or `ONBOARDING` appear. HR with office access may read an individual record. Appointment entries include `id, kind, starts_at, ends_at, location`. Tasks include `id, label, responsible_role, due_at, completed_at, can_complete`.
+
+For completion and transfer, send the session cookie, `X-CSRF-Token` and a UUID `Idempotency-Key` from the portal origin. Use the original key and body on a retry. Completion requires a pending `LINE_MANAGER` task with code `GREET`, `INTRODUCE_TEAM` or `FIRST_WEEK`. An ineligible owner or task returns `403`. After a transfer takes effect, an out-of-scope detail or completion request returns `404`. Discard the record and refresh the list. A second completion with a new key returns `409`.
 
 ### HR prepares profiles and activates accounts
 
@@ -202,16 +212,18 @@ HR prepares schedules and sends invitations at milestone 1. Employee account act
 
 | HR API | Input | Result |
 |---|---|---|
-| `GET /hr/employees` | Optional filters `office_id, start_date` | Profiles in HR scope with `id, display_name, office_id, start_date, version`. |
-| `GET /hr/employees/{employee_id}` | None | Profile in scope with its initial assignment, latest invitation and active appointments. |
+| `GET /hr/employees` | Optional filters `office_id, start_date` | An `employees` list of profiles in scope with version, office, invitation status, appointment count and latest assignment including `manager_id, department_id, valid_from_at`. |
+| `GET /hr/employees/{employee_id}` | None | Profile in scope with its latest assignment (possibly scheduled), latest invitation and active appointments. |
 | `POST /hr/employees` | `employee_no, display_name, office_id, department_id, manager_id, start_date` | Create profile and initial assignment. Reject self-management and cross-tenant managers. |
 | `POST /hr/employees/{employee_id}/invitations` | `recipient, expires_at` | Create an invitation and revoke the old one. Return `id, expires_at` without secrets. |
 | `POST /hr/invitations/{invitation_id}/revoke` | `{}` | Return `revoked_at`. Block verification and sessions derived from this invitation. |
 | `POST /hr/employees/{employee_id}/appointments` | `kind` of `WELCOME` for greeting or `ORIENTATION` for orientation, plus `office_id, starts_at, ends_at, location` | Return the appointment. |
 | `PATCH /hr/appointments/{appointment_id}` | `version` and updated time or location | Return updated appointment. For conflicts with a confirmed pickup return `409` to coordinate changes. |
 | `POST /hr/employees/{employee_id}/tasks` | `task_code, label, responsible_role` and optional `due_at` | Create a task without duplicating a type for the same person. |
-| `POST /hr/employees/{employee_id}/assignments` | Profile `version` and `department_id, manager_id, valid_from_at` | End the previous assignment and start the new one. The old manager loses access at the effective time. |
+| `POST /hr/employees/{employee_id}/assignments` | Profile `version` and `department_id, manager_id, valid_from_at` | Return `201` with assignment `id, employee_id, manager_id, department_id, valid_from_at` and the new profile `version`. The previous assignment ends at the same instant. |
 | `POST /hr/employees/{employee_id}/activate` | Profile `version` and verified identity `issuer, subject` | Return `activated_at` and the new profile version. Reject links already belonging to others. |
+
+For transfers use `"now"` for immediate effect or a future timestamp with an offset such as `2027-01-04T09:00:00+07:00`. The change must follow the latest assignment start. Use a different eligible manager from the employee's office and a department in the same company. On `409` reload the profile and confirm the revised time, manager or version. See the [local Swagger UI walkthrough](../reports/manager-tasks.md#swagger-ui).
 
 On [activation](02-prd.md#account-activation), grant employee permissions and revoke invitations and related sessions atomically. An must sign in again. Existing appointments and tickets stay with the original profile.
 

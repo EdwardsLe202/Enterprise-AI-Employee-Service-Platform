@@ -66,7 +66,7 @@ The dashboard opens the later of the office's current date and the employee's st
 apps/portal/src/
 ├── app/                         # App Router pages, layouts and route handlers
 │   ├── (auth)/invitation/
-│   ├── (workspace)/             # dashboard/ and hr/
+│   ├── (workspace)/             # dashboard/, hr/ and manager/
 │   ├── api/v1/[...path]/        # Same-origin allowlist
 │   └── health/ready/
 ├── components/                  # ui/, shared/, layouts/ and navigation/
@@ -74,6 +74,14 @@ apps/portal/src/
 │   ├── auth/                    # Session checks, invitation flow and context
 │   └── onboarding/
 │       ├── dashboard/           # Date-specific schedules and shared tasks
+│       ├── labels.ts            # Shared onboarding labels
+│       ├── manager/
+│       │   ├── manager-board.tsx  # List, filters and selection
+│       │   ├── report-details.tsx # Meetings and tasks by owner
+│       │   ├── use-reports.ts     # Refresh and task completion
+│       │   ├── api.ts             # List and completion requests
+│       │   ├── types.ts           # Response and mutation types
+│       │   └── time.ts            # Office time formatting
 │       └── hr/
 │           ├── board.tsx        # Directory and filters
 │           ├── editor.tsx       # Dialog and actions
@@ -91,7 +99,7 @@ apps/portal/src/
     └── workspace-queries.tsx    # One cache per verified workspace
 ```
 
-Route groups `(auth)` and `(workspace)` allow different layouts. Add future workspace pages such as chat, bookings, devices, tickets, leave, manager, support, IT, security and reports under `(workspace)` as their plans land. For example, `src/app/(workspace)/chat/page.tsx` appears at `/chat`. Server requests follow the [API specification](06-api-specification.md).
+Route groups `(auth)` and `(workspace)` allow different layouts. Add future workspace pages such as chat, bookings, devices, tickets, leave, support, IT, security and reports under `(workspace)` as their plans land. For example, `src/app/(workspace)/chat/page.tsx` appears at `/chat`. Server requests follow the [API specification](06-api-specification.md).
 
 ## Building a new screen
 
@@ -108,7 +116,7 @@ Route groups `(auth)` and `(workspace)` allow different layouts. Add future work
 | Colors, typography and spacing | Use semantic CSS variables for background, text, errors, warnings and success. Reuse them in Tailwind CSS. | Show all Vietnamese diacritics. Pair colors with labels or icons. |
 | UI library | Use shadcn/ui for buttons, inputs and dialogs. Add components only as screens need them. | Closing a dialog returns focus to its trigger. Keyboard controls work. |
 | Forms | Use React Hook Form and Zod for multi-field validation. Preserve input after a server conflict. | Identify the field to fix. Save only after renewed confirmation. |
-| Server data | Use [TanStack Query over `fetch`](../adr/0003-portal-api-requests.md) for dashboard and HR requests. Clear the query client when the workspace unmounts. | After An signs out and Bình signs in using the same browser, Bình sees none of An's schedules or tickets. |
+| Server data | Use [TanStack Query over `fetch`](../adr/0003-portal-api-requests.md) for dashboard, HR and manager requests. Clear the query client when the workspace unmounts. | After An signs out and Bình signs in using the same browser, Bình sees none of An's schedules or tickets. |
 | Mobile and desktop | Collapse navigation on narrow screens. Keep key information, confirmation and errors visible without horizontal page scrolling. | Test at 360, 768 and 1440 pixels, with enlarged text and keyboard input. |
 
 ## Navigation by session
@@ -122,7 +130,7 @@ Route groups `(auth)` and `(workspace)` allow different layouts. Add future work
 | IT Helpdesk | Inventory, handovers, IT tickets and installation. | Installation requires valid approval. |
 | Security | Review queue and remediation verification. | Cannot report installation on IT's behalf. |
 
-**Current behavior.** The table describes destinations planned across milestones. UI-05 uses `GET /me` capabilities to filter a fixed list of implemented links. Schedule and Help require `view_own_schedule`. The Tasks section also requires `view_own_tasks`. [HR onboarding](../reports/hr-onboarding.md) requires `manage_onboarding`. Changes to `hr_offices` invalidate open HR forms. Missing permissions hide the workspace. Add each new destination with both an allowed case and a denied case. The API must reauthorize every object read and write.
+**Current behavior.** The table describes destinations planned across milestones. UI-05 uses `GET /me` capabilities to filter a fixed list of implemented links. Schedule and Help require `view_own_schedule`. The Tasks section also requires `view_own_tasks`. [HR onboarding](../reports/hr-onboarding.md) requires `manage_onboarding`. Changes to `hr_offices` invalidate open HR forms. [My team](../reports/manager-tasks.md) requires `view_reports`. The visible board rechecks direct reports every five seconds and when opening a record. The list and details use the same response so a lost assignment removes both together. See [ADR 0004](../adr/0004-manager-access.md). Missing permissions hide the workspace. Add each new destination with both an allowed case and a denied case. The API must reauthorize every object read and write.
 
 The workspace clears private content before checking a changed session. Other tabs receive a signal on sign-in and sign-out. A visible tab checks for server-side revocation every 30 seconds. See the [session and menu matrix](../reports/ui-05-role-based-navigation.md) for live and simulated coverage.
 
