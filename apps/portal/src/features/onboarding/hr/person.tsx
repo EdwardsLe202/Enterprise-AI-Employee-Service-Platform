@@ -1,4 +1,4 @@
-import type { Employee } from "./api";
+import type { Employee } from "./types";
 import s from "./hr.module.css";
 
 export function Avatar({ name }: { name: string }) {
