@@ -100,6 +100,11 @@ test("HR directory, invitation and concurrent schedule editors", async () => {
     await click(page, "Thêm lịch hẹn");
     await dialog.getByLabel("Loại lịch hẹn").selectOption("ORIENTATION");
     await dialog.getByLabel("Địa điểm").fill("Phòng họp A");
+    await dialog.getByLabel("Kết thúc").fill("2027-01-12T08:30");
+    await click(page, "Lưu lịch hẹn");
+    await dialog.getByRole("alert").filter({ hasText: "Giờ kết thúc phải sau giờ bắt đầu." }).waitFor();
+    assert.equal(await dialog.getByLabel("Địa điểm").inputValue(), "Phòng họp A");
+    await dialog.getByLabel("Kết thúc").fill("2027-01-12T09:30");
     await click(page, "Lưu lịch hẹn");
     await dialog.getByText(/09:00 – 09:30/).waitFor();
     await click(page, "Sửa lịch Định hướng");

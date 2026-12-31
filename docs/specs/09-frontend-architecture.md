@@ -4,6 +4,8 @@
 
 **Proposal v0.2.1 · December 25, 2026**
 
+[ADR 0002 · Portal frontend stack](../adr/0002-portal-frontend-stack.md) · [ADR 0003 · API requests and server state](../adr/0003-portal-api-requests.md)
+
 An opens an invitation on a phone, checks the schedule and asks about device pickup. IT uses the same portal on a desktop to confirm handover. Both see consistent forms and status indicators. Current permissions determine navigation and actions.
 
 ## UI-01 · Screen map and interaction notes
@@ -61,65 +63,52 @@ The dashboard opens the later of the office's current date and the employee's st
 ## Web application structure
 
 ```text
-apps/portal/
-├── public/
-├── src/
-│   ├── app/
-│   │   ├── layout.tsx             # Language, typography and shared settings
-│   │   ├── page.tsx               # Initial status page
-│   │   ├── globals.css
-│   │   ├── loading.tsx
-│   │   ├── error.tsx
-│   │   ├── (auth)/
-│   │   │   ├── invitation/
-│   │   │   └── login/
-│   │   └── (workspace)/
-│   │       ├── layout.tsx         # Navigation and workspace
-│   │       ├── dashboard/
-│   │       ├── chat/
-│   │       ├── bookings/
-│   │       ├── devices/
-│   │       ├── tickets/
-│   │       ├── leave/
-│   │       ├── manager/
-│   │       ├── hr/
-│   │       ├── support/
-│   │       ├── it/
-│   │       ├── security/
-│   │       └── reports/
-│   ├── components/
-│   │   ├── ui/                    # Buttons, inputs and dialogs
-│   │   ├── layouts/               # Page shell and header
-│   │   ├── navigation/            # Permission-based menus
-│   │   └── shared/                # Error messages and empty states
-│   ├── features/                  # One directory per business domain
-│   ├── lib/                       # API requests and date formatting
-│   ├── providers/                 # Session and cache configuration
-│   ├── hooks/                     # Shared behavior
-│   └── types/                     # Shared types
-├── components.json
-├── package.json
-├── package-lock.json
-└── Dockerfile
+apps/portal/src/
+├── app/                         # App Router pages, layouts and route handlers
+│   ├── (auth)/invitation/
+│   ├── (workspace)/             # dashboard/ and hr/
+│   ├── api/v1/[...path]/        # Same-origin allowlist
+│   └── health/ready/
+├── components/                  # ui/, shared/, layouts/ and navigation/
+├── features/
+│   ├── auth/                    # Session checks, invitation flow and context
+│   └── onboarding/
+│       ├── dashboard/           # Date-specific schedules and shared tasks
+│       └── hr/
+│           ├── board.tsx        # Directory and filters
+│           ├── editor.tsx       # Dialog and actions
+│           ├── forms/           # Form components and schemas.ts
+│           ├── api.ts           # Typed endpoint calls
+│           ├── types.ts         # Directory, employee and appointment types
+│           ├── queries.ts       # Query keys, mutations and invalidation
+│           ├── changes.ts       # Request bodies and idempotency keys
+│           └── use-editor.ts    # Editor state and conflict handling
+├── lib/
+│   ├── api.ts                   # Readiness probe
+│   ├── http.ts                  # Same-origin fetch, timeout, CSRF and HTTP errors
+│   └── query-client.ts          # Query and mutation defaults
+└── providers/
+    └── workspace-queries.tsx    # One cache per verified workspace
 ```
 
-Route groups `(auth)` and `(workspace)` allow different layouts. `src/app/(workspace)/chat/page.tsx` appears at `/chat`. Use `/invitation` for the invitation page. Server requests follow the [API specification](06-api-specification.md), for example `/api/v1/chat/turns`.
+Route groups `(auth)` and `(workspace)` allow different layouts. Add future workspace pages such as chat, bookings, devices, tickets, leave, manager, support, IT, security and reports under `(workspace)` as their plans land. For example, `src/app/(workspace)/chat/page.tsx` appears at `/chat`. Server requests follow the [API specification](06-api-specification.md).
 
 ## Building a new screen
 
 1. A page in `app/` selects the layout, reads route parameters and renders feature components. Use Server Components for initial content where appropriate. Run interactions such as code entry, dialogs and message submission in the browser.
-2. Place feature-specific forms, actions, display rules and tests in `features/`. For example, `features/chat/components/` holds the input and citation cards. `features/chat/api/` calls the API through `lib/api.ts`. Keep chat turn state in `features/chat/hooks/`.
-3. Move components shared across screens to `components/`. Share the confirmation button but keep cancellation eligibility in `features/bookings/`.
-4. Test loading, populated, empty, partial response, offline and revoked access states before connecting another feature.
+2. Keep JSX in `.tsx` components. Put feature-specific types, API functions, hooks, validation and data transformations in adjacent `.ts` files. Follow the [dashboard](../../apps/portal/src/features/onboarding/dashboard/) for a read-only screen or [HR](../../apps/portal/src/features/onboarding/hr/) for editable records.
+3. Call [`workspaceJson`](../../apps/portal/src/lib/http.ts) from the feature's `api.ts`. Include server-side filters in query keys and pass the query signal to the request. Use mutations for writes. Refresh affected lists and details after success. Keep credentials out of keys and authentication requests outside the cache.
+4. Move components shared across screens to `components/`. Share the confirmation button but keep cancellation eligibility in `features/bookings/`.
+5. Test loading, populated, empty, partial response, offline and revoked access states before connecting another feature. Place tests next to the code they cover.
 
 ## Shared UI
 
-| Component | Proposed approach | Verification |
+| Component | Approach | Verification |
 |---|---|---|
 | Colors, typography and spacing | Use semantic CSS variables for background, text, errors, warnings and success. Reuse them in Tailwind CSS. | Show all Vietnamese diacritics. Pair colors with labels or icons. |
 | UI library | Use shadcn/ui for buttons, inputs and dialogs. Add components only as screens need them. | Closing a dialog returns focus to its trigger. Keyboard controls work. |
 | Forms | Use React Hook Form and Zod for multi-field validation. Preserve input after a server conflict. | Identify the field to fix. Save only after renewed confirmation. |
-| Server data | Use TanStack Query for refresh, pagination and synchronization across screens. Scope caches to sessions and clear them on account changes. | After An signs out and Bình signs in using the same browser, Bình sees none of An's schedules or tickets. |
+| Server data | Use [TanStack Query over `fetch`](../adr/0003-portal-api-requests.md) for dashboard and HR requests. Clear the query client when the workspace unmounts. | After An signs out and Bình signs in using the same browser, Bình sees none of An's schedules or tickets. |
 | Mobile and desktop | Collapse navigation on narrow screens. Keep key information, confirmation and errors visible without horizontal page scrolling. | Test at 360, 768 and 1440 pixels, with enlarged text and keyboard input. |
 
 ## Navigation by session

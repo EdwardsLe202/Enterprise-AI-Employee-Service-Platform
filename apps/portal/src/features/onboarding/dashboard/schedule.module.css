@@ -1,6 +1,6 @@
 .banner {
   --sky: #eff6ff;
-  --landscape: url("../../app/dawn.webp");
+  --landscape: url("../../../app/dawn.webp");
   background:
     linear-gradient(90deg, var(--sky) 36%, transparent 82%),
     var(--landscape) right 56% / 74% auto no-repeat var(--sky);
@@ -8,7 +8,7 @@
 
 :global([data-theme="dark"]) .banner {
   --sky: #23243e;
-  --landscape: url("../../app/dusk.webp");
+  --landscape: url("../../../app/dusk.webp");
 }
 
 @media (max-width: 38rem) {
