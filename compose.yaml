@@ -3,6 +3,15 @@ x-postgres: &postgres
   POSTGRES_USER: ${POSTGRES_USER:-app_local}
   POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
 
+x-minio-root: &minio-root
+  MINIO_ROOT_USER: policy-admin
+  MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env}
+
+x-minio-client: &minio-client
+  MINIO_ENDPOINT: http://minio:9000
+  MINIO_ACCESS_KEY: policy-api
+  MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:?Set MINIO_SECRET_KEY in .env}
+
 x-health: &health
   interval: 5s
   timeout: 4s
@@ -10,6 +19,28 @@ x-health: &health
   start_period: 5s
 
 services:
+  minio:
+    build: ./services/minio
+    environment:
+      <<: *minio-root
+      MINIO_BROWSER: "off"
+    volumes:
+      - policydata:/data
+    healthcheck:
+      <<: *health
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9000/minio/health/ready"]
+
+  minio-init:
+    build: ./services/minio
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      <<: [*minio-root, *minio-client]
+    tmpfs:
+      - /tmp
+    command: ["sh", "/bootstrap/init.sh"]
+
   db:
     image: postgres:16-alpine
     environment: *postgres
@@ -30,6 +61,7 @@ services:
     working_dir: /workspace/services/api
     command: ["python", "-m", "migrations.bootstrap"]
     environment:
+      <<: *minio-client
       PGHOST: ${DB_HOST:-db}
       PGPORT: ${DB_PORT:-5432}
       PGDATABASE: ${POSTGRES_DB:-employee_service}
@@ -38,14 +70,30 @@ services:
       APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}
       APP_ENV: ${APP_ENV:-local}
 
+  check-originals:
+    profiles: ["maintenance"]
+    build: *api-build
+    working_dir: /workspace/services/api
+    entrypoint: ["python", "-m", "migrations.check_originals"]
+    environment:
+      <<: *minio-root
+      PGHOST: db
+      PGPORT: 5432
+      PGDATABASE: ${POSTGRES_DB:-employee_service}
+      PGUSER: ${POSTGRES_USER:-app_local}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+
   api:
     build: *api-build
     depends_on:
+      minio-init:
+        condition: service_completed_successfully
       migrate:
         condition: service_completed_successfully
       db:
         condition: service_healthy
     environment:
+      <<: *minio-client
       POSTGRES_DB: ${POSTGRES_DB:-employee_service}
       POSTGRES_USER: employee_app
       POSTGRES_PASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}
@@ -99,4 +147,5 @@ services:
       test: ["CMD", "/mailpit", "readyz"]
 
 volumes:
+  policydata:
   pgdata:

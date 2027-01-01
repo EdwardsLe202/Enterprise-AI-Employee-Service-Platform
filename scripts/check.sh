@@ -16,10 +16,11 @@ project="employee-check-$(date +%s)-$$"
 check_compose() {
   docker compose -p "$project" "$@"
 }
-trap 'check_compose down --volumes --rmi local' EXIT
+trap 'check_compose --profile maintenance down --volumes --rmi local' EXIT
 # Track the built image as a service so down --rmi local can remove its temporary tag.
-check_compose create --build migrate
-check_compose up --wait --wait-timeout 90 db
+check_compose create --build migrate minio minio-init check-originals
+check_compose up --wait --wait-timeout 120 db minio
+check_compose run --rm --no-deps -T minio-init
 check_compose run --rm --no-deps -T -e APP_ENV=test -e PGHOST=db -e PGPORT=5432 migrate sh -ec '
   python -m migrations.bootstrap
   cd /workspace
@@ -27,3 +28,7 @@ check_compose run --rm --no-deps -T -e APP_ENV=test -e PGHOST=db -e PGPORT=5432 
   ruff format --check fixtures tests/integration
   python -m pytest tests/integration
 '
+# Verify the stored bytes after replacing the storage container, keeping its volume.
+check_compose up --wait --force-recreate --no-deps minio
+check_compose run --rm --no-deps -T minio-init
+check_compose run --rm --no-deps -T check-originals

@@ -34,8 +34,15 @@ printing it. Replacing this key invalidates all existing invitations and session
 grep -q '^AUTH_SECRET=' .env || printf '\nAUTH_SECRET=%s\n' "$(openssl rand -hex 32)" >> .env
 ```
 
-Start the services and run the smoke test. The one-time `migrate` service prepares the
-API login and applies pending migrations before the API starts. `Exited (0)` means it succeeded.
+Set `MINIO_ROOT_PASSWORD` and `MINIO_SECRET_KEY` in `.env` using two more independent
+values from `openssl rand -hex 32`. Add these keys when upgrading an earlier checkout.
+Keep them private and reuse them with the same volume. The API receives the restricted
+key. Only the storage server, bootstrap and explicit maintenance tasks use the root password.
+
+Start the services and run the smoke test. The first build compiles the pinned
+MinIO server and command-line client from source using Go in Docker. The one-time
+`migrate` and `minio-init` services prepare PostgreSQL and the private bucket before
+the API starts. `Exited (0)` means they succeeded.
 
 ```sh
 docker compose config --quiet
@@ -103,6 +110,26 @@ Run `make hr-sample` to prepare 30 synthetic hires and invitations. A repeat run
 active invitations. With the Chromium setup above, `make test-hr` exercises the
 [HR workflow](docs/reports/hr-onboarding.md) and adds one local QA profile per run.
 
+### Policy originals
+
+Select **Chính sách** in the HR workspace to [manage policies](http://localhost:3000/hr/documents).
+New Markdown uploads and imports store original bytes in the private MinIO bucket
+`policy-originals` on the `policydata` volume. The API checks permissions on reads.
+There is no public bucket or host port. PostgreSQL retains revision metadata and
+existing inline originals. PDF and DOCX uploads are still planned.
+
+To verify the bucket against the current database, run the read-only check below
+with the local stack running. It also counts unreferenced objects older than 24 hours.
+
+```sh
+docker compose run --rm --no-deps --build check-originals
+```
+
+Review the [storage and recovery decision](docs/adr/0006-minio-originals.md) before
+maintenance. The optional `--delete-orphans` flag after the service name removes
+eligible unreferenced files. Use it only with matched backups and uploads paused.
+See the [verification report](docs/reports/minio-originals.md) for coverage and limits.
+
 ### Preview the manager workspace
 
 With the same local stack and seed, run `make manager-login MANAGER=ha`. Open the
@@ -119,15 +146,15 @@ usual stack persists across seeds and changes the initial conditions for `make t
 
 ```sh
 make check
-docker compose logs --tail=50 api portal db mailpit
+docker compose logs --tail=50 api portal db mailpit minio
 make down
 docker compose up --wait
 make smoke
 ```
 
 `make check` builds images using both lockfiles, checks TypeScript types, builds Next.js
-and runs Ruff and pytest. The integration suite uses a disposable PostgreSQL project
-and removes its test volume after the run. `make down` preserves the local PostgreSQL volume. After code changes,
+and runs Ruff and pytest. The integration suite uses a disposable PostgreSQL and MinIO project
+and removes its test volumes after the run. `make down` preserves both local data volumes. After code changes,
 run `make up` to rebuild images. Removing the Mailpit container resets the test mailbox.
 
 With uv and Git installed locally, run `uvx pre-commit run --all-files` to check all files.

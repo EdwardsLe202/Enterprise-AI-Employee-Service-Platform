@@ -36,6 +36,10 @@ from urllib.request import urlopen
 from app.core.config import load_settings
 
 settings = load_settings()
+with urlopen(settings.minio_endpoint + "/minio/health/ready", timeout=3) as storage:
+    if storage.status != 200:
+        raise SystemExit("Private storage unavailable")
+print("MinIO is ready on the internal network")
 if (settings.smtp_host, settings.smtp_port) != ("mailpit", 1025):
     raise SystemExit("Smoke mail requires the internal Mailpit service")
 

@@ -2,6 +2,8 @@
 
 **Adopted January 1, 2027** · [Plan 05](../plans/05-policy-publishing.md) · [Database design](../specs/05-database-design.md) · [Indexing](../plans/06-policy-indexing.md)
 
+[ADR 0006](0006-minio-originals.md) supersedes the storage location for new originals. Existing inline Markdown and the publication rules below remain supported.
+
 ## Context
 
 The HR workspace needs an original for preview and later parsing. An interrupted upload must leave no partial revision. A reader must lose access on revocation even when the worker is offline.

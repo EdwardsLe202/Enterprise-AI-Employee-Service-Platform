@@ -77,12 +77,12 @@ erDiagram
 | `document_versions` | `document_id, revision int, file_key, content_digest, status, valid_from_date, valid_to_date?, approved_by?, approved_at?, revoked_at?` | `U(document_id, revision)`. States are `DRAFT`, `APPROVED` and `REVOKED`. Reimporting identical content and revision creates no new record. Content changes require a higher revision. |
 | `document_audiences` | `document_version_id, office_id, audience_code` | `U(document_version_id, office_id, audience_code)`. Each row authorizes an audience at one office, including invitees. |
 | `document_sections` | `document_version_id, section_code, heading, source_locator, index_status` | `U(document_version_id, section_code)`. `source_locator` points to the exact section in the file. Index by internal section ID and tenant. |
-| `document_files` | `content bytea` | Immutable UTF-8 originals up to 512 KiB, referenced by `file_key`. |
+| `document_files` | `object_key?, original_name?, media_type?, byte_count?, content bytea?` | Each revision references a private MinIO object or an older inline Markdown file via `file_key`. UTF-8 Markdown is limited to 512 KiB. |
 | `document_faqs` | `document_version_id, clause, question, answer` | One answer per clause. Enforce the supporting revision's access on every read. |
 | `document_jobs` | `document_version_id, action, status, attempts` | Unique per revision and action. Queue `INDEX` or `REMOVE` atomically with the decision. |
 | `document_imports` | `results` | Scoped operation result with one outcome per submitted row. |
 
-[ADR 0005](../adr/0005-policy-originals.md) describes private originals. Revisions also keep HR evidence, creator, revoking actor and an optional replacement revision in the same document. Sections hold a text body and source locator.
+[ADR 0006](../adr/0006-minio-originals.md) describes object storage and recovery. [ADR 0005](../adr/0005-policy-originals.md) describes publication jobs. Revisions also keep HR evidence, creator, revoking actor and an optional replacement revision in the same document. Sections hold a text body and source locator.
 
 **Example from pickup guide revision 2, section 1.** Keep the original in private storage. Qdrant and the keyword index hold searchable excerpts with section ID, tenant, scope and revision. Before retrieval, the API limits results to approved revisions matching office, audience and date. Recheck in PostgreSQL before sending passages to the model, returning answers and opening links.
 

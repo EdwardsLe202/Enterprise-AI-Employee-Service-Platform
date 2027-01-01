@@ -24,7 +24,13 @@ jobs:
           echo "::add-mask::$app_password"
           auth_secret=$(openssl rand -hex 32)
           echo "::add-mask::$auth_secret"
-          sed -e "s/^AUTH_SECRET=$/AUTH_SECRET=$auth_secret/" \
+          minio_root=$(openssl rand -hex 32)
+          minio_api=$(openssl rand -hex 32)
+          echo "::add-mask::$minio_root"
+          echo "::add-mask::$minio_api"
+          sed -e "s/^MINIO_ROOT_PASSWORD=$/MINIO_ROOT_PASSWORD=$minio_root/" \
+              -e "s/^MINIO_SECRET_KEY=$/MINIO_SECRET_KEY=$minio_api/" \
+              -e "s/^AUTH_SECRET=$/AUTH_SECRET=$auth_secret/" \
               -e "s/^POSTGRES_PASSWORD=$/POSTGRES_PASSWORD=$password/" \
               -e "s/^APP_DB_PASSWORD=$/APP_DB_PASSWORD=$app_password/" .env.example > .env
       - run: make check

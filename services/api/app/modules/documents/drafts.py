@@ -31,7 +31,7 @@ def validate(filename, raw, faqs):
     if (
         not filename
         or not filename.lower().endswith(".md")
-        or re.search(r"[/\\\x00]", filename)
+        or re.search(r"[/\\\x00-\x1f\x7f]", filename)
         or len(filename) > 160
         or len(raw) > MAX_FILE
     ):
@@ -93,7 +93,7 @@ async def grants(hr, vid, payload):
     )
 
 
-async def save(hr, doc, payload, raw, digest, faqs, proof):
+async def save(hr, doc, payload, filename, raw, digest, faqs, proof):
     for a in payload.audiences:
         hr.check(a.office_id)
     await hr.cur.execute(
@@ -117,9 +117,7 @@ async def save(hr, doc, payload, raw, digest, faqs, proof):
             conflict()
         return previous["id"], False
     check_version(doc, payload)
-    file = await hr.one(
-        "INSERT INTO document_files(tenant_id,content) VALUES(%s,%s) RETURNING id", (hr.tenant, raw)
-    )
+    file_id = await hr.request.app.state.originals.store(hr, filename, raw)
     version = await hr.one(
         """INSERT INTO document_versions
         (tenant_id,document_id,revision,file_key,content_digest,valid_from_date,valid_to_date,created_by,evidence)
@@ -128,7 +126,7 @@ async def save(hr, doc, payload, raw, digest, faqs, proof):
             hr.tenant,
             doc["id"],
             payload.revision,
-            file["id"],
+            file_id,
             digest,
             payload.valid_from_date,
             payload.valid_to_date,
@@ -164,7 +162,7 @@ async def upload(hr, doc_id, metadata, filename, raw):
     )
     if replay:
         return await q.revision(hr, replay), False
-    vid, created = await save(hr, doc, metadata, raw, digest, [], {})
+    vid, created = await save(hr, doc, metadata, filename, raw, digest, [], {})
     row = await q.revision(hr, vid)
     if created:
         await hr.complete(
@@ -201,7 +199,7 @@ async def import_one(hr, item):
         doc = await create(hr, row)
         if row.document_version is None:
             row.document_version = doc["version"]
-    vid, created = await save(hr, doc, row, raw, digest, row.faqs, row.evidence)
+    vid, created = await save(hr, doc, row, row.filename, raw, digest, row.faqs, row.evidence)
     return {
         "version_id": vid,
         "outcome": "created" if created else "unchanged",

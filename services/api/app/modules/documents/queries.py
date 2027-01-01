@@ -83,7 +83,7 @@ HR_SELECT = """SELECT v.id,v.document_id,d.version AS document_version,d.code,d.
 HR_FROM = """ FROM document_versions v JOIN documents d ON (d.tenant_id,d.id)=(v.tenant_id,v.document_id)
  LEFT JOIN document_jobs j ON (j.tenant_id,j.document_version_id)=(v.tenant_id,v.id)
  AND j.action=CASE WHEN v.status='REVOKED' THEN 'REMOVE' ELSE 'INDEX' END """
-EXTRA = """, v.evidence,convert_from(f.content,'UTF8') AS markdown,
+EXTRA = """, v.evidence,f.content,f.object_key,f.byte_count,
  COALESCE((SELECT jsonb_agg(jsonb_build_object('clause',q.clause,'question',q.question,'answer',q.answer)
  ORDER BY q.clause) FROM document_faqs q WHERE (q.tenant_id,q.document_version_id)=(v.tenant_id,v.id)),'[]') AS faqs"""
 FILES = " JOIN document_files f ON (f.tenant_id,f.id)=(v.tenant_id,v.file_key) "
@@ -128,7 +128,7 @@ READ_LIST = (
     + VISIBLE
 )
 READ_FILE = (
-    """SELECT v.id,d.title,v.revision,convert_from(f.content,'UTF8') AS markdown """
+    """SELECT v.id,d.title,v.revision,v.content_digest,f.content,f.object_key,f.byte_count """
     + READ_FROM
     + FILES
     + VISIBLE

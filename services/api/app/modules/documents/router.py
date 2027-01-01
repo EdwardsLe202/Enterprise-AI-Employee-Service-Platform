@@ -120,7 +120,7 @@ def metadata_schema(schema):
 @router.post(
     "/hr/documents/{document_id}/versions",
     summary="Upload a Markdown draft",
-    description="Submit a UTF-8 .md file up to 512 KiB and a metadata JSON string. No publication. Repeating an identical revision returns 200. Changed bytes or scope under the same number return 409."
+    description="Submit a UTF-8 .md file up to 512 KiB and a metadata JSON string. Store a private original and verify its bytes before committing the draft. No publication. Repeating an identical revision returns 200. Changed bytes or scope under the same number return 409."
     + WRITE_TEXT,
     response_model=Revision,
     status_code=201,
@@ -158,7 +158,7 @@ async def upload(
 @router.post(
     "/hr/documents/import",
     summary="Import a batch of Markdown drafts",
-    description="Submit up to 100 rows and 4 MiB total. New codes are created with their first draft. Each file must be UTF-8 .md up to 512 KiB. Rows use one-based positions. Retry invalid or conflicting rows in a corrected batch with a new key. An answer must equal its entire numbered clause. The server computes each digest."
+    description="Submit up to 100 rows and 4 MiB total. New codes are created with their first draft. Each file must be UTF-8 .md up to 512 KiB. Rows use one-based positions. Retry invalid or conflicting rows in a corrected batch with a new key. An answer must equal its entire numbered clause. The server computes each digest. Storage failure rolls back the batch. Retry a 503 with the same key and body."
     + HR_TEXT
     + TRY,
     response_model=ImportResults,
@@ -245,7 +245,7 @@ async def history(hr: HR, document_id: UUID, limit: Limit = 20, cursor: Cursor =
 @router.get(
     "/hr/document-versions/{version_id}",
     summary="Inspect an original and its evidence",
-    description="Read untrusted Markdown as text, private revision evidence and linked answers, including drafts and revoked history. No writes."
+    description="Read untrusted Markdown as text, private revision evidence and linked answers, including drafts and revoked history. An unreadable or damaged original returns 503. No writes."
     + HR_TEXT
     + TRY,
     dependencies=SESSION,
@@ -253,7 +253,10 @@ async def history(hr: HR, document_id: UUID, limit: Limit = 20, cursor: Cursor =
     response_model=Preview,
 )
 async def preview(hr: HR, version_id: UUID):
-    return await q.revision(hr, version_id, True)
+    row = await q.revision(hr, version_id, True)
+    row["markdown"] = await hr.request.app.state.originals.markdown(row)
+    del row["content"], row["object_key"], row["byte_count"]
+    return row
 
 
 @router.patch(
@@ -311,13 +314,19 @@ async def documents(session: Reader, day: Day = None, limit: Limit = 20, cursor:
 @router.get(
     "/document-versions/{version_id}",
     summary="Read an approved Markdown file",
-    description="Return the original as untrusted text. Never render raw HTML." + READER_TEXT,
+    description="Return the verified original as untrusted text. Never render raw HTML. An unreadable or damaged original returns 503."
+    + READER_TEXT,
     dependencies=SESSION,
     responses=READ,
     response_model=Original,
 )
-async def original(session: Reader, version_id: UUID, day: Day = None):
-    return await q.single(session[0], q.READ_FILE, (*q.reader_scope(session, day), version_id))
+async def original(request: Request, session: Reader, version_id: UUID, day: Day = None):
+    args = (*q.reader_scope(session, day), version_id)
+    row = await q.single(session[0], q.READ_FILE, args)
+    markdown = await request.app.state.originals.markdown(row)
+    # A withdrawal may have committed while waiting for object storage.
+    await q.single(session[0], "SELECT v.id " + q.READ_FROM + q.VISIBLE + " AND v.id=%s", args)
+    return Original(id=row["id"], title=row["title"], revision=row["revision"], markdown=markdown)
 
 
 @router.get(
