@@ -32,6 +32,12 @@ describe("session menu", () => {
       .toEqual([...live, "/hr"]);
   });
 
+  it("requires an independent grant for policy management", () => {
+    expect(available(destinations, ["manage_documents"]).map(item => item.href))
+      .toEqual(["/hr/documents"]);
+    expect(available(destinations, personal).some(item => item.href === "/hr/documents")).toBe(false);
+  });
+
   it("blocks old links and never trusts a name, route or malformed permission list", () => {
     for (const value of [null, undefined, "view_own_schedule", [], [null, ...personal],
       ["HR", "/dashboard", "view_own_tasks"]]) {

@@ -9,6 +9,8 @@ const allowed = new Set([
   "POST /api/v1/auth/invitations/verify",
   "DELETE /api/v1/auth/session",
   "GET /api/v1/hr/directory",
+  "GET /api/v1/hr/documents",
+  "POST /api/v1/hr/documents/import",
   "GET /api/v1/hr/employees",
   "POST /api/v1/hr/employees",
   "GET /api/v1/me",
@@ -18,6 +20,9 @@ const allowed = new Set([
 
 const uuid = "[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}";
 const scoped = [
+  new RegExp(`^(GET|POST) /api/v1/hr/documents/${uuid}/versions$`),
+  new RegExp(`^(GET|PATCH) /api/v1/hr/document-versions/${uuid}$`),
+  new RegExp(`^POST /api/v1/hr/document-versions/${uuid}/(approve|revoke)$`),
   new RegExp(`^GET /api/v1/employees/${uuid}/onboarding$`),
   new RegExp(`^POST /api/v1/tasks/${uuid}/complete$`),
   new RegExp(`^GET /api/v1/hr/employees/${uuid}$`),
@@ -43,7 +48,7 @@ async function proxy(request: NextRequest) {
     const result = await fetch(new URL(pathname + search, process.env.API_INTERNAL_URL), {
       method: request.method,
       headers,
-      body: ["POST", "PATCH"].includes(request.method) ? await request.text() : undefined,
+      body: ["POST", "PATCH"].includes(request.method) ? await request.arrayBuffer() : undefined,
       redirect: "error",
       cache: "no-store",
       signal: AbortSignal.timeout(8000),

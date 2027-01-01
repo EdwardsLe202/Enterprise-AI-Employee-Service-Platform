@@ -40,4 +40,4 @@ To repeat the write checks, serve Swagger UI and the API at the configured porta
 
 ## Limits
 
-The current import supports one exact supporting clause per answer. It checks the submitted Markdown and metadata. HR remains responsible for verifying the substance and provenance of new uploads. The 05.2 review and public source files are optional development inputs. The HR screen belongs to 05.4. Plan 06 will parse approved files, consume pending jobs and build the retrieval index. There is no live embedding or search worker in this change.
+The current import supports one exact supporting clause per answer. It checks the submitted Markdown and metadata. HR remains responsible for verifying the substance and provenance of new uploads. The 05.2 review and public source files are optional development inputs. The [05.4 report](policy-portal.md) covers the HR screen. Plan 06 will parse approved files, consume pending jobs and build the retrieval index. There is no live embedding or search worker in this change.

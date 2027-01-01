@@ -75,7 +75,8 @@
     padding: 0.8rem 1rem;
     gap: 0.8rem;
   }
-  .workspace nav a[href="/hr"] {
+  .workspace nav a[href="/hr"] { order: -2; }
+  .workspace nav a[href="/hr/documents"] {
     order: -1;
     margin-bottom: 1rem;
   }

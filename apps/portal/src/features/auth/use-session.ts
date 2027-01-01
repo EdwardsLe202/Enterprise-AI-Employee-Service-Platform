@@ -45,7 +45,7 @@ export function useSession() {
     // Keep an unsaved HR form and its original version while switching tabs.
     // Hide it until the same session and grants have been verified again.
     async function visibility() {
-      if (pathname !== "/hr" || typeof verified === "string") return validate();
+      if ((pathname !== "/hr" && pathname !== "/hr/documents") || typeof verified === "string") return validate();
       pending?.abort();
       setPaused(true);
       if (document.hidden) return;

@@ -11,6 +11,7 @@
     "test:components": "vitest run --environment jsdom src",
     "test:layout": "node --test tests/layout.mjs",
     "test:manager": "node --test tests/manager.mjs",
+    "test:documents": "node --test tests/documents.mjs",
     "test:hr": "node --test tests/hr.mjs",
     "test:login": "node --test tests/login.mjs"
   },
