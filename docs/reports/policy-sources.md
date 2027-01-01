@@ -33,6 +33,6 @@ The two unavailable paths returned 404. The first review left out pages of 500 b
 
 ## Handoff
 
-Use the reviewed inventory to draft fictional Company A policies. Preserve the original publisher separately from the company that will manage the resulting guide. Keep Company B data independent. Review privacy, rights and suitability again before publication. Source-specific benefits and employment terms do not establish Company A rules.
+Extract rules from verified passages in the reviewed inventory. Retain the original revision, digest and line range for each rule. Preserve the original publisher separately from the company that will manage the resulting guide. Keep Company B data independent. Review privacy, rights and suitability again before publication. Source-specific benefits and employment terms do not establish Company A rules.
 
-The target of 500 to 1,000 distinct Vietnamese guides applies to the prepared dataset. This run produced zero published guides. More original writing or additional reviewed sources will be needed. Avoid counting translations, duplicate topics or multiple revisions as separate guides.
+This run produced zero published guides. [Plan 05](../plans/05-policy-publishing.md) counts supported Company A policies and derived FAQs separately. Expand the reviewed source list for gaps in coverage. The synthetic volume test has its own count.

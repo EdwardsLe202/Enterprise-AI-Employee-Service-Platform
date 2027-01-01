@@ -2,20 +2,25 @@
 
 [Phase 1 · Setup, sign-in and information lookup](README.md#foundation) · [Week 2](../specs/07-implementation-plan.md#week-2) · In progress
 
-**Deliverable** · A reproducible Vietnamese policy dataset and an HR workspace for importing, previewing, approving, replacing and revoking guides. Keep the full history of each revision.
+**Deliverable** · A Vietnamese policy library for fictional Company A and an HR workspace for importing, previewing, approving, replacing and revoking revisions. Every FAQ answer must lead to a Company A clause and from there to the exact passage used to draft it.
 
 **Prerequisites** · [Build the HR onboarding screen](03-hr-onboarding.md)
 
-**Estimate** · The original eight hours covered the small library prototype. Use the first 20 guides to measure preparation and review time before estimating the full dataset.
+**Progress** · 05.1 collected 38 files. 05.2 built and verified [34 draft policies and 108 FAQs](../reports/policy-library.md) for local development. Three unresolved pairs remain outside the library. [05.3 backend checks](../reports/policy-publishing.md) passed. The HR workspace in 05.4 is next.
+
+**Environment** · 05.1 and 05.2 supply demo data only. Production tenants start with their own documents through 05.3 and 05.4. Startup, migrations and customer uploads must work without the collector, handbook downloads or sample library.
+
+**Estimate** · The original eight hours covered a prototype. Measure extraction, localization and review time on a first batch spanning both publishers before estimating the rest.
 
 ## Dataset scope
 
-| Dataset | Size | Purpose |
+| Dataset | Contents | Use |
 |---|---|---|
-| CI fixtures | 20 original Vietnamese guides | Run deterministic tests offline for one synthetic company with Hanoi and Ho Chi Minh City offices. Reuse selected codes and titles in a second company to test isolation. |
-| Full dataset | At least 500 distinct guides, targeting 1,000 | Exercise bulk import, search, filtering and revision management at scale. Include the 20 fixtures in the total. Prepare inputs for later retrieval evaluation. |
+| Company A library | Vietnamese policies derived from permitted sources, plus FAQs linked to specific clauses | HR review and publication, then retrieval and citation evaluation |
+| Offline fixtures | 20 synthetic Company A guides, an extra revision and a Company B isolation case | Deterministic CI, date boundaries and access checks |
+| Volume tests | 500 synthetic Company A codes including the 20 fixtures | Bulk import, filtering and retries in an isolated test environment |
 
-Count each distinct guide once. Exclude additional revisions, translated copies, duplicate files and copies used for tenant isolation. Report counts by topic and source. Record any shortfall and its cause.
+Maximize coverage of distinct, supported policies. Report actual counts after extraction. Expand the reviewed source list when topics lack evidence. The previous 500–1,000 volume goal sets no minimum for the library. Count each policy once, separately from its clauses, FAQs, translations, revisions and test copies. Keep synthetic material out of the library, its index and its evaluation set.
 
 ## 05.1 · Research and collect sources
 
@@ -25,47 +30,93 @@ Count each distinct guide once. Exclude additional revisions, translated copies,
 
 **Evidence** · [Source decisions, collection results and limits](../reports/policy-sources.md) · [Run and verify the collector](../../fixtures/documents/README.md)
 
-Use these inputs to prepare original Vietnamese guides for Company A in 05.2. Keep the publishers and their terms attached to the source records. Company B uses separate synthetic policies for isolation tests.
+Start with the verified 23 Clef and 15 GitLab files. Apply the same review and collection checks to each expansion. Keep reference-only sources out of extraction.
 
-## 05.2 · Prepare Vietnamese guides
+## 05.2 · Derive Vietnamese policies and FAQs from reviewed sources
 
-- [ ] Cover onboarding, HR and leave, IT support, security, benefits, training, expenses, office operations, compliance, engineering and common employee questions. Use fictional company details and label synthetic guides.
-- [ ] Clean permitted HTML and Markdown, remove navigation and boilerplate, and preserve headings, lists and tables in UTF-8 Markdown. Review Vietnamese wording and consistency across offices. Keep source references and required notices with adapted material.
-- [ ] Remove exact duplicates by content digest and review near-duplicates. Check for empty bodies, missing headings, broken references and conflicting instructions before import.
-- [ ] Build `manifest.json` with a stable document code, title, topic, language, revision, file path, digest, source IDs, effective dates and office–audience pairs. Record how to reproduce the dataset, including source versions and any random seeds.
-- [ ] Keep the small synthetic set and its manifest under `fixtures/documents/`. Generate the full set and its validation report under local `artifacts/`. Provide separate commands for offline CI and full preparation.
+**Evidence** · [Coverage, exclusions and verification](../reports/policy-library.md) · [Build and inspect](../../fixtures/documents/README.md#company-a-development-library) · [Editorial decisions](../../scripts/documents/content/README.md) · [Separate volume tests](../reports/policy-preparation.md)
+
+### 1. Normalize and locate the evidence
+
+- [x] Verify the 38 pinned files against the collection inventory. [Normalize Markdown and embedded HTML](../../scripts/documents/research.py) into private UTF-8 reading copies with headings, lists, tables and source notices.
+- [x] Map each selected passage back to the original file. Retain publisher, source ID, URL, revision, SHA-256, original line range and heading path. Verify that each locator resolves after rebuilding. Flag changes to a source for renewed review.
+
+### 2. Extract business rules
+
+- [x] Read the normalized passages and record one rule per distinct obligation, entitlement or procedure. Capture who does what, under which conditions, limits, deadlines and exceptions. Preserve the difference between a requirement and a recommendation. Give each rule a stable ID and one or more verified passages.
+- [x] Account for every input file. Record extracted rules or reasons for exclusion, including narrative text, duplicates and terms specific to another jurisdiction. Keep related rules together in a policy. A heading or paragraph alone does not justify a new policy.
+- [x] Report gaps across onboarding, HR and leave, IT, security, benefits, training, expenses, office operations, compliance, engineering and collaboration. Return to 05.1 for missing evidence.
+
+### 3. Adapt the rules for Company A
+
+- [x] Write Vietnamese drafts using a shared glossary for roles, offices and systems. Assign stable policy codes, revisions and clause IDs. Link each clause to its rule IDs. Record the original meaning, any change and its rationale. Keep publisher attribution, license, change notices and applicable sharing terms with the adaptation.
+- [x] Record Company A decisions about office, audience and effective dates separately from source facts. Leave uncertain benefits, amounts, deadlines and local legal applicability pending review. Never invent an entitlement to fill a gap.
+
+### 4. Resolve conflicts before drafting answers
+
+- [x] Compare rules across publishers and policy codes for the same subject and overlapping audience, office and dates. Check amounts, units, deadlines, exceptions, required actions and prohibitions. Distinguish scoped exceptions from contradictions.
+- [x] Record both passages, the affected clauses, the review decision and its rationale. Quarantine unresolved clauses and dependent answers. Run duplicate, near-duplicate and date checks separately. A reviewer must also check meaning and consistency in Vietnamese.
+
+### 5. Derive FAQs from reviewed clauses
+
+- [x] Generate an FAQ only when the reviewed clauses support the complete answer. Link each answer to the exact policy code, revision and clause IDs. Preserve material conditions and exceptions. Keep unanswered questions in a gap report.
+- [x] Limit each FAQ to the intersection of its supporting clauses' audiences, offices and effective periods. Recheck the answer when any dependency changes. Withhold stale answers until review. Keep evaluation questions separate from generated FAQs.
+
+### 6. Build and verify the draft library
+
+- [x] Export the verified draft set to a separate private directory under `artifacts/documents/library/`. Include UTF-8 Markdown, a manifest, the clause-to-source and FAQ-to-clause mappings, review decisions and a validation report. Keep raw files and review notes private.
+- [x] Record company, code, title, topic, language, revision, file path, digest, source IDs, effective dates and office–audience pairs in the manifest. Record input versions, transformations, reviewer decisions and any generation settings needed to reproduce the build.
+- [x] Provide separate commands for offline tests and library preparation. Fail validation on missing evidence, unknown revisions, broken references, empty bodies, missing headings, unreviewed conflicts or synthetic test records in the library. Test changed sources and unsupported FAQ claims.
+- [x] Rebuild from pinned inputs and recorded decisions. Reconcile all files and report counts by publisher and topic for sources, rules, excluded items, conflicts, policies and FAQs. Review at least one complete example per publisher and document gaps before 05.3. All exported revisions start as `DRAFT`. HR approval happens in 05.3.
+
+### Worked example for review
+
+[Clef, One on Ones, original line 3](https://github.com/clef/handbook/blob/a9a576eb7362d76a5435de69b83bdb650bd86e90/Onboarding%20Documents/One%20on%20Ones.md#L3) supplies the meeting frequency, minimum duration and agenda owner. The [catalog](../../fixtures/documents/sources.json) pins the file digest and license.
+
+| Step | Proposed record |
+|---|---|
+| Extract | Two rules cover the weekly meeting with the manager for at least 30 minutes and the employee's choice of agenda. |
+| Localize | Company A draft `COM-901`, revision 1, clause `C1` covers frequency and duration. Clause `C2` covers the agenda. Both trace to the same original line. |
+| Review | Check for competing rules in the same scope. A minimum of 30 minutes permits longer meetings. |
+| Derive | An FAQ about meeting duration cites `COM-901/1/C1`. A question about who sets the agenda cites `COM-901/1/C2`. Neither clause supports a claim about the meeting platform. |
+
+The draft contains this mapping. It has no HR approval or publication status.
 
 ## 05.3 · Implement storage, publishing and access checks
 
 **Location** · `services/api/app/modules/documents/`
 
-- [ ] Follow the [database design](../specs/05-database-design.md) for documents, revisions, audiences and section references. Store originals privately. Start with Markdown and document allowed formats and size limits before enabling other uploads.
-- [ ] Use the same validation for one upload and bulk import. Derive the company from the authenticated context, verify HR office scope, compute the digest on the server and create drafts. Report created, unchanged, conflicting and invalid rows. Allow failed rows to be retried independently.
-- [ ] Implement the [document APIs](../specs/06-api-specification.md#questions). Check the administrative `document_version` on edits. Keep the published `revision` distinct. Record who approved, replaced or revoked each revision and when. Prevent conflicting effective revisions for the same office and audience.
-- [ ] Check company, office, audience, approval and effective dates on every list and read. Include the start date and exclude the end date. Reject revoked content immediately, including old links and queries for past dates.
-- [ ] Save a pending indexing or removal job in the same PostgreSQL transaction as each publication change. Identify the company and revision. Show pending work until the worker processes it. Keep approval status separate from indexing status.
-- [ ] Document the operations, examples, permissions, headers and errors in English. Verify `/openapi.json` and exercise Swagger UI at `/docs` with synthetic accounts.
+- [x] Import the 05.2 library separately from test data. Preserve review evidence with each revision and show HR the exact sources and changes. Resolve offices within the authenticated company. Seed a separate HCM office for Company A before importing that scope.
+- [x] Enforce the same visibility checks on FAQs and every supporting policy. On replacement, expiry or revocation, hide affected answers immediately, even while indexing is pending.
+- [x] Follow the [database design](../specs/05-database-design.md) for documents, revisions, audiences and section references. Store originals privately. Start with Markdown and document allowed formats and size limits before enabling other uploads.
+- [x] Use the same validation for one upload and bulk import. Derive the company from the authenticated context, verify HR office scope, compute the digest on the server and create drafts. Report created, unchanged, conflicting and invalid rows. Allow failed rows to be retried independently.
+- [x] Implement the [document APIs](../specs/06-api-specification.md#questions). Check the administrative `document_version` on edits. Keep the published `revision` distinct. Record who approved, replaced or revoked each revision and when. Prevent conflicting effective revisions for the same office and audience.
+- [x] Check company, office, audience, approval and effective dates on every list and read. Include the start date and exclude the end date. Reject revoked content immediately, including old links and queries for past dates.
+- [x] Save a pending indexing or removal job in the same PostgreSQL transaction as each publication change. Identify the company and revision. Show pending work until the worker processes it. Keep approval status separate from indexing status.
+- [x] Document the operations, examples, permissions, headers and errors in English. Verify `/openapi.json` and exercise Swagger UI at `/docs` with synthetic accounts.
 
 ## 05.4 · Build the HR workspace and test it
 
 **Locations** · `apps/portal/src/app/(workspace)/hr/documents/` · `apps/portal/src/features/documents/`
 
 - [ ] Add a role-scoped Vietnamese page at `/hr/documents`. Search by title or code, paginate results and filter by office, audience and publication status.
-- [ ] Preview uploads safely, edit applicability, display import results and show revision history. Require confirmation for approval, replacement and revocation. On a stale edit, reload the current record before asking for confirmation again.
+- [ ] Preview uploads safely, inspect clause sources and dependent FAQs, edit applicability, display import results and show revision history. Require confirmation for approval, replacement and revocation. On a stale edit, reload the current record before asking for confirmation again.
 - [ ] Follow the [frontend conventions](../specs/09-frontend-architecture.md). Keep UI in `.tsx` and separate API calls, TanStack Query hooks, types and validation into `.ts` files.
 - [ ] Test HR and invitee sessions, unauthorized direct URLs, concurrent edits and failed uploads. Save redacted screenshots, dataset counts, import results and limitations in `docs/reports/`.
 
 ## Handoff to Plan 06
 
-Plan 05 normalizes sample files, previews originals and prepares the section schema and pending jobs. [Plan 06](06-policy-indexing.md) runs the worker, parses approved files into citable sections, preserves source locations, chunks text, computes BGE-M3 embeddings and writes to Qdrant. HR must be able to publish and revoke guides while the worker is offline.
+Plan 05 traces draft clauses to external evidence and prepares the section schema and pending jobs. Employee citations open the approved Company A revision. Private research copies and reviewer notes stay outside the employee index. [Plan 06](06-policy-indexing.md) runs the worker, parses approved files into citable sections, preserves source locations, chunks text, computes BGE-M3 embeddings and writes to Qdrant. HR must be able to publish and revoke guides while the worker is offline.
 
 ## Acceptance criteria
 
-- [ ] Rebuild the 20 fixtures offline. Run the full import separately with at least 500 distinct guides. Repeat it without creating duplicate revisions or jobs. Verify the counts against the manifest.
-- [ ] Reimport identical content and metadata under the same revision and get the existing record with `200`. Change the content under that number and get `409`. An invalid file leaves no partial revision.
-- [ ] Give pickup guide `IT-001` two revisions. Revision 1 is employee-only through December 31, 2026. Revision 2 allows Hanoi invitees and employees from January 1, 2027. Verify both sides of the boundary. An, a Hanoi invitee, can see only the approved second revision in the applicable period.
-- [ ] Verify that another office or company cannot read restricted titles, previews or files, even with the same document code. Seed one section reference for the pickup guide so the access test can run without a parser. Open its citation as An, revoke revision 2 with indexing pending and confirm the same link now returns `404`.
-- [ ] Confirm that failed publication rolls back both the status change and its job. A successful retry records one change and one job. A stale HR edit cannot overwrite a newer decision.
+- [x] Trace every exported clause to verified passages and every FAQ to its supporting clauses. Confirm that removing evidence, introducing a conflicting rule or changing a cited revision blocks affected content. Report zero unresolved conflicts and zero orphan references in the exported set.
+- [x] Import the reviewed library and reconcile policy and FAQ counts against its own manifest. Revoke a supporting revision and verify its FAQ immediately disappears from lists, reads and old links.
+- [x] Rebuild the 20 fixtures offline. In isolation, import the 500 synthetic guides twice without creating duplicate revisions or jobs. Verify that no test record enters the Company A library or its evaluation set.
+- [x] Reimport identical content and metadata under the same revision and get the existing record with `200`. Change the content under that number and get `409`. An invalid file leaves no partial revision.
+- [x] Give pickup guide `IT-001` two revisions. Revision 1 is employee-only through December 31, 2026. Revision 2 allows Hanoi invitees and employees from January 1, 2027. Verify both sides of the boundary. An, a Hanoi invitee, can see only the approved second revision in the applicable period.
+- [x] Verify that another office or company cannot read restricted titles, previews or files, even with the same document code. Seed one section reference for the pickup guide so the access test can run without a parser. Open its citation as An, revoke revision 2 with indexing pending and confirm the same link now returns `404`.
+- [x] Confirm that failed publication rolls back both the status change and its job. A successful retry records one change and one job. A stale HR edit cannot overwrite a newer decision.
 
 **References** · [Q&A and documents](../specs/06-api-specification.md#questions) · [Database design](../specs/05-database-design.md) · [Frontend](../specs/09-frontend-architecture.md) · [Backend](../specs/10-backend-architecture.md)
 

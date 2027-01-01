@@ -7,8 +7,10 @@ a separate message with a unique subject on each run.
 
 ## Policy research
 
-The [source catalog and collection guide](documents/README.md) describe the
-inputs for Company A. Raw files stay under local `artifacts/documents/`.
+The [collection and preparation guide](documents/README.md) covers the
+20 offline fixtures and the 500 synthetic guides for volume tests. The
+[Company A development library](documents/README.md#company-a-development-library) uses separate reviewed inputs.
+Raw files and full build outputs stay under local `artifacts/documents/`.
 Running `make seed` does not download or publish them.
 
 ## Employee onboarding

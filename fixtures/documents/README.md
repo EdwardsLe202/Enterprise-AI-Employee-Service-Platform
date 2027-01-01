@@ -1,6 +1,10 @@
-# Collect policy research for Company A
+# Collect handbook sources and build synthetic test data
 
 [Plan 05](../../docs/plans/05-policy-publishing.md) · [Source review](../../docs/reports/policy-sources.md) · [Catalog](sources.json)
+
+The collector supplies evidence for [Plan 05](../../docs/plans/05-policy-publishing.md).
+Use the [development library](#company-a-development-library) for the reviewed
+policies and FAQs. The [synthetic fixtures](#prepare-the-drafts) are separate.
 
 ## Run locally
 
@@ -46,3 +50,93 @@ damaged files may still exist there. Keep all of `artifacts/` out of Git.
 
 These inputs are research material. Vietnamese preparation and policy review
 happen in 05.2 and 05.3 before anyone can read a Company A guide in the portal.
+
+<a name="prepare-the-drafts"></a>
+
+## Prepare the synthetic test sets
+
+Run these commands from the repository root using Python 3.12. The small set
+needs only the checked-in inputs. Regenerate it after editing the procedures.
+The check compares every expected Markdown file and the manifest byte for byte
+without writing or downloading anything.
+
+```sh
+python3 -m scripts.documents.prepare fixtures
+python3 -m scripts.documents.prepare check
+```
+
+After [collecting the sources](#run-locally), run the volume test build locally.
+It checks the small set and verifies the inventory against the source catalog
+and the original bytes before producing private reading copies. The 500 guides
+come from the two authored files below. Keep this output separate from the
+development library under `artifacts/documents/library/`.
+
+```sh
+python3 scripts/documents/collect.py --offline
+python3 -m scripts.documents.prepare full
+```
+
+| Output | Use |
+|---|---|
+| [manifest.json](manifest.json) and [samples/](samples/) | Small offline set with 20 Company A codes, one extra revision and one isolation test for Company B. |
+| `artifacts/documents/research/` | Normalized English reading copies and a source index with credit and license information. Keep this separate from drafts. |
+| `artifacts/documents/prepared/` | Synthetic test guides under `guides/`, a `manifest.json` and `validation-report.json`. Use only in an isolated test environment. |
+
+### Edit the authoring inputs
+
+- [core.psv](../../scripts/documents/content/core.psv) contains the procedures. Each row defines a company, stable code, revision, scope, dates, optional research reference, title, section, two steps and a note. Use `E` for employees, `B` for both employees and invitees and an optional office prefix such as `HN-B`. An empty end date is open-ended.
+- [cases.psv](../../scripts/documents/content/cases.psv) groups short answers by subject. A line beginning with `@` sets the group prefix, heading and shared follow-up. Each subsequent row has an explicit code, a distinct situation and an actionable answer. Keep codes stable when reordering rows. [guides.py](../../scripts/documents/guides.py) lists groups that also apply to invitees.
+- Use UTF-8 and pipe-separated fields. Rebuild the bundles after editing the inputs. No random seed or external text generator is used.
+
+### Read the manifest
+
+The key for one revision is `(company_code, code, revision)`. Each `file_path`
+is relative to its manifest and `content_digest` is the SHA-256 of the complete
+UTF-8 file. Dates include the start and exclude the end. Every record starts as
+`DRAFT`. The `sources` map identifies the authoring origin of the text. An optional
+`research_ref` links a guide to a specific entry in `research` for background reading.
+
+At import, match company and office codes against the authenticated scope.
+The employee seed has HN and HCM for A and a separate HCM office for B.
+Never resolve an office by city alone. The [isolated import checks](../../docs/reports/policy-publishing.md)
+exercise both cities without broadening the local HR account's permissions.
+See the [verification report](../../docs/reports/policy-preparation.md) for checks and limits.
+
+## Company A development library
+
+This workflow is optional and local. The production API, tenant setup and HR
+uploads do not require public handbooks or demo records. The commands below
+write no database rows and contact no model provider.
+
+After [collecting the files](#run-locally), use Python 3.12 at the repository root.
+
+```sh
+python3 scripts/documents/collect.py --offline
+python3 -m scripts.documents.library build
+python3 -m scripts.documents.library check
+```
+
+The build verifies the inventory and pinned originals, normalizes the selected
+passages and joins them to the [reviewed annotations](../../scripts/documents/content/README.md).
+A question receives the exact text of its single supporting clause and inherits
+its revision, audience, offices and dates. Unresolved pairs stay in private review
+records. The check reconstructs all expected bytes without writing or downloading.
+A failed check means the current output must not be used. Inspect unexpected
+files before moving older builds aside.
+
+Open `artifacts/documents/library/README.md` for the Vietnamese reading guide.
+Use only the files listed by the verified manifest for a future demo import.
+
+| Local output under `artifacts/documents/library/` | Use |
+|---|---|
+| `manifest.json` and `guides/COMPANY_A/` | Draft policies, clause keys, scope and digests. |
+| `faqs.json` | Questions and answers linked to the exact policy revisions and clauses. |
+| `evidence.json` | Private records for each passage, file alias, publisher, pinned URL, digest, heading, line range and terms. |
+| `review.json` | Private changes, comparisons, held questions, topic gaps and input fingerprints. |
+| `validation-report.json` | Counts by publisher and topic. Sources can contribute to the same policy. |
+
+Keep the reading guide, review and evidence files outside the employee index.
+For offline CI without any publisher downloads, run
+`python3 -m pytest tests/documents` in the project environment or `make check`
+in Docker. The [verification report](../../docs/reports/policy-library.md)
+distinguishes those tests from the full local build.
