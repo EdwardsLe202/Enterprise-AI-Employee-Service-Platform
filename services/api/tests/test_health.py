@@ -12,9 +12,9 @@ from app.main import app
 @pytest.fixture(autouse=True)
 def settings(monkeypatch):
     for key, value in {
-        "MINIO_ENDPOINT": "http://minio:9000",
-        "MINIO_ACCESS_KEY": "test-api",
-        "MINIO_SECRET_KEY": "test-only",
+        "S3_ENDPOINT": "http://seaweedfs:8333",
+        "S3_ACCESS_KEY": "test-api",
+        "S3_SECRET_KEY": "test-only",
         "AUTH_SECRET": "x" * 32,
         "APP_ENV": "test",
         "POSTGRES_DB": "test_db",

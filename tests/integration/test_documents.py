@@ -174,6 +174,7 @@ def test_replacement_revocation_and_faq(hr):
     assert old["replaced_by"] == second and old["job_action"] == "REMOVE"
     assert hr.get(link + DAY).status_code == 404
     assert hr.get(READ + first + DAY).status_code == 404
+    assert hr.get(READ + first + "/file" + DAY).status_code == 404
     new = next(
         q for q in hr.get(FAQ + DAY + "&limit=100").json()["items"] if q["version_id"] == second
     )
@@ -263,7 +264,14 @@ def test_openapi_documents(browser):
         for op in path.values()
         if "Documents" in op.get("tags", [])
     ]
-    assert len(ops) == 14
+    assert len(ops) == 17
+    mixed = next(s for k, s in doc["components"]["schemas"].items() if k.startswith("Body_mixed_"))
+    props = mixed["properties"]
+    assert props["files"]["items"]["format"] == "binary"
+    assert "contentMediaType" not in props["metadata"]
+    assert json.loads(props["metadata"]["example"])[0]["code"]
+    item = props["metadata"]["contentSchema"]["items"]
+    assert set(item["required"]) == {"code", "title", "revision", "valid_from_date", "audiences"}
     upload = next(
         s for k, s in doc["components"]["schemas"].items() if k.startswith("Body_upload_")
     )
@@ -304,6 +312,8 @@ def test_same_code_different_tenant_and_office(browser):
             assert action(client, vid, "approve", 2, headers | key()).is_success
             assert client.get(VERSIONS + vid, headers=headers).status_code == 200
             assert client.get(READ + vid + DAY, headers=hn).status_code == 404
+            assert client.get(READ + vid + "/file" + DAY, headers=hn).status_code == 404
+            assert client.get(VERSIONS + vid + "/file", headers=hn).status_code == 404
             assert client.get(VERSIONS + vid, headers=hn).status_code == 404
             for path in [HR, BASE + "/documents" + DAY, FAQ + DAY]:
                 assert data["code"] not in client.get(path, headers=hn).text

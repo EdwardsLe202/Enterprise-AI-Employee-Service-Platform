@@ -27,6 +27,10 @@ async def revoke(hr, vid, replacement=None):
 
 
 async def approve(hr, row, replace_id):
+    if row["extraction_status"] != "NOT_REQUIRED":
+        raise Rejected(
+            409, "extraction_pending", "Chờ trích xuất và kiểm tra nội dung trước khi duyệt."
+        )
     if replace_id:
         old = await q.revision(hr, replace_id)
         if old["document_id"] != row["document_id"]:

@@ -24,17 +24,17 @@ jobs:
           echo "::add-mask::$app_password"
           auth_secret=$(openssl rand -hex 32)
           echo "::add-mask::$auth_secret"
-          minio_root=$(openssl rand -hex 32)
-          minio_api=$(openssl rand -hex 32)
-          echo "::add-mask::$minio_root"
-          echo "::add-mask::$minio_api"
-          sed -e "s/^MINIO_ROOT_PASSWORD=$/MINIO_ROOT_PASSWORD=$minio_root/" \
-              -e "s/^MINIO_SECRET_KEY=$/MINIO_SECRET_KEY=$minio_api/" \
+          s3_root=$(openssl rand -hex 32)
+          s3_api=$(openssl rand -hex 32)
+          echo "::add-mask::$s3_root"
+          echo "::add-mask::$s3_api"
+          sed -e "s/^S3_ADMIN_SECRET=$/S3_ADMIN_SECRET=$s3_root/" \
+              -e "s/^S3_SECRET_KEY=$/S3_SECRET_KEY=$s3_api/" \
               -e "s/^AUTH_SECRET=$/AUTH_SECRET=$auth_secret/" \
               -e "s/^POSTGRES_PASSWORD=$/POSTGRES_PASSWORD=$password/" \
               -e "s/^APP_DB_PASSWORD=$/APP_DB_PASSWORD=$app_password/" .env.example > .env
       - run: make check
-      - run: docker compose up --wait --wait-timeout 120
+      - run: docker compose up --wait --wait-timeout 240
       - run: make smoke
       - name: Remove test environment
         if: always()

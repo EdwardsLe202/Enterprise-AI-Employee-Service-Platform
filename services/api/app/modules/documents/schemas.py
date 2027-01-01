@@ -85,12 +85,15 @@ class Question(Input):
     )
 
 
-class ImportRow(NewDocument, Applicability):
+class FileRow(NewDocument, Applicability):
     revision: Positive
     document_version: Positive | None = Field(
         default=None,
         description="Omit for a new code. Required for a new revision of an existing code.",
     )
+
+
+class ImportRow(FileRow):
     filename: str = Field(max_length=160, examples=["pickup.md"])
     markdown: str = Field(
         max_length=MAX_FILE, examples=["# Pickup\n\n## Điều 1\n\nVisit the IT desk."]
@@ -125,6 +128,10 @@ class Revision(Applicability):
     title: str
     revision: int
     content_digest: str
+    filename: str
+    media_type: str
+    byte_count: int
+    extraction_status: Literal["NOT_REQUIRED", "UPLOADED"]
     status: Status
     approved_by: UUID | None
     approved_at: datetime | None
@@ -136,7 +143,7 @@ class Revision(Applicability):
 
 
 class Preview(Revision):
-    markdown: str
+    markdown: str | None
     evidence: dict[str, JsonValue]
     faqs: list[Question]
 

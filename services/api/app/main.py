@@ -5,6 +5,7 @@ from fastapi.exceptions import RequestValidationError
 
 from app.core.config import load_settings
 from app.health import router
+from app.infrastructure.storage import storage
 from app.modules.auth.issuance import InvalidInvitation, reject_invitation
 from app.modules.auth.issuance import router as issuance_router
 from app.modules.auth.local import router as local_router
@@ -22,11 +23,11 @@ from app.modules.onboarding.manager import router as manager_router
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     app.state.settings = load_settings()
-    app.state.originals = Originals(app.state.settings)
+    app.state.originals = Originals(storage(app.state.settings))
     try:
         yield
     finally:
-        app.state.originals.client.close()
+        app.state.originals.storage.close()
 
 
 app = FastAPI(title="Employee API", lifespan=lifespan)

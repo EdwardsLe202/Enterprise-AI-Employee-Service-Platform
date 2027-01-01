@@ -7,8 +7,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from app.modules.documents.originals import BUCKET
-from services.api.migrations.check_originals import check
+from services.api.migrations.check_originals import BUCKET, check
 
 PREFIX = "originals/aaaa1111-1234-1234-1234-aaaa11111111/"
 KNOWN = PREFIX + "bbbb2222-1234-1234-1234-bbbb22222222"

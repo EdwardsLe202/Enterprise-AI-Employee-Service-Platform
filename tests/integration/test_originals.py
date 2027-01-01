@@ -6,10 +6,10 @@ from uuid import uuid4
 
 import psycopg
 import pytest
-from botocore.exceptions import ClientError, EndpointConnectionError
+from botocore.exceptions import ClientError
 
 from app.main import app
-from app.modules.documents.originals import BUCKET, MEDIA_TYPE
+from app.modules.documents.files import MARKDOWN
 from tests.integration.accounts import account
 from tests.integration.test_documents import (
     DAY,
@@ -42,27 +42,31 @@ def stored(vid):
         ).fetchone()
 
 
-def test_minio_roundtrip_and_permissions(client):
+def test_seaweedfs_roundtrip_and_permissions(client):
     data = row() | {"filename": "Nội quy.md"}
     vid = batch(client, data)[0]["version_id"]
     file_id, path, inline, name, media, size = stored(vid)
     assert inline is None and path == f"originals/{TENANT}/{file_id}"
     raw = data["markdown"].encode()
-    assert (name, media, size) == (data["filename"], MEDIA_TYPE, len(raw))
-    storage = app.state.originals
-    assert storage._read(path, size) == raw
+    assert (name, media, size) == (data["filename"], MARKDOWN, len(raw))
+    storage = app.state.originals.storage
+    assert storage.read(path, size) == raw
     with pytest.raises(HTTPError) as denied:
-        urlopen(f"http://minio:9000/{BUCKET}/{path}", timeout=3)
+        urlopen(f"http://seaweedfs:8333/{storage.bucket}/{path}", timeout=3)
     assert denied.value.code == 403
+    with pytest.raises(ClientError):
+        storage.client.list_objects_v2(Bucket=storage.bucket)
+    with pytest.raises(ClientError):
+        storage.client.put_object(Bucket=storage.bucket, Key="outside", Body=raw)
     with pytest.raises(ClientError) as denied:
-        storage.client.delete_object(Bucket=BUCKET, Key=path)
+        storage.client.delete_object(Bucket=storage.bucket, Key=path)
     assert denied.value.response["Error"]["Code"] == "AccessDenied"
-    with pytest.raises(ClientError) as collision:
-        storage._write(path, b"different")
-    assert collision.value.response["ResponseMetadata"]["HTTPStatusCode"] == 412
+    with pytest.raises(OSError) as collision:
+        storage.create(path, b"different", MARKDOWN)
+    assert collision.value.__cause__.response["ResponseMetadata"]["HTTPStatusCode"] == 412
     preview = client.get(VERSIONS + vid).json()
     assert preview["markdown"] == data["markdown"]
-    assert not {"content", "object_key", "byte_count"} & preview.keys()
+    assert not {"content", "object_key"} & preview.keys()
     assert batch(client, data)[0]["version_id"] == vid
     assert stored(vid)[1] == path
     assert action(client, vid, "approve", 2).status_code == 200
@@ -79,7 +83,9 @@ def test_legacy_inline_original(client, monkeypatch):
                media_type=NULL, byte_count=NULL WHERE tenant_id=%s AND id=%s""",
             (data["markdown"].encode(), TENANT, stored(vid)[0]),
         )
-    monkeypatch.setattr(app.state.originals, "_read", lambda *_: pytest.fail("unexpected S3 read"))
+    monkeypatch.setattr(
+        app.state.originals.storage, "read", lambda *_: pytest.fail("unexpected S3 read")
+    )
     assert client.get(VERSIONS + vid).json()["markdown"] == data["markdown"]
     assert action(client, vid, "approve", 2).status_code == 200
     assert client.get(READ + vid + DAY).json()["markdown"] == data["markdown"]
@@ -87,20 +93,20 @@ def test_legacy_inline_original(client, monkeypatch):
 
 def test_outage_aborts_batch_and_allows_same_key_retry(client, monkeypatch):
     docs, headers = [row(), row()], key()
-    storage = app.state.originals
-    write = storage._write
+    storage = app.state.originals.storage
+    write = storage.create
     keys = []
 
-    def interrupted(path, raw):
+    def interrupted(path, raw, media):
         if keys:
-            raise EndpointConnectionError(endpoint_url="http://minio:9000")
-        write(path, raw)
+            raise OSError("seaweedfs")
+        write(path, raw, media)
         keys.append(path)
 
     with monkeypatch.context() as patch:
-        patch.setattr(storage, "_write", interrupted)
+        patch.setattr(storage, "create", interrupted)
         failed = client.post(HR + "/import", json={"items": docs}, headers=headers)
-        assert failed.status_code == 503 and "minio" not in failed.text
+        assert failed.status_code == 503 and "seaweedfs" not in failed.text
     with psycopg.connect() as db:
         assert not db.execute(
             "SELECT FROM document_files WHERE object_key=%s", (keys[0],)
@@ -117,15 +123,17 @@ def test_missing_or_corrupt_bytes_fail_closed(client, monkeypatch):
     data = row()
     vid = batch(client, data)[0]["version_id"]
     assert action(client, vid, "approve", 2).status_code == 200
-    storage = app.state.originals
+    storage = app.state.originals.storage
     with monkeypatch.context() as patch:
-        patch.setattr(storage, "_read", lambda *_: b"x" * len(data["markdown"].encode()))
+        patch.setattr(storage, "read", lambda *_: b"x" * len(data["markdown"].encode()))
         assert client.get(VERSIONS + vid).status_code == 503
         assert client.get(READ + vid + DAY).status_code == 503
-    read = storage._read
-    monkeypatch.setattr(storage, "_read", lambda path, size: read(path + str(uuid4()), size))
+        assert client.get(VERSIONS + vid + "/file").status_code == 503
+        assert client.get(READ + vid + "/file" + DAY).status_code == 503
+    read = storage.read
+    monkeypatch.setattr(storage, "read", lambda path, size: read(path + str(uuid4()), size))
     assert client.get(VERSIONS + vid).status_code == 503
     assert client.get(READ + vid + DAY).status_code == 503
     assert action(client, vid, "revoke", 3).status_code == 200
-    monkeypatch.setattr(storage, "_read", lambda *_: pytest.fail("revoked original requested"))
+    monkeypatch.setattr(storage, "read", lambda *_: pytest.fail("revoked original requested"))
     assert client.get(READ + vid + DAY).status_code == 404

@@ -74,6 +74,9 @@ async def parent(hr, version_id):
 
 
 HR_SELECT = """SELECT v.id,v.document_id,d.version AS document_version,d.code,d.title,
+ v.extraction_status,COALESCE(f.original_name,d.code||'.md') AS filename,
+ COALESCE(f.media_type,'text/markdown') AS media_type,
+ COALESCE(f.byte_count,octet_length(f.content)) AS byte_count,
  v.revision,v.status,v.content_digest,v.valid_from_date,v.valid_to_date,
  v.approved_at,v.approved_by,v.revoked_at,v.revoked_by,v.replaced_by,
  j.action AS job_action,j.status AS job_status,
@@ -81,16 +84,17 @@ HR_SELECT = """SELECT v.id,v.document_id,d.version AS document_version,d.code,d.
     ORDER BY a.office_id,a.audience_code)
     FROM document_audiences a WHERE (a.tenant_id,a.document_version_id)=(v.tenant_id,v.id)) AS audiences"""
 HR_FROM = """ FROM document_versions v JOIN documents d ON (d.tenant_id,d.id)=(v.tenant_id,v.document_id)
+ JOIN document_files f ON (f.tenant_id,f.id)=(v.tenant_id,v.file_key)
  LEFT JOIN document_jobs j ON (j.tenant_id,j.document_version_id)=(v.tenant_id,v.id)
  AND j.action=CASE WHEN v.status='REVOKED' THEN 'REMOVE' ELSE 'INDEX' END """
-EXTRA = """, v.evidence,f.content,f.object_key,f.byte_count,
+EXTRA = """, v.evidence,f.content,f.object_key,
  COALESCE((SELECT jsonb_agg(jsonb_build_object('clause',q.clause,'question',q.question,'answer',q.answer)
  ORDER BY q.clause) FROM document_faqs q WHERE (q.tenant_id,q.document_version_id)=(v.tenant_id,v.id)),'[]') AS faqs"""
 FILES = " JOIN document_files f ON (f.tenant_id,f.id)=(v.tenant_id,v.file_key) "
 
 
 async def revision(hr, version_id, preview=False):
-    query = HR_SELECT + (EXTRA if preview else "") + HR_FROM + (FILES if preview else "")
+    query = HR_SELECT + (EXTRA if preview else "") + HR_FROM
     return await hr.one(query + " WHERE v.id=%s AND " + HR_DOCUMENT, (version_id, *scope(hr)))
 
 
@@ -128,7 +132,9 @@ READ_LIST = (
     + VISIBLE
 )
 READ_FILE = (
-    """SELECT v.id,d.title,v.revision,v.content_digest,f.content,f.object_key,f.byte_count """
+    """SELECT v.id,d.title,v.revision,v.content_digest,f.content,f.object_key,f.byte_count,
+    COALESCE(f.original_name,d.code||'.md') AS filename,
+    COALESCE(f.media_type,'text/markdown') AS media_type """
     + READ_FROM
     + FILES
     + VISIBLE

@@ -1,7 +1,7 @@
 .PHONY: up check smoke down migrate seed schedule invite test-login hr-login hr-sample test-hr manager-login test-manager
 
 up:
-	docker compose up --build --wait --wait-timeout 120
+	docker compose up --build --wait --wait-timeout 240
 
 migrate:
 	docker compose run --build --rm -T migrate

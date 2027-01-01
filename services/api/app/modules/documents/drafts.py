@@ -1,4 +1,4 @@
-"""Immutable Markdown uploads and row-isolated imports."""
+"""Immutable original uploads and row-isolated imports."""
 
 import hashlib
 import json
@@ -10,8 +10,9 @@ from pydantic import BaseModel, ValidationError
 
 from app.modules.onboarding.access import Rejected
 
+from . import files
 from . import queries as q
-from .schemas import MAX_FILE, ImportRow, RowResult
+from .schemas import FileRow, ImportRow, RowResult
 
 
 def conflict():
@@ -19,7 +20,7 @@ def conflict():
 
 
 def invalid():
-    raise Rejected(422, "invalid_request", "Kiểm tra tệp Markdown và thông tin áp dụng.")
+    raise Rejected(422, "invalid_request", "Kiểm tra tệp và thông tin áp dụng.")
 
 
 def check_version(doc, payload):
@@ -27,15 +28,12 @@ def check_version(doc, payload):
         conflict()
 
 
-def validate(filename, raw, faqs):
-    if (
-        not filename
-        or not filename.lower().endswith(".md")
-        or re.search(r"[/\\\x00-\x1f\x7f]", filename)
-        or len(filename) > 160
-        or len(raw) > MAX_FILE
-    ):
-        invalid()
+def validate(filename, raw, faqs, declared=None):
+    media = files.identify(filename, raw, declared)
+    if media != files.MARKDOWN:
+        if faqs:
+            invalid()
+        return media, hashlib.sha256(raw).hexdigest()
     try:
         text = raw.decode("utf-8")
     except UnicodeDecodeError:
@@ -62,7 +60,7 @@ def validate(filename, raw, faqs):
         )
         if "\n".join(lines[start:end]).strip() != item.answer:
             invalid()
-    return hashlib.sha256(raw).hexdigest()
+    return media, hashlib.sha256(raw).hexdigest()
 
 
 async def bump(hr, doc):
@@ -93,7 +91,7 @@ async def grants(hr, vid, payload):
     )
 
 
-async def save(hr, doc, payload, filename, raw, digest, faqs, proof):
+async def save(hr, doc, payload, filename, raw, media, digest, faqs, proof):
     for a in payload.audiences:
         hr.check(a.office_id)
     await hr.cur.execute(
@@ -108,6 +106,7 @@ async def save(hr, doc, payload, filename, raw, digest, faqs, proof):
         old = await q.revision(hr, previous["id"], True)
         if (
             old["content_digest"] != digest
+            or old["media_type"] != media
             or old["evidence"] != proof
             or old["valid_from_date"] != payload.valid_from_date
             or old["valid_to_date"] != payload.valid_to_date
@@ -117,11 +116,12 @@ async def save(hr, doc, payload, filename, raw, digest, faqs, proof):
             conflict()
         return previous["id"], False
     check_version(doc, payload)
-    file_id = await hr.request.app.state.originals.store(hr, filename, raw)
+    await files.verify(raw, media)
+    file_id = await hr.request.app.state.originals.store(hr, filename, raw, media)
     version = await hr.one(
         """INSERT INTO document_versions
-        (tenant_id,document_id,revision,file_key,content_digest,valid_from_date,valid_to_date,created_by,evidence)
-        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id""",
+        (tenant_id,document_id,revision,file_key,content_digest,valid_from_date,valid_to_date,created_by,evidence,extraction_status)
+        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id""",
         (
             hr.tenant,
             doc["id"],
@@ -132,6 +132,7 @@ async def save(hr, doc, payload, filename, raw, digest, faqs, proof):
             payload.valid_to_date,
             hr.actor,
             Jsonb(proof),
+            "NOT_REQUIRED" if media == files.MARKDOWN else "UPLOADED",
         ),
     )
     vid = version["id"]
@@ -152,8 +153,8 @@ class UploadKey(BaseModel):
     filename: str
 
 
-async def upload(hr, doc_id, metadata, filename, raw):
-    digest = validate(filename, raw, [])
+async def upload(hr, doc_id, metadata, filename, raw, declared):
+    media, digest = validate(filename, raw, [], declared)
     doc = await q.document(hr, doc_id, lock=True)
     op, replay = await hr.begin(
         "document.upload",
@@ -162,7 +163,7 @@ async def upload(hr, doc_id, metadata, filename, raw):
     )
     if replay:
         return await q.revision(hr, replay), False
-    vid, created = await save(hr, doc, metadata, filename, raw, digest, [], {})
+    vid, created = await save(hr, doc, metadata, filename, raw, media, digest, [], {})
     row = await q.revision(hr, vid)
     if created:
         await hr.complete(
@@ -177,14 +178,18 @@ async def upload(hr, doc_id, metadata, filename, raw):
     return row, created
 
 
-async def import_one(hr, item):
-    row = ImportRow.model_validate(item)
-    if "\x00" in row.title or "\\u0000" in json.dumps(
-        [row.evidence, [a.model_dump() for a in row.faqs]]
-    ):
-        invalid()
-    raw = row.markdown.encode()
-    digest = validate(row.filename, raw, row.faqs)
+async def import_one(hr, item, original=None):
+    if original is None:
+        row = ImportRow.model_validate(item)
+        name, raw, declared = row.filename, row.markdown.encode(), files.MARKDOWN
+        proof, faqs = row.evidence, row.faqs
+        if "\\u0000" in json.dumps([proof, [a.model_dump() for a in faqs]]):
+            invalid()
+    else:
+        row = FileRow.model_validate(item)
+        name, raw, declared = original
+        proof, faqs = {}, []
+    media, digest = validate(name, raw, faqs, declared)
     for a in row.audiences:
         hr.check(a.office_id)
     await hr.cur.execute(
@@ -199,7 +204,7 @@ async def import_one(hr, item):
         doc = await create(hr, row)
         if row.document_version is None:
             row.document_version = doc["version"]
-    vid, created = await save(hr, doc, row, row.filename, raw, digest, row.faqs, row.evidence)
+    vid, created = await save(hr, doc, row, name, raw, media, digest, faqs, proof)
     return {
         "version_id": vid,
         "outcome": "created" if created else "unchanged",
@@ -211,8 +216,14 @@ class BatchKey(BaseModel):
     digest: str
 
 
-async def bulk(hr, batch):
-    fingerprint = hashlib.sha256(json.dumps(batch.items, sort_keys=True).encode()).hexdigest()
+async def bulk(hr, batch, originals=None):
+    identity = batch.items
+    if originals:
+        identity = [
+            batch.items,
+            [(name, mime, hashlib.sha256(raw).hexdigest()) for name, raw, mime in originals],
+        ]
+    fingerprint = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
     op, replay = await hr.begin("document.import", hr.tenant, BatchKey(digest=fingerprint))
     if replay:
         old = await hr.one(
@@ -230,7 +241,7 @@ async def bulk(hr, batch):
     for i, item in enumerate(batch.items, 1):
         try:
             async with hr.cur.connection.transaction():
-                result = await import_one(hr, item)
+                result = await import_one(hr, item, originals[i - 1] if originals else None)
         except (ValidationError, UnicodeError, Rejected) as exc:
             is_conflict = isinstance(exc, Rejected) and exc.status == 409
             result = {
