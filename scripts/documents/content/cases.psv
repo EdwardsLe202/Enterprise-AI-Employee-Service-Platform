@@ -1,0 +1,600 @@
+@ONB-10|Thư mời|Chỉ HR được cấp lại thư. Khi có thư mới, bỏ các liên kết trước đó.
+ONB-101|Sai địa chỉ nhận thư|Liên hệ đầu mối tuyển dụng đã biết để xác minh địa chỉ đúng trước khi yêu cầu gửi lại.
+ONB-102|Nhận hai thư cùng ngày|Đối chiếu thời điểm phát hành với HR nếu thứ tự thư đến khác với thứ tự gửi.
+ONB-103|Tên người nhận không khớp|Đóng trang trước khi nhập mã và báo HR kiểm tra người được mời.
+ONB-104|Lỡ chuyển tiếp liên kết|Đề nghị HR thu hồi ngay thư đã lộ và kiểm tra phiên đăng nhập liên quan.
+@ONB-11|Xác minh danh tính|Nếu không thể xác minh, báo HR thời điểm gặp lỗi. Giữ kín mã cá nhân.
+ONB-111|Chậm nhận mã|Kiểm tra thư rác và đúng hộp thư đăng ký trước khi yêu cầu mã khác.
+ONB-112|Dán mã bị thiếu số|Xóa khoảng trắng rồi nhập đủ sáu chữ số, giữ cả số không ở đầu.
+ONB-113|Đóng nhầm thẻ nhập mã|Mở lại liên kết mời còn hiệu lực và bắt đầu lượt xác minh mới.
+ONB-114|Bị giới hạn gửi mã|Dừng yêu cầu liên tiếp và chờ hết khoảng nghỉ hiển thị trên màn hình.
+@ONB-12|Lịch đón|Lấy giờ theo văn phòng trong hồ sơ. HR xác nhận các thay đổi lịch.
+ONB-121|Đến sớm hơn giờ hẹn|Chờ tại khu tiếp khách và nhờ lễ tân báo người đón khi họ sẵn sàng.
+ONB-122|Có thể đến muộn|Thông báo giờ dự kiến đến và đề xuất khung thay thế trước buổi gặp.
+ONB-123|Chuyển ngày bắt đầu|Đối chiếu ngày mới trên hồ sơ với lịch định hướng sau khi HR điều chỉnh.
+ONB-124|Hai buổi đón trùng giờ|Gửi tên hai buổi cho HR để xác định lịch cần giữ trước khi di chuyển.
+@ONB-13|Đón tại văn phòng|Lễ tân chỉ dẫn tới khu được phép vào sau khi đối chiếu lịch hẹn.
+ONB-131|Đến nhầm cơ sở|Đọc tên văn phòng trong thư xác nhận và liên hệ HR kiểm tra lại tuyến đường.
+ONB-132|Không thấy người đón|Báo lễ tân mã nhân viên và tên quản lý hiện trên lịch để nhờ kết nối.
+ONB-133|Cần lối vào thuận tiện|Đề nghị hành chính gửi sơ đồ đường tới thang máy trước ngày đến.
+ONB-134|Mang hành lý lớn|Hỏi vị trí gửi đồ tại sảnh và giữ phiếu nhận trong suốt buổi đón.
+@ONB-14|Hồ sơ đầu vào|HR xác nhận tình trạng tiếp nhận hồ sơ qua kênh riêng.
+ONB-141|Thiếu bản sao bằng cấp|Ghi tên giấy tờ còn thiếu và đề xuất ngày nộp bổ sung để HR xác nhận.
+ONB-142|Họ tên có nhiều cách viết|Đề nghị đối chiếu với giấy tờ gốc trước khi in thẻ và tạo tài khoản.
+ONB-143|Đã nộp nhầm biểu mẫu|Báo mã hồ sơ và đề nghị hủy tệp sai trước khi gửi bản đúng.
+ONB-144|Làm việc từ xa ngày đầu|Thống nhất phương thức đối chiếu giấy tờ từ xa và ngày trình bản gốc.
+@ONB-15|Lớp định hướng|Bộ phận đào tạo quản lý danh sách tham dự theo từng đợt nhận việc.
+ONB-151|Vắng buổi giới thiệu chung|Xin chuyển sang đợt gần nhất và hỏi phần nào có thể tự đọc trước.
+ONB-152|Không có tên trong lớp|Cung cấp ngày bắt đầu và mã nhân viên cho điều phối viên kiểm tra danh sách.
+ONB-153|Cần phụ đề buổi học|Gửi ngôn ngữ mong muốn và tên buổi học để ban tổ chức chuẩn bị phụ đề.
+ONB-154|Đổi hình thức tham dự|Xác nhận lại đường dẫn họp hoặc số phòng sau khi chuyển giữa trực tuyến và trực tiếp.
+@ONB-16|Kết nối nhóm|Quản lý trực tiếp xác nhận đầu mối công việc trong tuần đầu.
+ONB-161|Giới thiệu bản thân với nhóm|Viết ngắn về vai trò, dự án sẽ tham gia và cách liên hệ trong giờ làm.
+ONB-162|Chọn người hỗ trợ nghiệp vụ|Nêu chủ đề cần học và nhờ quản lý ghép với người có kinh nghiệm phù hợp.
+ONB-163|Tìm hiểu sơ đồ tổ chức|Tra tên nhóm trong danh bạ và đánh dấu người phụ trách từng mảng liên quan.
+ONB-164|Lên lịch gặp các nhóm phối hợp|Liệt kê các đầu việc phụ thuộc rồi đề nghị từng nhóm cử một đại diện.
+@ONB-17|Checklist nhận việc|Mỗi nhiệm vụ do đúng người phụ trách xác nhận khi hoàn tất.
+ONB-171|Nhiệm vụ thiếu người phụ trách|Báo tên nhiệm vụ và thời hạn cho HR phân công trước khi bắt đầu.
+ONB-172|Việc đã làm vẫn còn mở|Gửi minh chứng cho người sở hữu nhiệm vụ để họ kiểm tra trạng thái.
+ONB-173|Không mở được hướng dẫn bắt buộc|Ghi lại tên mục trong checklist và yêu cầu HR kiểm tra phạm vi truy cập.
+ONB-174|Thứ tự nhiệm vụ không hợp lý|Chỉ rõ việc nào đang chặn việc tiếp theo để quản lý sắp xếp lại.
+@ONB-18|Kế hoạch tháng đầu|Hai bên lưu kết quả thống nhất trong kế hoạch nhận việc cá nhân.
+ONB-181|Chốt mục tiêu tuần đầu|Chọn một kết quả nhỏ có thể trình bày cho quản lý vào cuối tuần.
+ONB-182|Xin quan sát công việc thực tế|Chọn một ca mẫu và hỏi người phụ trách phần nào được phép ghi chép.
+ONB-183|Chuẩn bị đánh giá sau hai tuần|Tổng hợp việc đã thử, khó khăn cụ thể và hỗ trợ cần cho tuần tới.
+ONB-184|Tổng kết tháng đầu|Đối chiếu kết quả với mục tiêu ban đầu và đề xuất trách nhiệm có thể tự đảm nhận.
+@ONB-19|Chuyển sang tài khoản công ty|Phiên thư mời kết thúc sau khi HR kích hoạt tài khoản chính thức.
+ONB-191|Kiểm tra danh tính trước kích hoạt|Đối chiếu tên hiển thị và đơn vị công tác với HR trước khi liên kết tài khoản.
+ONB-192|Đăng nhập lần đầu bằng email công ty|Thoát cửa sổ thư mời và chọn đăng nhập doanh nghiệp bằng tài khoản được cấp.
+ONB-193|Thiếu lịch cũ sau kích hoạt|Nhờ HR đối chiếu mã hồ sơ trước và sau chuyển đổi để khôi phục đúng liên kết.
+ONB-194|Chưa có quyền nhân viên|Báo IT thời điểm kích hoạt và chức năng còn thiếu để kiểm tra đồng bộ quyền.
+@HR-10|Nghỉ phép|Quản lý xác nhận thay đổi trước khi nhóm cập nhật lịch trực.
+HR-101|Rút đơn nghỉ chưa duyệt|Mở đơn đang chờ và ghi lý do rút trước khi gửi đề nghị hủy.
+HR-102|Dời ngày nghỉ đã duyệt|Dẫn mã đơn cũ, nêu khoảng mới và đề xuất người thay trong thời gian thay đổi.
+HR-103|Nghỉ nửa ngày|Chọn buổi sáng hoặc chiều và ghi mốc bàn giao theo ca thực tế.
+HR-104|Quay lại làm việc sớm|Báo ngày trở lại để HR đối soát phần phép chưa sử dụng.
+@HR-11|Số dư phép|HR phản hồi kết quả đối soát trên hồ sơ riêng của nhân viên.
+HR-111|Phép bị trừ hai lần|Đánh dấu hai giao dịch cùng ngày và cung cấp mã đơn liên quan.
+HR-112|Không thấy phép chuyển kỳ|Chọn đúng kỳ mới và đề nghị HR kiểm tra số kết chuyển từ kỳ trước.
+HR-113|Ngày nghỉ trùng ngày lễ|Gửi lịch nghỉ của văn phòng và ngày bị tính phép để kiểm tra lại cách ghi nhận.
+HR-114|Số dư chưa cập nhật sau hủy|Kiểm tra xác nhận hủy và chuyển mã xử lý cho bộ phận quản lý phép.
+@HR-12|Ca làm việc|Đầu mối vận hành xác nhận lịch ca mới cho cả nhóm.
+HR-121|Đổi ca với đồng nghiệp|Lấy xác nhận của người đổi cùng và gửi hai mã ca cho quản lý duyệt.
+HR-122|Đăng ký ca cố định|Nêu khung giờ mong muốn, khoảng áp dụng và khả năng tham gia họp nhóm.
+HR-123|Ca đi qua nửa đêm|Ghi đủ ngày bắt đầu và kết thúc khi kiểm tra bảng công của ca.
+HR-124|Thiếu người trực cuối tuần|Báo ca còn trống cho điều phối và chờ phân công người dự phòng.
+@HR-13|Làm việc linh hoạt|Ghi lịch hiện diện đã thống nhất để nhóm chủ động liên hệ.
+HR-131|Xin làm tại nhà một ngày|Nêu việc có thể hoàn thành từ xa và khung giờ sẵn sàng họp.
+HR-132|Đăng ký làm tại văn phòng khác|Chốt ngày đến với quản lý và hỏi hành chính cơ sở tiếp nhận về chỗ ngồi.
+HR-133|Mất kết nối khi làm từ xa|Dùng kênh liên hệ dự phòng báo nhóm thời gian gián đoạn dự kiến.
+HR-134|Thay đổi múi giờ làm việc|Đề xuất khoảng giờ giao nhau và quy đổi lịch họp theo giờ văn phòng.
+@HR-14|Thông tin nhân sự|Gửi thay đổi qua biểu mẫu riêng và đối chiếu bản ghi sau khi HR cập nhật.
+HR-141|Thay người liên hệ khẩn cấp|Xin sự đồng ý của người mới và yêu cầu loại bỏ đầu mối cũ.
+HR-142|Chuyển nơi ở|Chọn ngày bắt đầu sử dụng địa chỉ mới và kiểm tra địa chỉ nhận bưu phẩm riêng.
+HR-143|Đổi tên hiển thị|Nêu cách viết mong muốn trong danh bạ và giữ nguyên thông tin trên hồ sơ gốc.
+HR-144|Cập nhật trình độ chuyên môn|Chọn lĩnh vực và cung cấp thông tin chứng nhận mới cho HR xác minh.
+@HR-15|Xác nhận công tác|Kiểm tra mục đích sử dụng và bên nhận trên bản nháp trước khi phát hành.
+HR-151|Xin giấy xác nhận đang làm việc|Nêu ngôn ngữ, số bản và ngày cần nhận cho bộ phận hồ sơ.
+HR-152|Xin xác nhận thâm niên|Ghi rõ có cần liệt kê các giai đoạn điều chuyển nội bộ hay không.
+HR-153|Cấp lại giấy có lỗi|Đính kèm số phát hành và đánh dấu trường sai để HR thay thế.
+HR-154|Nhận bản giấy qua chuyển phát|Xác nhận địa chỉ nhận một lần và theo dõi mã gửi qua kênh riêng.
+@HR-16|Thử việc|Kết luận đánh giá được thông báo riêng bởi quản lý và HR.
+HR-161|Thống nhất tiêu chí thử việc|Chuyển mỗi mục tiêu thành kết quả quan sát được và hẹn ngày đánh giá.
+HR-162|Ghi nhận phản hồi giữa kỳ|Lưu một ví dụ cụ thể cho từng góp ý và hành động sẽ thử tiếp.
+HR-163|Đổi người đánh giá|Đề nghị bàn giao nhận xét đã có cho quản lý mới trước buổi tổng kết.
+HR-164|Bổ sung minh chứng cuối kỳ|Liên kết sản phẩm đã hoàn thành với tiêu chí tương ứng trên phiếu đánh giá.
+@HR-17|Điều chuyển nội bộ|HR xác nhận ngày hiệu lực và đơn vị tiếp nhận bằng văn bản.
+HR-171|Tìm vị trí nội bộ|Lọc vị trí còn mở theo chuyên môn và xem điều kiện của nhóm tuyển.
+HR-172|Ứng tuyển sang nhóm mới|Gửi hồ sơ năng lực cùng ví dụ công việc được phép chia sẻ với nhóm đích.
+HR-173|Bàn giao trước điều chuyển|Tách việc cần hoàn tất khỏi việc chuyển chủ và ghi người tiếp nhận.
+HR-174|Sai phòng ban sau điều chuyển|So sánh danh bạ với quyết định đã có hiệu lực rồi báo HR điều chỉnh.
+@HR-18|Phiếu lương|Bộ phận tiền lương chỉ trao đổi chi tiết qua kênh cá nhân đã xác minh.
+HR-181|Mở lại phiếu lương cũ|Chọn tháng trả lương và yêu cầu cấp quyền xem lại nếu kỳ đã lưu trữ.
+HR-182|Kiểm tra phụ cấp ca|Đối chiếu số ca đủ điều kiện trên bảng công với dòng phụ cấp.
+HR-183|Đổi tài khoản nhận lương|Dùng biểu mẫu xác minh tài khoản và hỏi kỳ đầu tiên áp dụng thay đổi.
+HR-184|Thắc mắc khoản điều chỉnh|Ghi tên dòng điều chỉnh cùng kỳ phát sinh để yêu cầu giải thích cách tính.
+@HR-19|Kết thúc công việc|Theo dõi xác nhận bàn giao riêng của từng bộ phận trước ngày cuối.
+HR-191|Lập danh sách tài sản cần trả|Đối chiếu danh sách cấp phát với thiết bị đang giữ và báo sớm mục sai.
+HR-192|Chuyển quyền sở hữu thư mục|Chọn người tiếp nhận được quản lý chỉ định và kiểm tra họ mở được tệp.
+HR-193|Đặt lịch trao đổi trước khi rời công ty|Chọn khung giờ riêng với HR và gửi trước chủ đề muốn phản hồi.
+HR-194|Nhận hồ sơ sau ngày cuối|Thống nhất kênh liên hệ cá nhân được xác minh và cách nhận từng loại giấy tờ.
+@IT-10|Đặt lịch nhận máy|Kiểm tra trạng thái xác nhận trước khi đến quầy IT.
+IT-101|Chọn dòng máy|Đối chiếu cấu hình được duyệt với các dòng còn chỗ trong ngày.
+IT-102|Lịch nhận máy trùng buổi định hướng|Chọn ca bắt đầu từ lúc buổi định hướng kết thúc.
+IT-103|Chỗ cuối vừa được đặt|Tải lại danh sách và xác nhận một ca khác còn trống.
+IT-104|Hủy lịch nhận thiết bị|Mở đúng mã đặt chỗ và xác nhận hủy trước giờ bắt đầu.
+@IT-11|Thiết bị ngoại vi|Ghi mã tài sản của máy đang sử dụng khi liên hệ IT.
+IT-111|Cấp màn hình rời|Nêu cổng kết nối và kích thước phù hợp với bàn làm việc.
+IT-112|Mượn bộ chuyển đổi|Chụp loại đầu cắm cần kết nối và chọn ngày hoàn trả.
+IT-113|Đổi bàn phím lỗi|Ghi các phím không phản hồi và mang bàn phím cũ đến đối chiếu.
+IT-114|Nhận tai nghe họp|Chọn kiểu kết nối và thử cả micro lẫn loa tại quầy.
+@IT-12|Bảo hành thiết bị|Để IT xác nhận hướng xử lý trước khi chuyển máy cho bên ngoài.
+IT-121|Máy không nhận sạc|Ghi trạng thái đèn sạc và mang cả bộ nguồn đi kiểm tra.
+IT-122|Màn hình có sọc|Chụp màn hình nền trống để ghi nhận vị trí lỗi mà không lộ tài liệu.
+IT-123|Quạt máy kêu bất thường|Ghi thời điểm phát sinh và ứng dụng đang chạy để IT tái hiện.
+IT-124|Máy tự khởi động lại|Gửi mốc thời gian và mã lỗi hiển thị sau khi khởi động.
+@IT-13|Hộp thư công ty|Cung cấp tên hộp thư liên quan qua phiếu hỗ trợ riêng.
+IT-131|Thêm bí danh email|Đề xuất tên ngắn và nêu nhóm người cần sử dụng địa chỉ này.
+IT-132|Rời danh sách thư cũ|Xác nhận với chủ danh sách rằng bạn đã chuyển nhiệm vụ.
+IT-133|Hộp thư gần đầy|Xem mục chiếm nhiều dung lượng và hỏi IT cách lưu trữ theo quy định.
+IT-134|Cài trả lời tự động|Ghi thời gian vắng mặt và người thay thế đã đồng ý nhận việc.
+@IT-14|Lịch điện tử|Kiểm tra lịch trên trình duyệt sau mỗi lần điều chỉnh.
+IT-141|Thiếu phòng trong lời mời|Thêm phòng dưới dạng tài nguyên và đợi phản hồi chấp nhận.
+IT-142|Đổi một buổi trong chuỗi họp|Chọn riêng lần diễn ra cần đổi trước khi sửa giờ.
+IT-143|Chuyển chủ trì cuộc họp|Chỉ định người thay và yêu cầu họ xác nhận quyền điều phối.
+IT-144|Chia sẻ thời gian rảnh|Chọn chế độ chỉ hiển thị bận hoặc rảnh để giữ kín nội dung cuộc hẹn.
+@IT-15|Mạng văn phòng|Báo IT vị trí ngồi và thời điểm xảy ra lỗi kết nối.
+IT-151|Máy mới chưa vào được Wi-Fi|Kiểm tra trạng thái đăng ký thiết bị và chọn mạng nhân viên do IT công bố.
+IT-152|Mạng dây không ổn định|Đọc mã ổ cắm tại bàn để IT kiểm tra đúng tuyến.
+IT-153|Xin mạng cho khách|Gửi thời gian lưu trú và tên người bảo trợ cho lễ tân cấp quyền tạm.
+IT-154|Kết nối chậm trong phòng họp|Ghi số người tham dự và ứng dụng bị ảnh hưởng khi cả phòng cùng kết nối.
+@IT-16|Lưu trữ nhóm|Chủ thư mục xác nhận mọi thay đổi quyền trên dữ liệu dùng chung.
+IT-161|Xin quyền đọc thư mục|Gửi đường dẫn nội bộ và nhiệm vụ cần tra cứu cho chủ thư mục.
+IT-162|Khôi phục phiên bản tệp|Mở lịch sử và so sánh bản cần phục hồi trước khi thay bản hiện hành.
+IT-163|Thư mục ngừng đồng bộ|Kiểm tra dung lượng và lưu riêng thay đổi chưa được tải lên.
+IT-164|Gỡ liên kết chia sẻ hết hạn|Mở danh sách liên kết đã cấp và thu hồi liên kết của đợt cộng tác cũ.
+@IT-17|Hỗ trợ phần mềm|Dẫn mã yêu cầu gốc để IT truy vết quá trình cài đặt.
+IT-171|Gia hạn giấy phép|Ghi ngày hết quyền sử dụng và nhu cầu tiếp tục theo dự án.
+IT-172|Trả suất phần mềm|Xác nhận dữ liệu đã bàn giao rồi báo IT giải phóng suất.
+IT-173|Ứng dụng lỗi sau cập nhật|Nêu phiên bản trước và sau cùng thao tác khiến ứng dụng dừng.
+IT-174|Cần đổi máy chạy ứng dụng|Cung cấp cả hai mã tài sản và đề nghị chuyển quyền sử dụng.
+@IT-18|Thiết bị phòng họp|Ghi số phòng và khung giờ đặt khi báo sự cố cho IT.
+IT-181|Camera phòng họp bị đen|Kiểm tra nắp che và chọn camera của phòng trong ứng dụng họp.
+IT-182|Âm thanh bị vọng|Chỉ giữ một thiết bị phát và thu âm trong cùng phòng.
+IT-183|Không thấy hình trình chiếu|Đối chiếu nguồn đầu vào của màn hình với cổng đang cắm.
+IT-184|Điều khiển phòng hết pin|Dùng bảng điều khiển tại bàn và đề nghị hành chính thay pin.
+@IT-19|Phiếu trợ giúp|Theo dõi phản hồi qua mã phiếu thay vì tạo nhiều yêu cầu cùng lỗi.
+IT-191|Mô tả sự cố mới|Nêu thao tác, kết quả mong đợi và kết quả thực tế theo đúng thứ tự.
+IT-192|Bổ sung ảnh lỗi|Cắt ảnh còn vùng thông báo và che nội dung công việc trước khi gửi.
+IT-193|Rút yêu cầu gửi nhầm|Kiểm tra chưa có phản hồi công khai rồi xác nhận rút phiếu.
+IT-194|Lỗi tái diễn sau khi đóng|Tạo phiếu mới dẫn mã đã đóng và mô tả điểm khác lần trước.
+@SEC-10|Xác thực nhiều lớp|Xác minh danh tính với IT trước khi đổi phương thức đăng nhập.
+SEC-101|Đổi điện thoại xác thực|Đăng ký máy mới theo hướng dẫn IT rồi kiểm tra trước khi gỡ máy cũ.
+SEC-102|Thông báo xác thực lạ|Từ chối yêu cầu và báo thời điểm xuất hiện cho An toàn thông tin.
+SEC-103|Mã xác thực không khớp giờ|Kiểm tra đồng bộ ngày giờ tự động trên thiết bị đã đăng ký.
+SEC-104|Mất khóa bảo mật|Yêu cầu IT vô hiệu hóa khóa đã mất và lập phiếu cấp lại.
+@SEC-11|Chia sẻ tài liệu|Rà lại danh sách người xem khi mục đích chia sẻ kết thúc.
+SEC-111|Gửi tài liệu cho đối tác|Kiểm tra phân loại và chỉ cấp quyền cho địa chỉ đã xác minh.
+SEC-112|Phát hiện thư mục mở công khai|Báo chủ dữ liệu giới hạn truy cập và ghi nhận thời gian phát hiện.
+SEC-113|Cần chia sẻ một trang|Tạo bản trích đã duyệt và loại các trang không liên quan.
+SEC-114|Gửi nhầm người nhận|Thu hồi quyền nếu có và báo ngay bộ phận bảo mật về phạm vi gửi nhầm.
+@SEC-12|An toàn cuộc họp|Người chủ trì chịu trách nhiệm xác nhận thành phần tham dự.
+SEC-121|Khách lạ trong phòng chờ|Giữ khách ở phòng chờ cho tới khi người mời xác nhận.
+SEC-122|Họp có nội dung hạn chế|Chọn phòng kín và rà lại thiết bị ghi hình trước khi bắt đầu.
+SEC-123|Yêu cầu ghi âm cuộc họp|Thông báo mục đích và xin sự đồng ý trước khi bật ghi âm.
+SEC-124|Chia sẻ màn hình khi thuyết trình|Chọn đúng cửa sổ ứng dụng và tắt xem trước thông báo.
+@SEC-13|Thiết bị di động|Chuyển bất thường về quản lý thiết bị cho IT qua kênh đã xác minh.
+SEC-131|Điện thoại cá nhân dùng cho công việc|Kiểm tra điều kiện đăng ký và phạm vi quản lý trước khi đồng bộ dữ liệu.
+SEC-132|Gỡ hồ sơ công ty|Nhờ IT xác nhận dữ liệu công việc đã được chuyển về kho được phép.
+SEC-133|Ứng dụng đòi quyền ngoài nhu cầu|Từ chối yêu cầu bất thường và gửi tên ứng dụng để kiểm tra.
+SEC-134|Máy báo thiếu bản vá|Chọn thời gian cập nhật từ công cụ quản lý do công ty cung cấp.
+@SEC-14|Tài liệu giấy|Đặt giấy tờ hạn chế trong tủ có khóa sau khi sử dụng.
+SEC-141|Bản in còn trên máy|Báo người phụ trách khu vực đến thu hồi, không chụp lại nội dung.
+SEC-142|In hồ sơ nhân sự|Chọn chế độ nhận bản in trực tiếp tại thiết bị được phép.
+SEC-143|Hủy bản nháp mật|Bỏ vào thùng thu hồi bảo mật đúng nhãn thay vì thùng rác chung.
+SEC-144|Vận chuyển hồ sơ giữa hai tầng|Đựng trong bì kín và ghi người nhận vào sổ giao nhận.
+@SEC-15|Kiểm soát ra vào|Liên hệ trực ban tòa nhà nếu không xác nhận được quyền vào khu vực.
+SEC-151|Thất lạc thẻ cửa|Đề nghị khóa thẻ ngay và ghi lần cuối quẹt thẻ thành công.
+SEC-152|Người khác xin đi theo qua cổng|Hướng dẫn họ đến lễ tân để được kiểm tra độc lập.
+SEC-153|Cửa khu hạn chế không tự đóng|Báo vị trí cửa và chờ hướng dẫn của trực ban.
+SEC-154|Khách cần vào phòng kỹ thuật|Yêu cầu người bảo trợ xác nhận trước và bố trí người đi cùng.
+@SEC-16|Tài khoản dự án|Mỗi quyền phải có người chịu trách nhiệm và phạm vi rõ ràng.
+SEC-161|Cần quyền tạm thời|Nêu công việc, ngày bắt đầu và thời điểm tự kết thúc quyền.
+SEC-162|Kiểm tra quyền khi đổi vai trò|Đối chiếu nhiệm vụ mới với nhóm truy cập và đề nghị gỡ quyền thừa.
+SEC-163|Phát hiện tài khoản dùng chung|Đề nghị chủ hệ thống chuyển sang tài khoản định danh cho từng người.
+SEC-164|Dừng quyền nhà thầu|Gửi ngày kết thúc hợp tác và danh mục hệ thống cho đầu mối quản lý quyền.
+@SEC-17|Thông tin đăng nhập|Giữ bí mật xác thực ngoài nội dung phiếu hỗ trợ và ảnh chụp.
+SEC-171|Quên mật khẩu công ty|Dùng chức năng khôi phục chính thức hoặc yêu cầu IT xác minh danh tính.
+SEC-172|Lộ thông tin đăng nhập|Báo bảo mật ngay và đổi thông tin qua trang chính thức trên máy tin cậy.
+SEC-173|Rời máy tại khu chung|Khóa màn hình và giữ thiết bị xác thực bên mình.
+SEC-174|Bàn giao quyền quản trị|Yêu cầu cấp quyền riêng cho người nhận rồi thu hồi quyền cũ.
+@SEC-18|Làm việc bên ngoài|Chỉ xử lý nội dung theo phạm vi môi trường làm việc được chấp thuận.
+SEC-181|Đọc hồ sơ trên tàu|Hoãn mở tài liệu hạn chế đến khi có chỗ riêng tư.
+SEC-182|Mượn máy tại hội nghị|Dùng bản trình bày công khai đã duyệt và tránh đăng nhập hệ thống nội bộ.
+SEC-183|Phát hiện thiết bị lưu trữ lạ|Giữ nguyên hiện trạng và báo vị trí cho IT, không kết nối vào máy.
+SEC-184|Gọi trao đổi ở nơi đông người|Chuyển sang không gian kín trước khi thảo luận chi tiết khách hàng.
+@SEC-19|Báo cáo bất thường|Chỉ cung cấp bằng chứng cho người xử lý được chỉ định.
+SEC-191|Xuất hiện tệp lạ trong kho nhóm|Ngừng mở tệp và gửi đường dẫn nội bộ cho bộ phận bảo mật.
+SEC-192|Nhận cuộc gọi tự xưng là IT|Kết thúc cuộc gọi và xác minh lại qua danh bạ hỗ trợ.
+SEC-193|Thông báo đăng nhập từ nơi lạ|Ghi thời gian và yêu cầu IT kiểm tra phiên chưa nhận diện.
+SEC-194|Phát hiện dữ liệu thật trong môi trường mẫu|Dừng chia sẻ bản mẫu và báo chủ dữ liệu để cô lập phạm vi ảnh hưởng.
+@BEN-10|Đăng ký phúc lợi|Theo dõi trạng thái tiếp nhận trong hồ sơ phúc lợi cá nhân.
+BEN-101|Chọn gói đầu năm|So sánh danh mục dịch vụ và xác nhận lựa chọn trước hạn công bố.
+BEN-102|Đăng ký muộn sau khi gia nhập|Gửi ngày kích hoạt tài khoản cho HR để kiểm tra kỳ bổ sung.
+BEN-103|Thay lựa chọn khi còn mở đăng ký|Lưu phương án mới và đối chiếu biên nhận cuối cùng.
+BEN-104|Không thấy gói phù hợp|Ghi nhu cầu còn thiếu trong biểu mẫu khảo sát quyền lợi.
+@BEN-11|Người phụ thuộc|HR chỉ tiếp nhận thông tin qua kênh hồ sơ riêng.
+BEN-111|Thêm thành viên gia đình|Chọn quan hệ phù hợp và hỏi HR danh mục chứng từ cần nộp.
+BEN-112|Gỡ tên bị khai trùng|Đối chiếu hai mã liên kết và đánh dấu bản cần giữ.
+BEN-113|Thay đổi điều kiện hưởng|Ghi mốc thay đổi để HR xác định kỳ cập nhật tiếp theo.
+BEN-114|Kiểm tra thời gian bao phủ|Mở từng hồ sơ liên kết và xem riêng ngày bắt đầu, ngày kết thúc.
+@BEN-12|Bữa ăn tại văn phòng|Bộ phận hành chính tổng hợp số suất theo từng cơ sở.
+BEN-121|Đặt suất ăn theo ca|Chọn điểm nhận và khung phục vụ khớp với ca làm việc.
+BEN-122|Hủy suất khi đi công tác|Bỏ các ngày vắng mặt khỏi danh sách đặt trước khi chốt đơn.
+BEN-123|Yêu cầu lựa chọn món chay|Đánh dấu nhóm món mong muốn trong biểu mẫu thực đơn tuần.
+BEN-124|Thiếu suất đã đăng ký|Xuất trình biên nhận đặt món tại quầy để đối soát.
+@BEN-13|Hỗ trợ đi lại|Kiểm tra tuyến và giờ áp dụng tại cơ sở đăng ký.
+BEN-131|Chọn điểm đón xe|Chọn một điểm cố định trên bản đồ tuyến rồi xác nhận chiều đi.
+BEN-132|Thay điểm trả buổi tối|Gửi yêu cầu đổi riêng chiều về và giữ nguyên điểm đón sáng.
+BEN-133|Xe đưa đón đến trễ|Tra thông báo điều phối và báo quản lý giờ đến dự kiến.
+BEN-134|Đề xuất tuyến mới|Tổng hợp khu vực xuất phát và số người quan tâm theo khung giờ.
+@BEN-14|Hoạt động thể thao|Điều phối viên câu lạc bộ xác nhận danh sách trước mỗi buổi.
+BEN-141|Gia nhập câu lạc bộ|Chọn bộ môn và khung giờ có thể tham gia đều đặn.
+BEN-142|Mượn dụng cụ tập|Ghi mã dụng cụ, tình trạng và giờ trả dự kiến vào sổ.
+BEN-143|Xin đổi đội thi|Lấy xác nhận của hai đội trưởng trước ngày chốt đội hình.
+BEN-144|Đề nghị tổ chức giải|Gửi thể lệ, sức chứa sân và dự toán cho ban hoạt động.
+@BEN-15|Sự kiện gia đình|Ban tổ chức chỉ dùng danh sách đăng ký cho sự kiện đã chọn.
+BEN-151|Thêm khách đi cùng|Kiểm tra hạn mức khách mời và xin đồng ý trước khi đăng ký.
+BEN-152|Đổi khung giờ tham quan|Chọn lượt còn chỗ và xác nhận hủy lượt cũ.
+BEN-153|Từ chối xuất hiện trong ảnh|Báo ban tổ chức trước buổi chụp để được hướng dẫn khu phù hợp.
+BEN-154|Nhận lại đồ để quên|Mô tả đặc điểm riêng của vật dụng và thời gian thất lạc.
+@BEN-16|Chương trình ghi nhận|Hội đồng xét theo đóng góp có thể xác minh trong kỳ.
+BEN-161|Đề cử đồng nghiệp|Mô tả hành động cụ thể và ảnh hưởng tới kết quả chung.
+BEN-162|Ghi nhận đóng góp liên nhóm|Liệt kê vai trò từng nhóm và chỉ định một đầu mối đối chiếu.
+BEN-163|Sửa thông tin trên giấy khen|Dẫn mã quyết định và nêu cách viết đúng của tên hiển thị.
+BEN-164|Xin nhận thưởng riêng tư|Báo HR trước lễ công bố để thay đổi hình thức trao.
+@BEN-17|Hỗ trợ ngoài văn phòng|Cần xác nhận của chủ ngân sách trước khi phát sinh chi phí.
+BEN-171|Đề nghị hỗ trợ đường truyền|Ghi nhu cầu kết nối của vai trò và khu vực làm việc thường xuyên.
+BEN-172|Đăng ký chỗ làm chung|Chọn địa điểm trong danh mục và số buổi thực sự cần dùng.
+BEN-173|Xin trang bị góc làm việc|Đính kèm danh sách đồ đã được cấp để tránh mua trùng.
+BEN-174|Dừng hỗ trợ làm việc từ xa|Báo ngày quay lại văn phòng cố định cho HR điều chỉnh kỳ sau.
+@BEN-18|Chương trình cộng đồng|Người điều phối lưu xác nhận tham gia theo đợt.
+BEN-181|Đăng ký ngày tình nguyện|Chọn hoạt động và thống nhất lịch vắng mặt với nhóm.
+BEN-182|Đề xuất đơn vị thụ hưởng|Gửi mục đích chương trình và thông tin công khai của tổ chức.
+BEN-183|Đăng ký đóng góp hiện vật|Nêu loại hàng, số lượng và lịch bàn giao cho điểm tiếp nhận.
+BEN-184|Xin xác nhận giờ tham gia|Đối chiếu danh sách có mặt với người phụ trách ca tình nguyện.
+@BEN-19|Quà tặng nội bộ|Dùng mã nhận quà cá nhân để đối chiếu với hành chính.
+BEN-191|Đổi kích cỡ áo|Đối chiếu bảng số đo và yêu cầu đổi khi áo còn nguyên tem.
+BEN-192|Chọn nhận quà tại chi nhánh|Chốt địa điểm nhận trước khi ban tổ chức chia lô vận chuyển.
+BEN-193|Nhận quà bị lỗi|Ghi mã lô và gửi ảnh phần hỏng để kho kiểm tra.
+BEN-194|Ủy quyền nhận quà|Xác nhận người nhận thay qua biểu mẫu riêng trước giờ phát.
+@LRN-10|Khóa học trực tuyến|Bộ phận đào tạo quản lý quyền truy cập theo từng khóa.
+LRN-101|Xin tài khoản học tập|Chọn nền tảng trong danh mục và nêu mục tiêu tự học.
+LRN-102|Khóa đã đăng ký không hiện|Đối chiếu email tài khoản học với địa chỉ dùng để đăng ký.
+LRN-103|Bài học không lưu tiến độ|Kiểm tra trạng thái nộp ở cuối bài và ghi số chương bị lỗi.
+LRN-104|Trả quyền học không dùng|Báo ngày ngừng sử dụng để chuyển suất cho người đang đợi.
+@LRN-11|Lớp có giảng viên|Theo dõi thông báo của điều phối viên trước giờ học.
+LRN-111|Chọn lớp phù hợp trình độ|Làm bài tự đánh giá và đối chiếu yêu cầu đầu vào.
+LRN-112|Tham gia danh sách chờ|Chọn một ca ưu tiên và xác nhận khi có thông báo trống chỗ.
+LRN-113|Đổi giảng viên hướng dẫn|Nêu kỹ năng muốn luyện thêm và lý do cần người hướng dẫn khác.
+LRN-114|Xin xem lại bài giảng|Kiểm tra quyền xem bản ghi với chủ lớp trước khi xin liên kết.
+@LRN-12|Thi chứng chỉ|Lưu mã đăng ký thi và kết quả trong hồ sơ phát triển cá nhân.
+LRN-121|Đề xuất chứng chỉ chuyên môn|Giải thích kỹ năng được kiểm tra trong kỳ thi giúp ích gì cho vai trò hiện tại.
+LRN-122|Đặt lịch thi|Kiểm tra múi giờ và tên trên giấy báo trước khi chốt ngày.
+LRN-123|Xin thi lại|Gửi kế hoạch ôn phần chưa đạt và dự kiến lệ phí lần sau.
+LRN-124|Ghi nhận chứng chỉ hết hạn|Cập nhật trạng thái chứng chỉ và thêm ngày dự kiến tái đánh giá.
+@LRN-13|Cố vấn nghề nghiệp|Hai bên thống nhất phạm vi trao đổi và mức độ bảo mật.
+LRN-131|Chọn cố vấn|Lọc theo kỹ năng cần phát triển và thời gian có thể gặp.
+LRN-132|Mở buổi cố vấn đầu tiên|Mang một câu hỏi khó cùng hai phương án bạn đã cân nhắc.
+LRN-133|Theo dõi hành động sau cố vấn|Ghi điều sẽ thử nghiệm và ngày phản hồi kết quả cho cố vấn.
+LRN-134|Kết thúc chu kỳ cố vấn|So sánh mục tiêu ban đầu với tiến bộ và thống nhất hình thức giữ liên hệ.
+@LRN-14|Đào tạo bắt buộc|Quản lý theo dõi hạn hoàn thành của từng nhân viên.
+LRN-141|Xem yêu cầu của vai trò mới|Đối chiếu danh mục khóa bắt buộc sau ngày điều chuyển.
+LRN-142|Xin công nhận khóa tương đương|Gửi đề cương cũ cùng bằng chứng hoàn thành để đào tạo xem xét.
+LRN-143|Xin gia hạn bài kiểm tra|Nêu ngày vắng mặt đã duyệt và mốc nộp thay thế.
+LRN-144|Chứng nhận hoàn thành chưa cập nhật|Gửi mã lượt học và thời gian nộp bài cuối cho quản trị lớp.
+@LRN-15|Chia sẻ kiến thức|Ban nội dung xem xét tính phù hợp trước khi công bố.
+LRN-151|Đăng ký báo cáo chuyên đề|Đề xuất tên buổi, nhóm người nghe và một kết quả thực hành.
+LRN-152|Chuẩn bị bản trình diễn|Tạo môi trường riêng với dữ liệu giả và thử lại trên máy trình chiếu.
+LRN-153|Tổng hợp câu hỏi chưa trả lời|Giao từng câu hỏi cho chuyên gia và hẹn ngày bổ sung vào tài liệu.
+LRN-154|Xuất bản ghi chú buổi học|Tách nội dung được phép phổ biến khỏi trao đổi riêng của người tham dự.
+@LRN-16|Thư viện học liệu|Tra tình trạng tài liệu trong danh mục trước khi gửi yêu cầu.
+LRN-161|Mượn sách chuyên ngành|Chọn đúng ấn bản và xác nhận ngày trả tại quầy.
+LRN-162|Gia hạn sách|Kiểm tra lượt đặt trước của người khác rồi đề xuất hạn mới.
+LRN-163|Báo mất sách mượn|Cung cấp mã bản sách và chờ hướng dẫn xử lý của thủ thư.
+LRN-164|Đề nghị mua giáo trình|Gửi mục lục và nhu cầu dùng chung của các nhóm học.
+@LRN-17|Kế hoạch phát triển|Quản lý và nhân viên cùng rà lại kế hoạch mỗi quý.
+LRN-171|Xác định khoảng trống kỹ năng|So sánh một nhiệm vụ đang gặp khó với mô tả năng lực của vai trò.
+LRN-172|Chọn dự án thực hành|Tìm việc có rủi ro thấp và chỉ định người kiểm tra kết quả.
+LRN-173|Xin phản hồi kỹ năng|Đưa ví dụ sản phẩm và hỏi người đánh giá một điểm cần cải thiện.
+LRN-174|Cập nhật hồ sơ năng lực|Gắn minh chứng mới nhất vào kỹ năng tương ứng và ghi ngày thực hành.
+@LRN-18|Hội thảo bên ngoài|Xác nhận quyền chia sẻ thông tin với đơn vị tổ chức.
+LRN-181|Đề nghị dự hội thảo|Chọn phiên liên quan trực tiếp và nêu lợi ích khi áp dụng cho nhóm.
+LRN-182|Chuyển vé tham dự|Kiểm tra điều kiện đổi tên với ban tổ chức trước khi đề xuất người thay.
+LRN-183|Xin phát biểu đại diện công ty|Gửi tóm tắt và phạm vi đại diện cho truyền thông duyệt.
+LRN-184|Báo cáo sau hội thảo|Chọn một ý tưởng có thể thử và ghi cách đo hiệu quả.
+@LRN-19|Đánh giá chương trình học|Phản hồi được tổng hợp theo khóa trước khi chuyển cho giảng viên.
+LRN-191|Góp ý nội dung lỗi thời|Chỉ rõ bài, phiên bản công cụ và bước cần cập nhật.
+LRN-192|Đề xuất bài tập mới|Mô tả đầu vào giả lập và kết quả người học cần đạt.
+LRN-193|Đánh giá khả năng áp dụng|Nêu một thay đổi đã thử tại nơi làm việc sau khóa học.
+LRN-194|Phản ánh khó khăn tiếp cận|Ghi định dạng tài liệu gây trở ngại và đề xuất hình thức thay thế.
+@FIN-10|Đề nghị mua sắm|Chủ ngân sách xác nhận nguồn chi trước khi đặt hàng.
+FIN-101|Mua vật tư định kỳ|Đối chiếu tồn kho và mức dùng tháng gần nhất để tính lượng cần mua.
+FIN-102|Xin mua hàng ngoài danh mục|Nêu tiêu chí kỹ thuật mà các sản phẩm hiện có chưa đáp ứng.
+FIN-103|So sánh báo giá|Quy đổi các phương án về cùng đơn vị và cộng chi phí vận chuyển.
+FIN-104|Hủy đơn mua chưa giao|Kiểm tra cam kết với nhà cung cấp rồi gửi đề nghị dừng cho thu mua.
+@FIN-11|Công tác trong nước|Lưu mã chuyến đi trên các yêu cầu phát sinh trong hành trình.
+FIN-111|Xin đi công tác|Ghi lịch làm việc, nơi đến và dự toán theo từng nhóm chi phí.
+FIN-112|Thay đổi hành trình|Gửi chặng mới và phần chi tăng thêm để quản lý xác nhận lại.
+FIN-113|Kết hợp việc riêng với chuyến đi|Tách ngày cá nhân và chi phí tương ứng khỏi dự toán công tác.
+FIN-114|Hoãn chuyến theo yêu cầu khách hàng|Đính kèm xác nhận hoãn và danh sách dịch vụ cần đổi ngày.
+@FIN-12|Đặt chỗ di chuyển|Đầu mối công tác xác nhận đặt chỗ qua kênh chính thức.
+FIN-121|Sai tên trên vé|Đối chiếu với giấy tờ đi đường và báo ngay trường cần sửa.
+FIN-122|Mua thêm hành lý thiết bị|Khai trọng lượng và mục đích vận chuyển theo danh sách tài sản.
+FIN-123|Lỡ chuyến do lịch họp kéo dài|Báo điều phối viên kiểm tra phương án đổi và ghi nhận lý do.
+FIN-124|Xin đi chung xe ra sân bay|Gửi giờ khởi hành và số kiện để nhóm ghép chuyến phù hợp.
+@FIN-13|Lưu trú công tác|Đối chiếu số đêm trên xác nhận đặt phòng và chứng từ thanh toán.
+FIN-131|Đặt phòng gần điểm làm việc|So sánh giá phòng kèm chi phí đi lại giữa các lựa chọn.
+FIN-132|Đến khách sạn sau giờ giữ phòng|Báo giờ đến cho nơi lưu trú và xin xác nhận giữ chỗ.
+FIN-133|Tách dịch vụ cá nhân|Đề nghị khách sạn xuất riêng phần dịch vụ ngoài phạm vi công tác.
+FIN-134|Rời khách sạn trước hạn|Xin xác nhận số đêm thực ở và khoản hoàn trả nếu có.
+@FIN-14|Tạm ứng|Tài chính theo dõi số dư theo từng mã tạm ứng.
+FIN-141|Đề nghị ứng trước sự kiện|Đính kèm kế hoạch đã duyệt và lịch thanh toán cho nhà cung cấp.
+FIN-142|Tăng khoản tạm ứng|Đối chiếu chi phí phát sinh với dự toán cũ và nêu phần còn thiếu.
+FIN-143|Hoàn lại tiền chưa sử dụng|Xin hướng dẫn hoàn tiền chính thức và lưu chứng từ chuyển lại.
+FIN-144|Tra khoản ứng tồn|Lọc các đề nghị còn mở và đối chiếu mã quyết toán từng khoản.
+@FIN-15|Chứng từ chi phí|Giữ bản gốc theo yêu cầu của bộ phận kế toán.
+FIN-151|Hóa đơn sai thông tin đơn vị|Gửi trường bị sai cho nhà cung cấp qua đầu mối mua hàng để điều chỉnh.
+FIN-152|Một hóa đơn thuộc nhiều dự án|Phân bổ từng dòng theo dự án và kiểm tra tổng khớp hóa đơn.
+FIN-153|Nhận hóa đơn điện tử|Lưu bộ tệp do nhà cung cấp phát hành và gắn vào khoản chi tương ứng.
+FIN-154|Chứng từ ngoại tệ|Ghi nguyên tệ và ngày giao dịch để tài chính áp dụng tỷ giá nội bộ.
+@FIN-16|Tiếp khách|Chỉ nộp các khoản nằm trong phạm vi tiếp khách được duyệt.
+FIN-161|Lập dự toán tiếp khách|Ghi mục đích buổi gặp, số người và dự tính chi theo đầu người.
+FIN-162|Thay đổi số khách tham dự|Đề nghị điều chỉnh số suất trước thời hạn xác nhận với nhà hàng.
+FIN-163|Hai nhóm cùng tiếp khách|Chỉ định một đầu mối thanh toán và thống nhất phần ngân sách mỗi nhóm.
+FIN-164|Bổ sung giải trình sau buổi gặp|Liên kết biên nhận với nội dung làm việc và mã sự kiện.
+@FIN-17|Ngân sách dự án|Sử dụng đúng mã trung tâm chi phí đã được tài chính xác nhận.
+FIN-171|Chuyển ngân sách giữa hạng mục|Ghi số tiền cần chuyển và tác động tới hạng mục nguồn.
+FIN-172|Dự báo chi phí quý tới|Tách nghĩa vụ đã cam kết khỏi các đề xuất còn chờ duyệt.
+FIN-173|Kiểm tra chênh lệch dự toán|So sánh từng khoản thực tế với kế hoạch và đánh dấu nguyên nhân.
+FIN-174|Đóng mã chi phí|Xác nhận các hóa đơn đến muộn đã xử lý trước khi xin khóa mã.
+@FIN-18|Đăng ký dịch vụ|Chủ dịch vụ chịu trách nhiệm theo dõi thời hạn hợp đồng.
+FIN-181|Dùng thử dịch vụ trả phí|Kiểm tra điều khoản tự gia hạn và chỉ định người dừng thử nghiệm.
+FIN-182|Giảm số lượng giấy phép|Đối chiếu lượt dùng với danh sách cấp phát trước kỳ gia hạn.
+FIN-183|Thay đổi chu kỳ thanh toán|So sánh tổng chi và điều kiện chấm dứt giữa kỳ tháng và năm.
+FIN-184|Nhà cung cấp tăng giá|Xin bảng giá mới và đánh giá phương án thay thế trước khi gia hạn.
+@FIN-19|Theo dõi thanh toán|Trao đổi với kế toán bằng mã đề nghị để tránh lộ dữ liệu tài khoản.
+FIN-191|Tra ngày chi hoàn trả|Kiểm tra trạng thái duyệt cuối và kỳ thanh toán gần nhất.
+FIN-192|Khoản chi bị trả về|Đọc lý do ở từng dòng và chỉ nộp lại mục đã sửa.
+FIN-193|Nghi thanh toán trùng|Đối chiếu số chứng từ cùng số tiền trước khi báo kế toán tạm dừng.
+FIN-194|Thay đổi thông tin nhận tiền của nhà cung cấp|Chuyển yêu cầu cho thu mua xác minh độc lập trước khi cập nhật.
+@OPS-10|Chỗ ngồi|Hành chính xác nhận sơ đồ chỗ ngồi của từng tầng.
+OPS-101|Giữ bàn linh hoạt|Chọn ngày đến và kiểm tra ký hiệu bàn còn trống trên sơ đồ.
+OPS-102|Giải phóng chỗ đã đặt|Hủy lượt giữ bàn khi chuyển lịch làm việc ra ngoài.
+OPS-103|Đăng ký bàn gần đồng đội|Nêu mã khu vực của nhóm và ngày cần làm việc chung.
+OPS-104|Chỗ được cấp đang có người|Gửi số bàn cho lễ tân để đối chiếu hai lượt đặt.
+@OPS-11|Tủ cá nhân|Nhận và trả chìa khóa trực tiếp tại quầy quản lý tầng.
+OPS-111|Xin cấp tủ|Chọn tầng làm việc và ghi khoảng thời gian cần sử dụng.
+OPS-112|Tủ bị kẹt khóa|Báo mã tủ cho kỹ thuật và có mặt khi mở kiểm tra.
+OPS-113|Đổi tủ khi chuyển tầng|Dọn sạch tủ cũ và xác nhận mã tủ mới trước ngày chuyển.
+OPS-114|Trả tủ dài hạn|Kiểm tra các ngăn và yêu cầu ghi nhận tình trạng bàn giao.
+@OPS-12|Bãi xe|Xác nhận đúng cổng ra vào với bộ phận vận hành tòa nhà.
+OPS-121|Đăng ký gửi xe tháng|Khai loại xe và biển số qua biểu mẫu quản lý bãi.
+OPS-122|Đi xe thay thế trong ngày|Báo trực bãi trước khi vào để nhận lượt gửi tạm.
+OPS-123|Mất vé xe|Liên hệ quầy kiểm soát và làm thủ tục đối chiếu chủ xe.
+OPS-124|Gửi xe qua đêm|Hỏi điều kiện lưu xe và đăng ký giờ lấy dự kiến trước khi rời văn phòng.
+@OPS-13|Chuyển phát|Dùng mã vận đơn để theo dõi trạng thái giao nhận.
+OPS-131|Gửi bưu phẩm liên văn phòng|Ghi bộ phận nhận và cơ sở đích trên nhãn nội bộ.
+OPS-132|Gửi hàng dễ vỡ|Yêu cầu vật liệu chèn và dán nhãn cảnh báo trước khi đóng gói.
+OPS-133|Sửa nơi nhận khi hàng đang đi|Liên hệ quầy gửi để kiểm tra khả năng chuyển hướng vận đơn.
+OPS-134|Kiện hàng đến bị móp|Lập ghi nhận tình trạng với bên giao trước khi mở kiện.
+@OPS-14|Phòng họp nội bộ|Trả phòng đúng giờ và thu dọn tài liệu sau cuộc họp.
+OPS-141|Gộp hai phòng liền kề|Đặt cả hai phòng và nhờ vận hành chuẩn bị vách ngăn.
+OPS-142|Kéo dài cuộc họp|Kiểm tra lịch kế tiếp và chuyển phòng nếu đã có người đặt.
+OPS-143|Phòng trống nhưng lịch kín|Liên hệ người đặt xác nhận hủy trước khi sử dụng.
+OPS-144|Xin bố trí bàn theo nhóm|Gửi sơ đồ số cụm và số ghế cho hành chính trước buổi họp.
+@OPS-15|Không gian chung|Gửi thông báo vận hành kèm tầng và vị trí cụ thể.
+OPS-151|Điều hòa quá lạnh|Ghi khu vực chịu ảnh hưởng và thời gian bắt đầu để kỹ thuật cân chỉnh.
+OPS-152|Đèn tại bàn nhấp nháy|Báo số bàn và chuyển sang vị trí có ánh sáng ổn định.
+OPS-153|Khu yên tĩnh có cuộc gọi kéo dài|Nhắc sử dụng buồng gọi và phản hồi với quản lý tầng nếu tái diễn.
+OPS-154|Đề nghị vệ sinh bổ sung|Đánh dấu vị trí trên sơ đồ và chọn khung giờ ít ảnh hưởng công việc.
+@OPS-16|Văn phòng phẩm|Kho hành chính đối chiếu lượng xuất theo mã phòng ban.
+OPS-161|Lĩnh vật tư cho nhóm mới|Tổng hợp số người và định mức vật tư ban đầu vào một phiếu.
+OPS-162|Trả đồ dùng còn nguyên|Đếm số lượng và chuyển lại kho kèm mã cấp ban đầu.
+OPS-163|Mượn bảng di động|Ghi phòng sử dụng và giờ kết thúc để kho sắp xếp thu hồi.
+OPS-164|Thay hộp mực in|Cung cấp mã máy in và màu mực báo hết cho quản lý thiết bị.
+@OPS-17|Sự kiện tại văn phòng|Xác nhận lịch với ban quản lý trước khi mời người tham dự.
+OPS-171|Tổ chức triển lãm nội bộ|Gửi sơ đồ gian trưng bày và danh mục vật dụng cần đưa vào.
+OPS-172|Xin treo bảng thông báo|Đề xuất vị trí, nội dung và ngày gỡ bảng cho hành chính.
+OPS-173|Đăng ký đơn vị thi công|Gửi lịch làm việc và khu vực cần tiếp cận để điều phối người giám sát.
+OPS-174|Bàn giao mặt bằng sau sự kiện|Đối chiếu thiết bị mượn và cùng quản lý tầng xác nhận tình trạng phòng.
+@OPS-18|Chuyển văn phòng|Điều phối viên cập nhật tiến độ từng nhóm trên danh sách chuyển chỗ.
+OPS-181|Đóng gói vật dụng tại bàn|Phân loại đồ chung và đồ cá nhân rồi dán mã bàn đích lên thùng.
+OPS-182|Chuyển màn hình lớn|Đăng ký mã tài sản với IT để nhận vật liệu và hỗ trợ vận chuyển.
+OPS-183|Kiểm kê đồ tại nơi mới|So số thùng đã nhận với phiếu xuất và báo kiện thiếu.
+OPS-184|Cập nhật hướng dẫn đón đối tác|Gửi địa chỉ tiếp khách mới cho lễ tân và thay thông tin trên lịch hẹn.
+@OPS-19|Khu tiện ích|Tuân theo giờ phục vụ niêm yết tại từng khu.
+OPS-191|Đăng ký phòng nghỉ ngắn|Chọn khung còn trống và xác nhận rời phòng sau khi dùng.
+OPS-192|Bảo quản đồ trong tủ lạnh chung|Dán nhãn nhận diện và ngày lưu trước khi đặt vào đúng ngăn.
+OPS-193|Mượn đồ dùng tiếp nước|Ghi số bộ và giờ hoàn trả cho đầu mối khu phục vụ.
+OPS-194|Báo máy nước ngừng hoạt động|Đọc mã máy và mô tả tín hiệu hiển thị cho đơn vị bảo trì.
+@GOV-10|Ban hành quy trình|Chủ chính sách lưu quyết định và tài liệu liên quan trong lịch sử phiên bản.
+GOV-101|Đề nghị mã tài liệu|Tra danh mục hiện có và chọn mã chưa dùng trong công ty.
+GOV-102|Chốt đối tượng áp dụng|Liệt kê từng cặp văn phòng và nhóm người đọc được phép.
+GOV-103|Lập lịch thay phiên bản|Đặt ngày kết thúc bản cũ trùng ngày bắt đầu bản mới để tránh chồng lấn.
+GOV-104|Thu hồi tài liệu sai|Ghi lý do thu hồi và kiểm tra lại liên kết đọc đã chia sẻ.
+@GOV-11|Kiểm soát bản sao|Ưu tiên dẫn đến mục đã duyệt trên thư viện chính sách.
+GOV-111|Trích hướng dẫn vào thông báo|Ghi mã, phiên bản và mục được trích kèm đường dẫn gốc.
+GOV-112|Phát hiện bản in hết hiệu lực|Gỡ bản cũ khỏi bảng tin và báo chủ tài liệu thay bản hiện hành.
+GOV-113|Dịch tài liệu nội bộ|Đối chiếu thuật ngữ với chủ chính sách và ghi phiên bản nguồn.
+GOV-114|Gửi quy định cho bên ngoài|Xác nhận quyền phân phối và chỉ dùng bản được phép công bố.
+@GOV-12|Đánh giá nhà cung cấp|Đầu mối thu mua tập hợp kết quả trước khi trình lựa chọn.
+GOV-121|Đề nghị thêm nhà cung cấp|Nêu khoảng trống dịch vụ và lý do cần đối tác mới.
+GOV-122|Khai báo quan hệ với bên dự thầu|Thông báo người điều phối trước khi tham gia đánh giá báo giá.
+GOV-123|Soát phạm vi xử lý dữ liệu|Liệt kê loại dữ liệu phải chuyển và mục đích sử dụng từng loại.
+GOV-124|Đánh giá cuối hợp đồng|So sánh kết quả bàn giao với cam kết và ghi các điểm chưa khắc phục.
+@GOV-13|Lưu trữ hồ sơ|Theo dõi chủ sở hữu và kỳ rà soát trong sổ hồ sơ.
+GOV-131|Đặt tên bộ hồ sơ|Ghép mã nghiệp vụ, kỳ xử lý và mô tả ngắn, bỏ tên cá nhân.
+GOV-132|Lập danh mục hồ sơ giấy|Ghi vị trí lưu, số tập và người có quyền xuất kho.
+GOV-133|Tạm dừng hủy hồ sơ|Đánh dấu phạm vi đang được kiểm tra và thông báo đơn vị lưu trữ.
+GOV-134|Đề nghị tiêu hủy theo đợt|Đối chiếu thời hạn với lịch lưu trữ rồi xin phê duyệt danh sách.
+@GOV-14|Kiểm tra nội bộ|Nhóm kiểm tra chỉ tiếp nhận tài liệu qua kho được chỉ định.
+GOV-141|Xác nhận phạm vi kiểm tra|Đối chiếu kỳ dữ liệu, quy trình và đơn vị nằm trong yêu cầu.
+GOV-142|Chuẩn bị mẫu đối chiếu|Lưu tiêu chí chọn mẫu và lý do loại các trường hợp không phù hợp.
+GOV-143|Phản hồi phát hiện sơ bộ|Cung cấp dẫn chứng theo từng nhận xét đang cần làm rõ.
+GOV-144|Đóng hành động khắc phục|Đính kèm kết quả kiểm tra lại và xin người đánh giá xác nhận.
+@GOV-15|Quản lý ngoại lệ|Ngoại lệ chỉ áp dụng trong khoảng thời gian được duyệt.
+GOV-151|Xin ngoại lệ quy trình|Nêu điều khoản vướng, tác động và biện pháp kiểm soát thay thế.
+GOV-152|Gia hạn ngoại lệ|Báo tiến độ xử lý nguyên nhân và ngày dự kiến trở lại quy trình chuẩn.
+GOV-153|Đổi người theo dõi ngoại lệ|Ghi xác nhận tiếp nhận và lịch kiểm tra còn lại.
+GOV-154|Kết thúc ngoại lệ sớm|Lưu bằng chứng đã đáp ứng yêu cầu gốc và thông báo bên liên quan.
+@GOV-16|Quyền riêng tư|Đầu mối phụ trách dữ liệu rà lại mục đích trước khi mở rộng phạm vi dùng.
+GOV-161|Thiết kế khảo sát nhân viên|Bỏ trường nhận diện nếu phân tích chỉ cần thống kê nhóm.
+GOV-162|Đề nghị sửa thông tin đã cung cấp|Nêu tên biểu mẫu và trường cần sửa qua kênh đã xác minh.
+GOV-163|Rút đồng ý dùng ảnh|Dẫn vị trí xuất hiện và báo truyền thông các kênh cần cập nhật.
+GOV-164|Ẩn danh báo cáo nhóm nhỏ|Gộp nhóm có ít phản hồi trước khi công bố số liệu tổng hợp.
+@GOV-17|Sử dụng tài nguyên bên ngoài|Lưu bằng chứng về điều kiện sử dụng cùng phiên bản tài nguyên.
+GOV-171|Chọn ảnh cho bài viết|Kiểm tra phạm vi cho phép xuất bản và thông tin ghi công.
+GOV-172|Nhúng biểu đồ của đối tác|Xin xác nhận phạm vi sử dụng lại trước khi đưa vào bản trình bày.
+GOV-173|Tải phông chữ cho sản phẩm|Kiểm tra quyền nhúng và phân phối với bộ phận phụ trách giấy phép.
+GOV-174|Nguồn không ghi điều khoản|Giữ liên kết tham khảo và chờ xác minh trước khi sao chép.
+@GOV-18|Phê duyệt văn bản|Kiểm tra thẩm quyền theo danh mục ủy quyền đang áp dụng.
+GOV-181|Trình ký thỏa thuận|Gắn bản cuối và bảng tóm tắt các điểm đã thống nhất vào hồ sơ.
+GOV-182|Sửa nội dung đã trình ký|Rút lượt ký đang mở và chỉ rõ phần thay đổi khi trình lại.
+GOV-183|Người ký vắng mặt|Tra quyết định ủy quyền hợp lệ trước khi đổi người nhận.
+GOV-184|Đối chiếu bản đã ký|So số trang và phụ lục với bộ hồ sơ trình ký cuối cùng.
+@GOV-19|Công khai thông tin|Truyền thông xác nhận phạm vi thông tin được công bố ra bên ngoài.
+GOV-191|Nhận câu hỏi từ báo chí|Ghi chủ đề và hạn phản hồi rồi chuyển cho đầu mối phát ngôn.
+GOV-192|Dùng tên khách hàng trong bài giới thiệu|Kiểm tra văn bản đồng ý và cách ghi tên đã thống nhất.
+GOV-193|Công bố kết quả thử nghiệm|Nêu điều kiện đo và đánh dấu rõ nếu dùng dữ liệu giả lập.
+GOV-194|Đính chính thông báo bên ngoài|Dẫn bản đã phát hành và gửi nội dung cần sửa cho chủ kênh.
+@ENG-10|Khởi tạo dự án|Ghi quyết định thiết lập trong tài liệu dành cho người mới.
+ENG-101|Đề nghị kho mã mới|Nêu mục đích, nhóm sở hữu và mức hiển thị cần thiết.
+ENG-102|Chọn phiên bản môi trường chạy|Đối chiếu yêu cầu thư viện và ghi phiên bản đã kiểm thử.
+ENG-103|Chuẩn bị cấu hình ví dụ|Dùng giá trị giả và ghi biến nào cần thiết để khởi động.
+ENG-104|Xác nhận lần chạy đầu|Thử trên thư mục mới và ghi kết quả kiểm tra trạng thái dịch vụ.
+@ENG-11|Quản lý nhánh|Giữ liên kết giữa nhiệm vụ, nhánh và đề nghị hợp nhất.
+ENG-111|Đặt tên nhánh sửa lỗi|Dùng tiền tố sửa lỗi kèm mô tả hành vi bị sai.
+ENG-112|Gặp thay đổi chưa lưu trên nhánh khác|Giữ việc dang dở ở nhánh gốc và tách không gian làm việc.
+ENG-113|Đồng bộ nhánh trước review|Kiểm tra khác biệt với nhánh đích và xử lý xung đột trên nhánh làm việc.
+ENG-114|Kết thúc nhánh sau hợp nhất|Xác minh commit đích và kiểm tra còn thay đổi riêng trước khi dọn nhánh.
+@ENG-12|Đánh giá mã|Ghi kết luận vào thảo luận gắn với thay đổi tương ứng.
+ENG-121|Chọn người duyệt mã|Tra nhóm sở hữu thành phần và mời người hiểu luồng bị ảnh hưởng.
+ENG-122|Đề nghị xem sớm bản nháp|Đánh dấu phần chưa hoàn thiện và nêu câu hỏi thiết kế cần phản hồi.
+ENG-123|Phản hồi nhận xét sửa mã|Dẫn commit xử lý và mô tả kiểm thử đã bổ sung.
+ENG-124|Thay đổi sau khi được duyệt|Chạy lại kiểm tra liên quan và đề nghị xem lại đúng bản cuối.
+@ENG-13|Kiểm thử sản phẩm|Giữ dữ liệu thử nghiệm độc lập với hồ sơ người dùng thật.
+ENG-131|Viết ca tái hiện lỗi|Ghi trạng thái ban đầu, từng thao tác và kết quả lệch kỳ vọng.
+ENG-132|Kiểm tra giá trị biên|Chọn mẫu ngay trước, đúng tại và ngay sau ngưỡng quy định.
+ENG-133|Điều tra kiểm thử không ổn định|So sánh thứ tự chạy và dữ liệu dùng chung giữa các lượt.
+ENG-134|Kiểm tra đổi múi giờ|Đặt trình duyệt ở múi giờ khác rồi đối chiếu ngày theo văn phòng.
+@ENG-14|Hợp đồng API|Đồng bộ mô tả OpenAPI và kiểm thử trong cùng thay đổi.
+ENG-141|Thêm trường phản hồi|Ghi kiểu dữ liệu và ý nghĩa khi trường bị thiếu cho phía gọi.
+ENG-142|Thay đổi mã lỗi|Kiểm tra hành vi xử lý của ứng dụng cũ và cập nhật ví dụ lỗi.
+ENG-143|Kiểm thử yêu cầu gửi lại|Dùng cùng khóa và dữ liệu để kiểm tra chỉ có một lần ghi.
+ENG-144|Loại bỏ endpoint cũ|Xác nhận các bên đã chuyển sang đường dẫn thay thế trước khi ngừng hỗ trợ.
+@ENG-15|Thay đổi cơ sở dữ liệu|Thử nghiệm trên bản dữ liệu giả lập có phân bố gần với tình huống cần kiểm tra.
+ENG-151|Thêm cột bắt buộc|Lập kế hoạch điền dữ liệu cũ trước khi áp dụng ràng buộc.
+ENG-152|Đổi tên trường dùng chung|Xác định các phiên bản ứng dụng còn đọc tên cũ và chuẩn bị giai đoạn chuyển tiếp.
+ENG-153|Kiểm tra tác động chỉ mục|So thời gian đọc và chi phí ghi trên cùng tập truy vấn mẫu.
+ENG-154|Diễn tập hoàn tác migration|Kiểm tra số bản ghi và quan hệ sau khi quay lại phiên bản trước.
+@ENG-16|Triển khai phiên bản|Người trực phát hành cập nhật từng mốc trong nhật ký triển khai.
+ENG-161|Chuẩn bị ghi chú phát hành|Tóm tắt thay đổi người dùng thấy được và bước chuyển đổi nếu có.
+ENG-162|Phát hành cho nhóm thử|Chọn nhóm đại diện và xác định ngưỡng dừng trước khi mở rộng.
+ENG-163|Quyết định quay lui|Đối chiếu chỉ số lỗi với ngưỡng đã duyệt và báo chủ phiên bản.
+ENG-164|Xác minh sau triển khai|Chạy luồng nghiệp vụ chính bằng tài khoản mẫu và kiểm tra trạng thái phụ thuộc.
+@ENG-17|Theo dõi dịch vụ|Mỗi cảnh báo cần có người nhận và hướng dẫn xử lý.
+ENG-171|Đặt tên chỉ số|Ghi rõ đại lượng, đơn vị và phạm vi đo trong mô tả.
+ENG-172|Đặt ngưỡng cảnh báo|So sánh mức nền theo khung giờ và chọn khoảng duy trì bất thường.
+ENG-173|Giảm cảnh báo trùng|Nhóm thông báo có cùng nguyên nhân và giữ liên kết tới tín hiệu gốc.
+ENG-174|Đánh giá độ trễ|So phân vị cao với trung vị để tìm nhóm yêu cầu bị chậm.
+@ENG-18|Xử lý gián đoạn|Ghi mốc thời gian theo cùng múi giờ trong suốt sự cố.
+ENG-181|Nhận vai trò điều phối|Xác định người phụ trách kỹ thuật và người gửi thông báo tình trạng.
+ENG-182|Ước lượng phạm vi ảnh hưởng|Đối chiếu chức năng lỗi với số phiên và văn phòng bị tác động.
+ENG-183|Bàn giao sự cố qua ca|Tóm tắt giả thuyết đã loại trừ và bước kiểm tra đang thực hiện.
+ENG-184|Họp rút kinh nghiệm|Dựng lại diễn biến từ bằng chứng và giao chủ sở hữu cho từng cải tiến.
+@ENG-19|Chất lượng dữ liệu|Lưu tham số đầu vào và phiên bản nguồn để có thể chạy lại.
+ENG-191|Phát hiện thiếu lô dữ liệu|So danh sách phân vùng dự kiến với các lô đã ghi nhận.
+ENG-192|Xử lý bản ghi đến muộn|Gắn thời điểm sự kiện và đối soát lại kỳ nguồn liên quan.
+ENG-193|Đánh giá trùng nội dung|So mã băm trước rồi kiểm tra các cặp gần giống bằng mắt.
+ENG-194|Tách tập đánh giá|Giữ các biến thể của cùng câu hỏi trong một tập để tránh rò rỉ.
+@COM-10|Làm việc bất đồng bộ|Ghi kết quả cuối vào nơi nhóm có thể tìm lại.
+COM-101|Gửi đề nghị cần quyết định|Tóm tắt bối cảnh, lựa chọn đề xuất và hạn cần phản hồi.
+COM-102|Cập nhật tiến độ cuối ngày|Nêu phần đã xong, phần đang vướng và hỗ trợ cụ thể cần nhận.
+COM-103|Trả lời qua nhiều múi giờ|Ghi ngày giờ kèm múi giờ thay vì dùng từ chỉ thời gian tương đối.
+COM-104|Chuyển tranh luận sang cuộc gọi|Tóm tắt điểm chưa thống nhất và chỉ mời người có thể giải quyết.
+@COM-11|Họp ra quyết định|Chủ trì gửi bản ghi quyết định cho người chịu trách nhiệm thực hiện.
+COM-111|Soạn chương trình họp|Gắn thời lượng, người dẫn và câu hỏi cần chốt cho từng mục.
+COM-112|Giảm số người phải dự|Phân biệt người cần quyết định với người chỉ cần đọc kết quả.
+COM-113|Thiếu người có thẩm quyền|Ghi phương án tạm và hẹn xác nhận trước khi triển khai.
+COM-114|Theo dõi cam kết sau họp|Chuyển từng việc thành nhiệm vụ có hạn hoàn thành và chủ sở hữu.
+@COM-12|Trao đổi riêng với quản lý|Chỉ chia sẻ phần ghi chú đã được hai bên đồng ý.
+COM-121|Chuẩn bị buổi gặp định kỳ|Chọn một khó khăn và một mục tiêu cần xin ý kiến.
+COM-122|Xin thay đổi ưu tiên|Nêu ảnh hưởng của việc mới lên cam kết cũ và đề xuất thứ tự.
+COM-123|Phản hồi cách phối hợp|Mô tả tình huống quan sát được, tác động và thay đổi mong muốn.
+COM-124|Đề nghị thêm trách nhiệm|Nêu phạm vi có thể nhận và tiêu chí để quản lý đánh giá thử.
+@COM-13|Mục tiêu nhóm|Cập nhật kết quả đo được trong sổ mục tiêu chung.
+COM-131|Xây dựng mục tiêu quý|Mô tả thay đổi cần tạo ra cho người dùng trước khi chọn chỉ số.
+COM-132|Chọn mốc xuất phát|Ghi giá trị ban đầu và thời gian đo để so sánh cuối kỳ.
+COM-133|Điều chỉnh chỉ tiêu|Ghi giả định đã thay đổi và xin người phụ trách xác nhận mốc mới.
+COM-134|Đánh giá mục tiêu chưa đạt|Phân tách tác động của phạm vi, nguồn lực và phụ thuộc ngoài nhóm.
+@COM-14|Giao tiếp liên phòng ban|Hai nhóm thống nhất một đầu mối theo dõi cho mỗi yêu cầu.
+COM-141|Nhờ nhóm khác ước lượng|Cung cấp đầu vào mẫu, kết quả mong muốn và giả định về khối lượng.
+COM-142|Xác nhận phụ thuộc dự án|Ghi ngày cần bàn giao và điều kiện để bên nhận bắt đầu công việc.
+COM-143|Báo nguy cơ trễ hạn|Nêu mốc bị ảnh hưởng và phương án giảm phạm vi có thể chấp nhận.
+COM-144|Đóng yêu cầu phối hợp|Xin bên nhận xác nhận sản phẩm đáp ứng tiêu chí đã thống nhất.
+@COM-15|Thông báo thay đổi|Chủ kênh giữ bản đang có hiệu lực ở vị trí dễ tìm.
+COM-151|Chọn kênh thông báo|Xác định nhóm phải hành động và nhóm chỉ cần biết trước khi gửi.
+COM-152|Thông báo bảo trì|Nêu chức năng bị gián đoạn, thời gian dự kiến và kênh cập nhật.
+COM-153|Gửi đính chính nội bộ|Dẫn thông báo cũ và đánh dấu chính xác chi tiết được thay thế.
+COM-154|Xác nhận đã đọc|Dùng biểu mẫu ghi nhận cho thông báo yêu cầu hành động bắt buộc.
+@COM-16|Nhóm trao đổi trực tuyến|Duy trì mô tả kênh gồm mục đích và người quản lý.
+COM-161|Mở kênh dự án|Tìm kênh đã có rồi chọn phạm vi thành viên theo tính chất công việc.
+COM-162|Đặt câu hỏi kỹ thuật|Nêu môi trường và điều đã thử, bỏ dữ liệu nhận diện khỏi ví dụ.
+COM-163|Tách chủ đề khỏi luồng chung|Chuyển trao đổi dài sang nhánh thảo luận và dẫn lại kết luận.
+COM-164|Lưu trữ kênh hết nhiệm vụ|Chuyển tài liệu cần giữ vào kho nhóm rồi thông báo ngày đóng.
+@COM-17|Làm việc với khách hàng|Người phụ trách quan hệ khách hàng xác nhận cam kết chính thức.
+COM-171|Ghi nhận yêu cầu mới|Diễn đạt lại nhu cầu thành tình huống sử dụng để khách xác nhận.
+COM-172|Xin ví dụ tái hiện|Đề nghị dữ liệu giả lập tối thiểu và mô tả kết quả mong đợi.
+COM-173|Phản hồi khi chưa có ngày giao|Hẹn mốc cập nhật tiếp theo và nêu phần đang được đánh giá.
+COM-174|Bàn giao đầu mối khách hàng|Giới thiệu người tiếp nhận và liệt kê các cam kết đang mở.
+@COM-18|Quản trị tri thức|Nhóm sở hữu đặt ngày kiểm tra lại cho tài liệu dùng chung.
+COM-181|Viết hướng dẫn thao tác|Ghi điều kiện bắt đầu, các bước và dấu hiệu hoàn thành.
+COM-182|Tạo bảng thuật ngữ|Đưa định nghĩa ngắn và một ví dụ cho mỗi từ chuyên môn.
+COM-183|Gộp hai hướng dẫn tương tự|Chọn bản chuẩn và giữ đường dẫn chuyển tiếp từ các vị trí cũ.
+COM-184|Đánh dấu tài liệu cần cập nhật|Nêu bước không còn đúng và ghi phiên bản công cụ đã thử.
+@COM-19|Cải tiến cách làm việc|Đưa một thay đổi nhỏ vào chu kỳ kế tiếp và đo kết quả.
+COM-191|Tổ chức buổi nhìn lại|Thu nhận phản hồi riêng trước khi nhóm bình chọn vấn đề ưu tiên.
+COM-192|Thử khung giờ tập trung|Chọn khoảng ít phụ thuộc và thống nhất kênh xử lý việc khẩn.
+COM-193|Giảm cuộc họp định kỳ|Thử thay một buổi bằng bản cập nhật viết và đo số vấn đề còn mở.
+COM-194|Đo hiệu quả quy trình mới|So cùng loại công việc trước và sau thử nghiệm trên khoảng thời gian tương đương.
+@FAQ-10|Sử dụng cổng nhân viên|Nếu giao diện vẫn bất thường, gửi tên trang và loại thiết bị cho IT.
+FAQ-101|Vì sao trang yêu cầu đăng nhập lại?|Phiên có thể đã hết hạn. Đăng nhập bằng phương thức phù hợp với tình trạng tài khoản.
+FAQ-102|Làm sao mở menu trên điện thoại?|Chạm nút Menu ở thanh đầu trang rồi chọn chức năng bạn cần.
+FAQ-103|Có thể dùng giao diện tối không?|Chọn biểu tượng mặt trăng trên thanh điều hướng để đổi giao diện.
+FAQ-104|Làm sao thoát trên máy dùng chung?|Chọn Đăng xuất và kiểm tra đã quay về trang đăng nhập trước khi rời máy.
+@FAQ-11|Tra cứu chính sách|Hỏi HR nếu chưa có hướng dẫn đã duyệt áp dụng cho trường hợp của bạn.
+FAQ-111|Tìm văn bản khi chỉ nhớ mã thế nào?|Nhập mã đầy đủ và kiểm tra tiêu đề cùng phiên bản trong kết quả.
+FAQ-112|Tại sao đồng nghiệp thấy tài liệu khác tôi?|Văn phòng, loại tài khoản và ngày áp dụng có thể làm danh sách khác nhau.
+FAQ-113|Đường dẫn cũ không mở được thì làm gì?|Tra lại trong thư viện hiện hành vì nguồn có thể đã được thay thế hoặc thu hồi.
+FAQ-114|Có được áp dụng bản dự thảo không?|Chỉ thực hiện theo bản đã được duyệt và có hiệu lực tại ngày cần tra.
+@FAQ-12|Lịch cá nhân|Thông tin lịch mới nhất nằm trong hồ sơ cá nhân của bạn.
+FAQ-121|Ngày trống có nghĩa là chưa nhận việc?|Ngày đó chưa có lịch hẹn hiển thị. Kiểm tra thêm ngày bắt đầu với HR.
+FAQ-122|Tại sao giờ hẹn khác giờ trên điện thoại?|Đọc múi giờ văn phòng cạnh lịch trước khi quy đổi sang giờ địa phương.
+FAQ-123|Đổi ngày xem có làm mất checklist không?|Bộ lọc ngày áp dụng cho cuộc hẹn. Danh sách nhiệm vụ vẫn theo hồ sơ.
+FAQ-124|Ai đón tôi khi quản lý vừa thay đổi?|Làm mới lịch và xem người phụ trách được ghi nhận cho ngày hẹn.
+@FAQ-13|Hỗ trợ nhân sự|Tránh gửi dữ liệu hồ sơ cá nhân vào các kênh trao đổi công khai.
+FAQ-131|Gửi thắc mắc hợp đồng cho ai?|Chọn nhóm HR và mô tả mục cần giải thích bằng số điều khoản.
+FAQ-132|Tôi hỏi thay số dư phép đồng nghiệp được không?|Mỗi người tự xem số dư trong phiên nhân viên của mình.
+FAQ-133|HR có xem được phiếu IT riêng của tôi không?|Chức danh HR không tự cấp quyền xem phiếu thuộc nhóm hỗ trợ IT.
+FAQ-134|Cần đổi người phụ trách hồ sơ thì liên hệ đâu?|Gửi đề nghị tới HR của văn phòng đang quản lý hồ sơ.
+@FAQ-14|Tiến độ hỗ trợ|Đối chiếu trạng thái và phản hồi trên chính phiếu đã gửi.
+FAQ-141|Bản nháp đã vào hàng đợi chưa?|Chưa. Kiểm tra nội dung và xác nhận gửi để nhận mã phiếu.
+FAQ-142|Thời gian dự đoán có phải hạn giải quyết không?|Đó là ước tính thời gian tới phản hồi đầu tiên, không phải cam kết hoàn tất.
+FAQ-143|Phiếu đổi nhóm có đổi mã không?|Tiếp tục tra cứu bằng mã ban đầu và xem nhóm đang phụ trách.
+FAQ-144|Đã có trả lời có nghĩa là hết lỗi chưa?|Thử lại thao tác gặp lỗi và phản hồi kết quả xử lý trước khi đóng phiếu.
+@FAQ-15|Nhận thiết bị|Mở thông tin đặt lịch cá nhân để xem thay đổi mới nhất.
+FAQ-151|Có thể giữ hai chỗ nhận cùng một máy không?|Chỉ giữ một lịch đã xác nhận và dùng chức năng đổi lịch khi cần.
+FAQ-152|Đổi lịch thất bại thì lịch cũ còn không?|Kiểm tra lại phiếu cũ vì lịch ban đầu vẫn được giữ khi đổi không thành công.
+FAQ-153|Quản lý có thể nhận máy thay tôi không?|Người được cấp máy trực tiếp đến quầy để IT đối chiếu thông tin.
+FAQ-154|Có cần nhận máy trước khi xin cài ứng dụng không?|Chỉ gửi yêu cầu cài cho thiết bị đã được bàn giao và đang thuộc hồ sơ của mình.
+@FAQ-16|Trao đổi với trợ lý|Kiểm tra nguồn trích dẫn và xác nhận mọi thao tác ghi dữ liệu trên biểu mẫu.
+FAQ-161|Trợ lý có tự đặt chỗ giúp tôi không?|Trợ lý hỗ trợ tra cứu. Bạn chọn khung giờ và tự xác nhận đặt chỗ.
+FAQ-162|Làm gì khi câu trả lời thiếu nguồn?|Yêu cầu làm rõ phần chưa có bằng chứng và tra cứu trực tiếp với bộ phận phụ trách.
+FAQ-163|Có thể hỏi hai việc trong một câu không?|Nêu rõ từng nhu cầu để đối chiếu riêng phần trả lời và nguồn tương ứng.
+FAQ-164|Làm sao kiểm tra lời trích dẫn?|Mở liên kết nguồn và so mục được dẫn với ngày áp dụng của câu hỏi.
+@FAQ-17|Phối hợp tại văn phòng|Tìm đầu mối hành chính của cơ sở bạn đang làm việc.
+FAQ-171|Có được mang khách vào khu bàn làm việc không?|Chờ xác nhận khu vực được phép và đón khách tại điểm đã đăng ký.
+FAQ-172|Tìm sơ đồ phòng ở đâu?|Tra bảng chỉ dẫn tại sảnh theo mã tầng ghi trong thư mời họp.
+FAQ-173|Có thể để đồ tại bàn linh hoạt qua đêm không?|Dọn bàn sau lượt sử dụng và chuyển vật dụng cần giữ vào tủ cá nhân.
+FAQ-174|Ai nhận hàng cá nhân khi tôi vắng?|Hẹn lại người giao thay vì mặc định lễ tân giữ hộ.
+@FAQ-18|Học tập và nghề nghiệp|Tra cứu điều kiện riêng của chương trình trước khi đăng ký.
+FAQ-181|Tự học có được ghi vào kế hoạch phát triển không?|Đề xuất mục tiêu và sản phẩm minh chứng với quản lý trước khi cập nhật kế hoạch.
+FAQ-182|Hoàn thành khóa học có tự tăng bậc không?|Kết quả học là một minh chứng. Việc xét bậc cần đánh giá riêng theo vai trò.
+FAQ-183|Người hướng dẫn có thay quản lý đánh giá không?|Cố vấn cung cấp nhận xét chuyên môn còn quản lý phụ trách đánh giá chính thức.
+FAQ-184|Có thể học lại bài đã hoàn tất không?|Kiểm tra thời hạn truy cập học liệu và xin mở lại nếu khóa đã đóng.
+@FAQ-19|Tra cứu chi phí|Gửi chứng từ qua hồ sơ riêng của bộ phận tài chính.
+FAQ-191|Có thể dùng một biên nhận cho hai yêu cầu không?|Ghi nhận khoản chi một lần và phân bổ nội bộ nếu nhiều nhóm cùng hưởng lợi.
+FAQ-192|Chi phí phát sinh trước phê duyệt xử lý thế nào?|Khai đúng ngày chi và xin xem xét ngoại lệ trước khi đề nghị hoàn trả.
+FAQ-193|Báo giá có dùng thay chứng từ thanh toán được không?|Báo giá dùng cho dự toán. Nộp bằng chứng giao dịch thực tế khi quyết toán.
+FAQ-194|Đổi dự án giữa chuyến đi thì ghi mã nào?|Tách khoản chi theo mục đích thực tế và xin hai chủ ngân sách xác nhận.
