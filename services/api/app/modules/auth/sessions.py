@@ -162,7 +162,9 @@ async def authenticated(conn: AsyncConnection, settings: Settings, token: str):
         identity["capabilities"] = ["view_own_schedule", "view_own_tasks"]
         if identity.get("hr_offices"):
             # The HR endpoint still checks the target office and grant on each write.
-            identity["capabilities"].extend(["issue_invitations", "manage_onboarding"])
+            identity["capabilities"].extend(
+                ["issue_invitations", "manage_onboarding", "manage_documents"]
+            )
         if identity.get("manager_offices"):
             identity["capabilities"].append("view_reports")
         identity["csrf_token"] = digest(settings, "csrf", token).hex()

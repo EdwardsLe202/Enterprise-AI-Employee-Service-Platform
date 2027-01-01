@@ -39,6 +39,17 @@ def valid_query(request: Request) -> bool:
         "/api/v1/me/schedule": {"date"},
         "/api/v1/hr/employees": {"office_id", "start_date"},
     }
+    page = {"limit", "cursor"}
+    filters["/api/v1/hr/documents"] = page | {"search", "office_id", "audience_code", "status"}
+    for name in ("documents", "document-faqs"):
+        filters["/api/v1/" + name] = page | {"date"}
+    path = request.url.path
+    if path.startswith("/api/v1/hr/documents/") and path.endswith("/versions"):
+        filters[path] = page
+    if path.startswith(
+        ("/api/v1/document-faqs/", "/api/v1/document-sections/", "/api/v1/document-versions/")
+    ):
+        filters[path] = {"date"}
     query = request.query_params
     allowed = filters.get(request.url.path, set()) if request.method == "GET" else set()
     return all(key in allowed and len(query.getlist(key)) == 1 for key in query)

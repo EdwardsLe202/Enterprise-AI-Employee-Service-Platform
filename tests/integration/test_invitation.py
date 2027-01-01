@@ -272,6 +272,7 @@ def test_account_capabilities_follow_live_grants_and_account_status(browser):
         "view_own_tasks",
         "issue_invitations",
         "manage_onboarding",
+        "manage_documents",
     ]
     assert client.get(SCHEDULE + "?date=2027-01-04", headers=headers).json()["appointments"] == []
     assert client.get(BASE + "/me/tasks", headers=headers).json() == {"tasks": []}
