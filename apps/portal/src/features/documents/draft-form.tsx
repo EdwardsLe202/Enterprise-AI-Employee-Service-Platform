@@ -2,6 +2,7 @@ import { FileUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { roles, type Draft, type Office, type Scope } from "./types";
+import { fileSummary } from "./validation";
 import { Markdown } from "./shared";
 import type { useDraft } from "./use-draft";
 
@@ -25,20 +26,20 @@ export function DraftForm({ draft, offices, mode, busy, submit, cancel }: {
       {mode !== "edit" && <>
         <label className="grid min-w-0 gap-2">
           <span className="flex min-h-16 cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-field bg-[var(--tint)] text-[var(--accent)] focus-within:outline-2 focus-within:outline-focus">
-            <FileUp size={20} />Chọn tệp Markdown
-            <input type="file" multiple={batch} accept=".md" className="sr-only"
+            <FileUp size={20} />Chọn tệp PDF, DOCX hoặc Markdown
+            <input type="file" multiple={batch} accept=".pdf,.docx,.md" className="sr-only"
               onChange={event => {
                 void select(Array.from(event.target.files ?? []));
                 event.target.value = "";
               }} />
           </span>
-          <small className="font-normal text-muted">UTF-8, tối đa 512 KiB mỗi tệp. {batch ? "Tối đa 100 tệp, 4 MiB cả dữ liệu nhập. Các tệp dùng chung phạm vi áp dụng." : "Bản mới không kế thừa nguồn và FAQ của bản cũ."}</small>
+          <small className="font-normal text-muted">PDF và DOCX tối đa 10 MiB mỗi tệp, Markdown UTF-8 tối đa 512 KiB. {batch ? "Tối đa 100 tệp, tổng 20 MiB. Nếu chỉ nhập Markdown, giới hạn 4 MiB kể cả thông tin đi kèm. Các tệp dùng chung phạm vi áp dụng." : "Bản mới không kế thừa nguồn và FAQ của bản cũ."}</small>
         </label>
         {reading && <p role="status">Đang đọc tệp…</p>}
         {errors.length > 0 && <div role="alert" className="text-error">Đã bỏ qua các tệp sau
           {errors.map((message, i) => <p key={i}>{message}</p>)}</div>}
         {rows.fields.map((row, i) => <div key={row.id} className="grid min-w-0 gap-3 rounded-xl border border-line p-3">
-          <div className="flex items-center justify-between gap-2"><b>{row.filename}</b>
+          <div className="flex items-center justify-between gap-2"><div className="min-w-0 break-all"><b>{row.filename}</b><p className="text-muted">{fileSummary(row)}</p></div>
             {batch && <Button variant="ghost" onClick={() => rows.remove(i)}>Bỏ tệp</Button>}
           </div>
           {batch && <div className="grid gap-3 sm:grid-cols-[1fr_2fr]">
@@ -51,9 +52,9 @@ export function DraftForm({ draft, offices, mode, busy, submit, cancel }: {
               <small className="text-error">{issues.rows?.[i]?.title?.message}</small>
             </label>
           </div>}
-          <details open={rows.fields.length === 1}><summary className="cursor-pointer py-2 text-label text-[var(--accent)]">Xem trước nội dung</summary>
+          {row.file ? <p className="text-muted">Sau khi kiểm tra tệp, bản nháp sẽ chờ trích xuất nội dung.</p> : <details open={rows.fields.length === 1}><summary className="cursor-pointer py-2 text-label text-[var(--accent)]">Xem trước nội dung</summary>
             <Markdown text={row.markdown} />
-          </details>
+          </details>}
         </div>)}
       </>}
       <div className="grid gap-3 sm:grid-cols-2">

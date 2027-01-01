@@ -6,6 +6,15 @@ import { Panel } from "./shared";
 import { outcomes, type Office } from "./types";
 import { useDraft } from "./use-draft";
 
+import { fileSummary } from "./validation";
+
+const reasons: Record<string, string> = {
+  invalid_file: "Tệp hỏng hoặc sai định dạng. Hãy xuất lại tệp.",
+  encrypted_file: "Hãy bỏ mật khẩu hoặc mã hóa tệp.",
+  unsafe_file: "Tệp không an toàn. Hãy kiểm tra và gửi bản sạch.",
+  file_too_large: "Tệp quá lớn. Hãy giảm dung lượng.",
+};
+
 export function ImportPanel({ offices, close, open }: {
   offices: Office[]; close: () => void; open: (id: string) => void;
 }) {
@@ -22,7 +31,8 @@ export function ImportPanel({ offices, close, open }: {
         {results.map(result => <li key={result.row} className="flex flex-wrap items-center justify-between gap-2 py-2">
           <div className="grid gap-1">
             <b>{rows[result.row - 1].code} · {rows[result.row - 1].filename}</b>
-            <span className={result.version_id ? "text-success" : "text-error"}>{outcomes[result.outcome]}</span>
+            <small>{fileSummary(rows[result.row - 1])}</small>
+            <span className={result.version_id ? "text-success" : "text-error"}>{reasons[result.error ?? ""] ?? outcomes[result.outcome]}</span>
           </div>
           {result.version_id && <Button variant="outline" onClick={() => open(result.version_id!)}>Xem bản 1</Button>}
         </li>)}

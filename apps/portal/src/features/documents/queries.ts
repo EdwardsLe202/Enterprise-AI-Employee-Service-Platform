@@ -34,16 +34,18 @@ type Write = { rows: Draft[]; scope: Scope } | { row: Revision; action: Action }
 function useWrite<T extends Write, R>(write: (csrf: string, key: string, input: T) => Promise<R>) {
   const { csrf_token } = useWorkspace();
   const client = useQueryClient();
-  const attempt = useRef<{ payload: string; file?: File; key: string } | null>(null);
+  const attempt = useRef<{ payload: string; files: (File | undefined)[]; key: string } | null>(null);
   const refresh = () => client.invalidateQueries({ queryKey: ["documents"] });
   return useMutation({
     mutationFn: (input: T) => {
       const payload = JSON.stringify(input);
-      const file = "action" in input && input.action.kind === "upload" ? input.action.file : undefined;
-      if (attempt.current?.payload !== payload || attempt.current.file !== file) {
-        attempt.current = { payload, file, key: crypto.randomUUID() };
+      const files = "rows" in input ? input.rows.map(row => row.file)
+        : input.action.kind === "upload" ? [input.action.file] : [];
+      const previous = attempt.current;
+      if (previous?.payload !== payload || files.some((file, i) => previous.files[i] !== file)) {
+        attempt.current = { payload, files, key: crypto.randomUUID() };
       }
-      return write(csrf_token, attempt.current.key, input);
+      return write(csrf_token, attempt.current!.key, input);
     },
     onSuccess: () => {
       attempt.current = null;

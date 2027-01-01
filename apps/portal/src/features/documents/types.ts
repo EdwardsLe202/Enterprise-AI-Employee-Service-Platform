@@ -18,6 +18,10 @@ export type Revision = Scope & {
   code: string;
   title: string;
   revision: number;
+  filename: string;
+  media_type: string;
+  byte_count: number;
+  extraction_status: "NOT_REQUIRED" | "UPLOADED";
   status: keyof typeof statuses;
   approved_at: string | null;
   revoked_at: string | null;
@@ -26,13 +30,13 @@ export type Revision = Scope & {
   job_status: "PENDING" | "PROCESSING" | "DONE" | "FAILED" | null;
 };
 export type Preview = Revision & {
-  markdown: string;
+  markdown: string | null;
   evidence: Record<string, unknown>;
   faqs: { clause: string; question: string; answer: string }[];
 };
 export type Page = { items: Revision[]; next_cursor: string | null };
 export type Filters = { search: string; office_id: string; audience_code: string; status: string };
-export type Draft = { code: string; title: string; filename: string; markdown: string };
+export type Draft = { code: string; title: string; filename: string; markdown: string; file?: File };
 export type RowResult = {
   row: number;
   outcome: keyof typeof outcomes;

@@ -20,8 +20,8 @@ export function useDraft(current?: Revision) {
     setFile(undefined);
     rows.replace([]);
     setErrors([]);
-    if (files.length > 100 || files.reduce((sum, f) => sum + f.size, 0) > 4 * 1024 * 1024) {
-      setErrors(["Tối đa 100 tệp và 4 MiB mỗi lần nhập."]);
+    if (files.length > 100 || files.reduce((sum, f) => sum + f.size, 0) > 20 * 1024 * 1024) {
+      setErrors(["Tối đa 100 tệp và 20 MiB mỗi lần nhập."]);
       return;
     }
     setReading(true);

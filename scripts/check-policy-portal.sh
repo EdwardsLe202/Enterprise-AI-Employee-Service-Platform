@@ -14,7 +14,7 @@ policy_compose() {
 POLICY_ROWS=$(mktemp)
 export POLICY_ROWS
 trap 'rm -f "$POLICY_ROWS"; policy_compose down --volumes --rmi local' EXIT
-policy_compose up --build --wait --wait-timeout 120 api mailpit portal
+policy_compose up --build --wait --wait-timeout 240 api mailpit portal
 policy_compose run --rm --no-deps -T -w /workspace -v "$PWD/artifacts/documents/library:/bundle:ro" migrate python - > "$POLICY_ROWS" <<'PY'
 import json
 from pathlib import Path

@@ -33,6 +33,16 @@ function json(key: string, data: unknown, method = "POST") {
 }
 
 export function importDrafts(csrf: string, key: string, rows: Draft[], scope: Scope) {
+  if (rows.some(row => row.file)) {
+    const body = new FormData();
+    body.set("metadata", JSON.stringify(rows.map(({ code, title }) => ({ code, title, ...scope, revision: 1 }))));
+    for (const row of rows) {
+      body.append("files", row.file ?? new File([row.markdown], row.filename, { type: "text/markdown" }));
+    }
+    return workspaceJson<ImportResults>("/hr/documents/uploads", csrf, {
+      method: "POST", headers: { "Idempotency-Key": key }, body,
+    });
+  }
   const items = rows.map(row => ({ ...row, ...scope, revision: 1 }));
   const options = json(key, { items });
   if (new Blob([options.body]).size > 4 * 1024 * 1024) {

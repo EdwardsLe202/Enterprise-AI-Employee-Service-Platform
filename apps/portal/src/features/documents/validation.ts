@@ -19,6 +19,7 @@ export const formSchema = z.object({
     title: z.string().trim().min(1, "Nhập tiêu đề.").max(240, "Tối đa 240 ký tự."),
     filename: z.string(),
     markdown: z.string(),
+    file: z.instanceof(File).optional(),
   })),
 }).refine(data => !data.valid_to_date || data.valid_to_date > data.valid_from_date, {
   path: ["valid_to_date"], message: "Ngày kết thúc phải sau ngày bắt đầu.",
@@ -37,9 +38,27 @@ export function defaults(today: string, current?: Scope): FormValues {
 }
 
 export async function readDraft(file: File): Promise<Draft> {
-  if (!/\.md$/i.test(file.name) || file.name.length > 160 || /[/\\\0]/.test(file.name)) {
-    throw new Error("Chọn tệp .md có tên tối đa 160 ký tự.");
+  if (!/\.(md|pdf|docx)$/i.test(file.name) || file.name.length > 160 || /[/\\\0]/.test(file.name)) {
+    throw new Error("Chọn tệp .md, .pdf hoặc .docx có tên tối đa 160 ký tự.");
   }
+  const binary = !/\.md$/i.test(file.name);
+  if (binary) {
+    if (file.size > 10 * 1024 * 1024) throw new Error("Tệp vượt 10 MiB.");
+    const prefix = await file.slice(0, 5).text();
+    if (/\.pdf$/i.test(file.name) ? prefix !== "%PDF-" : !prefix.startsWith("PK\x03\x04")) {
+      throw new Error("Tệp hỏng hoặc sai định dạng. Hãy xuất lại bản không có mật khẩu.");
+    }
+  }
+  const markdown = binary ? "" : await readMarkdown(file);
+  const stem = file.name.slice(0, file.name.lastIndexOf("."));
+  const guess = stem.toUpperCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/Đ/g, "D")
+    .replace(/[^A-Z0-9_-]+/g, "-").slice(0, 64);
+  const code = /^[A-Z]/.test(guess) ? guess : ("DOC-" + guess).slice(0, 64);
+  const title = markdown.match(/^#\s+(.+)$/m)?.[1]?.trim() || stem;
+  return { code, title, markdown, filename: file.name, ...(binary && { file }) };
+}
+
+async function readMarkdown(file: File) {
   if (file.size > 512 * 1024) throw new Error("Tệp vượt 512 KiB.");
   let markdown: string;
   try {
@@ -50,12 +69,16 @@ export async function readDraft(file: File): Promise<Draft> {
   if (!markdown.trim() || /[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(markdown)) {
     throw new Error("Tệp trống hoặc có ký tự điều khiển.");
   }
-  const stem = file.name.slice(0, -3);
-  const guess = stem.toUpperCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/Đ/g, "D")
-    .replace(/[^A-Z0-9_-]+/g, "-").slice(0, 64);
-  const code = /^[A-Z]/.test(guess) ? guess : ("DOC-" + guess).slice(0, 64);
-  const title = markdown.match(/^#\s+(.+)$/m)?.[1]?.trim() || stem;
-  return { code, title, markdown, filename: file.name };
+  return markdown;
+}
+
+export function fileSummary(row: Draft) {
+  return fileInfo(row.filename, row.file?.size ?? new Blob([row.markdown]).size);
+}
+
+export function fileInfo(name: string, size: number) {
+  const type = name.split(".").pop()?.toUpperCase();
+  return (type === "MD" ? "Markdown" : type) + " · " + size.toLocaleString("vi-VN") + " byte";
 }
 
 export const evidenceSchema = z.object({

@@ -1,5 +1,5 @@
 export async function request(path: string, options: RequestInit = {}) {
-  const timeout = AbortSignal.timeout(10000);
+  const timeout = AbortSignal.timeout(path.startsWith("/hr/documents") && options.method === "POST" ? 95000 : 10000);
   return fetch(`/api/v1${path}`, {
     ...options,
     cache: "no-store",

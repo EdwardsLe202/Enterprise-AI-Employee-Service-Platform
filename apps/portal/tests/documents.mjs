@@ -182,6 +182,30 @@ test("HR reviews evidence, imports drafts and resolves a concurrent edit", async
     await dialog.getByText("Gỡ chỉ mục đang chờ").waitFor();
     await click(dialog, "Lịch sử");
     assert.equal(await dialog.getByText("Đã thu hồi", { exact: true }).count(), 3);
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({ state: "hidden" });
+
+    const source = await browser.newPage();
+    await source.setContent('<meta charset="UTF-8"><h1>Chính sách nghỉ phép</h1><p>Quy định của Công ty A</p>');
+    const pdf = await source.pdf();
+    await source.close();
+    await click(page, "Nhập tài liệu");
+    await picker.setInputFiles([
+      { name: "HR-055.pdf", mimeType: "application/pdf", buffer: pdf },
+      file("HR-056.md", "# Công tác"),
+    ]);
+    await dialog.getByRole("checkbox", { name: /Hanoi · Nhân viên/ }).check();
+    await click(dialog, "Nhập 2 bản nháp");
+    await dialog.getByText("2 tệp đã xử lý · 0 tệp cần xem lại").waitFor();
+    await dialog.getByRole("listitem").filter({ hasText: "HR-055.pdf" }).getByRole("button").click();
+    await dialog.getByText(/Chờ trích xuất nội dung/).waitFor();
+    assert.equal(await button(dialog, "Duyệt bản nháp").count(), 0);
+    const download = page.waitForEvent("download");
+    await dialog.getByText("Tải tệp gốc").click();
+    const saved = await download;
+    assert.equal(saved.suggestedFilename(), "HR-055.pdf");
+    assert.deepEqual(await readFile(await saved.path()), pdf);
+    await capture(page, "pdf-pending");
   } catch (error) {
     if (page && process.env.POLICY_DEBUG) await page.screenshot({ path: process.env.POLICY_DEBUG });
     throw error;

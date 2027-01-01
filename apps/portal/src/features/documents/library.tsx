@@ -78,7 +78,7 @@ export function Library() {
           <div role="status" className="grid justify-items-center gap-3 border-t border-line px-5 py-14 text-center">
             <BookOpen className="text-[var(--accent)]" size={36} />
             <h2>{filtered || cursors.length > 1 ? "Không có kết quả" : "Chưa có chính sách"}</h2>
-            <p className="text-muted">{filtered || cursors.length > 1 ? "Thử đổi bộ lọc hoặc quay lại trang trước." : "Nhập tệp Markdown để tạo bản nháp đầu tiên."}</p>
+            <p className="text-muted">{filtered || cursors.length > 1 ? "Thử đổi bộ lọc hoặc quay lại trang trước." : "Nhập tệp PDF, DOCX hoặc Markdown để tạo bản nháp đầu tiên."}</p>
           </div> :
           <ul className="divide-y divide-line border-y border-line">
             {documents.data.items.map(row => <li key={row.id}>

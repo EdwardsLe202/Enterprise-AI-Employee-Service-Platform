@@ -16,7 +16,16 @@ describe("HR draft inputs", () => {
     });
   });
 
+  it.each([["%PDF-1.7", "Thuế.pdf"], ["PK\x03\x04", "Thuế.docx"]])("keeps original binary bytes for %s", async (signature, name) => {
+    const file = new File([signature], name);
+    const row = await readDraft(file);
+    expect(row.file).toBe(file);
+    expect(row.title).toBe("Thuế");
+    expect(row.markdown).toBe("");
+  });
+
   it.each([
+    new File(["%PDF-", new Uint8Array(10 * 1024 * 1024)], "large.pdf"),
     new File(["ok"], "policy.pdf"), new File([" "], "empty.md"),
     new File([new Uint8Array([255])], "broken.md"), new File(["a\0b"], "nul.md"),
     new File(["a".repeat(524289)], "large.md"), new File(["ok"], "../bad.md"),

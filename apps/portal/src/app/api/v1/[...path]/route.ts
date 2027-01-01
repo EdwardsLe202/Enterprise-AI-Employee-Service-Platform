@@ -11,6 +11,7 @@ const allowed = new Set([
   "GET /api/v1/hr/directory",
   "GET /api/v1/hr/documents",
   "POST /api/v1/hr/documents/import",
+  "POST /api/v1/hr/documents/uploads",
   "GET /api/v1/hr/employees",
   "POST /api/v1/hr/employees",
   "GET /api/v1/me",
@@ -21,6 +22,7 @@ const allowed = new Set([
 const uuid = "[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}";
 const scoped = [
   new RegExp(`^(GET|POST) /api/v1/hr/documents/${uuid}/versions$`),
+  new RegExp(`^GET /api/v1/(?:hr/)?document-versions/${uuid}/file$`),
   new RegExp(`^(GET|PATCH) /api/v1/hr/document-versions/${uuid}$`),
   new RegExp(`^POST /api/v1/hr/document-versions/${uuid}/(approve|revoke)$`),
   new RegExp(`^GET /api/v1/employees/${uuid}/onboarding$`),
@@ -45,15 +47,24 @@ async function proxy(request: NextRequest) {
 
   const output = new Headers({ "cache-control": "no-store" });
   try {
+    const upload = request.method === "POST" && pathname.startsWith("/api/v1/hr/documents/");
+    if (upload) {
+      const length = Number(request.headers.get("content-length"));
+      const maxBytes = pathname.endsWith("/uploads") ? 21 * 1024 * 1024
+        : pathname.endsWith("/import") ? 4 * 1024 * 1024 : 10 * 1024 * 1024 + 65536;
+      if (!Number.isSafeInteger(length) || length <= 0 || length > maxBytes) {
+        return Response.json({ error: { message: "Kiểm tra dung lượng hoặc chia thành nhiều lần nhập." } }, { status: 413 });
+      }
+    }
     const result = await fetch(new URL(pathname + search, process.env.API_INTERNAL_URL), {
       method: request.method,
       headers,
       body: ["POST", "PATCH"].includes(request.method) ? await request.arrayBuffer() : undefined,
       redirect: "error",
       cache: "no-store",
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(upload ? 90000 : 8000),
     });
-    for (const name of ["content-type", "set-cookie", "x-request-id"]) {
+    for (const name of ["content-type", "set-cookie", "x-request-id", "content-disposition", "x-content-type-options"]) {
       const value = result.headers.get(name);
       if (value) output.set(name, value);
     }

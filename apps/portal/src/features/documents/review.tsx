@@ -9,6 +9,7 @@ import { useDraft } from "./use-draft";
 import { DraftForm } from "./draft-form";
 import { Evidence } from "./evidence";
 import { audienceNames, eventDate, job, period } from "./format";
+import { fileInfo } from "./validation";
 import { Badge, Markdown, Panel, selectStyle, tabStyle } from "./shared";
 import type { Action, Office, Preview, Revision } from "./types";
 
@@ -91,7 +92,16 @@ function RecordView({ current, history, offices, open, mode, busy, show, submit 
           {["Nội dung", "Nguồn và FAQ", "Lịch sử"].map(name =>
             <button className={tabStyle} key={name} aria-pressed={tab === name} onClick={() => setTab(name)}>{name}</button>)}
         </div>
-        {tab === "Nội dung" && <Markdown text={current.markdown} />}
+        {tab === "Nội dung" && <>
+          <div className="grid gap-1 rounded-xl border border-line p-3">
+            <b className="break-all">{current.filename}</b>
+            <span className="text-muted">{fileInfo(current.filename, current.byte_count)}</span>
+            <a className="py-2 text-[var(--accent)] underline" href={"/api/v1/hr/document-versions/" + current.id + "/file"} download>Tải tệp gốc</a>
+          </div>
+          {current.extraction_status === "UPLOADED"
+            ? <p role="status">Đã tải lên · Chờ trích xuất nội dung. Chỉ có thể duyệt sau khi HR kiểm tra nội dung đã trích xuất.</p>
+            : <Markdown text={current.markdown ?? ""} />}
+        </>}
         {tab === "Nguồn và FAQ" && <Evidence row={current} />}
         {tab === "Lịch sử" && <ul className="divide-y divide-line">
           {history.map(row => <li key={row.id}>
@@ -111,7 +121,7 @@ function RecordView({ current, history, offices, open, mode, busy, show, submit 
           <Button variant="outline" disabled={busy} onClick={() => show("upload")}><Plus size={16} />Thêm phiên bản</Button>
           {current.status === "DRAFT" && <>
             <Button variant="outline" disabled={busy} onClick={() => show("edit")}>Sửa phạm vi</Button>
-            <Button disabled={busy} onClick={() => show("approve")}>Duyệt bản nháp</Button>
+            {current.extraction_status === "NOT_REQUIRED" && <Button disabled={busy} onClick={() => show("approve")}>Duyệt bản nháp</Button>}
           </>}
           {current.status === "APPROVED" &&
             <Button variant="outline" className="text-error" disabled={busy} onClick={() => show("revoke")}>Thu hồi</Button>}
