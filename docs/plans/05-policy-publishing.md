@@ -1,12 +1,12 @@
 # Plan 05 · Prepare the policy dataset and build the HR library
 
-[Phase 1 · Setup, sign-in and information lookup](README.md#foundation) · [Week 2](../specs/07-implementation-plan.md#week-2) · In progress
+[Phase 1 · Setup, sign-in and information lookup](README.md#foundation) · [Week 2](../specs/07-implementation-plan.md#week-2) · Implemented and verified locally
 
 **Deliverable** · A Vietnamese policy library for fictional Company A and an HR workspace for importing, previewing, approving, replacing and revoking revisions. Every FAQ answer must lead to a Company A clause and from there to the exact passage used to draft it.
 
 **Prerequisites** · [Build the HR onboarding screen](03-hr-onboarding.md)
 
-**Progress** · 05.1 collected 38 files. 05.2 built and verified [34 draft policies and 108 FAQs](../reports/policy-library.md) for local development. Three unresolved pairs remain outside the library. [05.3 backend checks](../reports/policy-publishing.md) passed. The HR workspace in 05.4 is next.
+**Progress** · 05.1 collected 38 files. 05.2 built and verified [34 draft policies and 108 FAQs](../reports/policy-library.md) for local development. Three unresolved pairs remain outside the library. [05.3 backend checks](../reports/policy-publishing.md) passed. [05.4 portal checks](../reports/policy-portal.md) passed with HR and invitee sessions. [05.5 storage and upload checks](../reports/seaweedfs-originals.md) passed on SeaweedFS. Plan 06 takes over extraction, review of derived text and indexing.
 
 **Environment** · 05.1 and 05.2 supply demo data only. Production tenants start with their own documents through 05.3 and 05.4. Startup, migrations and customer uploads must work without the collector, handbook downloads or sample library.
 
@@ -99,14 +99,40 @@ The draft contains this mapping. It has no HR approval or publication status.
 
 **Locations** · `apps/portal/src/app/(workspace)/hr/documents/` · `apps/portal/src/features/documents/`
 
-- [ ] Add a role-scoped Vietnamese page at `/hr/documents`. Search by title or code, paginate results and filter by office, audience and publication status.
-- [ ] Preview uploads safely, inspect clause sources and dependent FAQs, edit applicability, display import results and show revision history. Require confirmation for approval, replacement and revocation. On a stale edit, reload the current record before asking for confirmation again.
-- [ ] Follow the [frontend conventions](../specs/09-frontend-architecture.md). Keep UI in `.tsx` and separate API calls, TanStack Query hooks, types and validation into `.ts` files.
-- [ ] Test HR and invitee sessions, unauthorized direct URLs, concurrent edits and failed uploads. Save redacted screenshots, dataset counts, import results and limitations in `docs/reports/`.
+- [x] Add a role-scoped Vietnamese page at `/hr/documents`. Search by title or code, paginate results and filter by office, audience and publication status.
+- [x] Preview uploads safely, inspect clause sources and dependent FAQs, edit applicability, display import results and show revision history. Require confirmation for approval, replacement and revocation. On a stale edit, reload the current record before asking for confirmation again.
+- [x] Follow the [frontend conventions](../specs/09-frontend-architecture.md). Keep UI in `.tsx` and separate API calls, TanStack Query hooks, types and validation into `.ts` files.
+- [x] Test HR and invitee sessions, unauthorized direct URLs, concurrent edits and failed uploads. Save redacted screenshots, dataset counts, import results and limitations in `docs/reports/`.
+
+<a name="original-uploads"></a>
+
+## 05.5 · Store policy originals in SeaweedFS and support PDF, DOCX and Markdown
+
+**Goal** · HR can submit an original PDF (including a scan), Word document (`.docx`) or Markdown file at `/hr/documents` without converting it first. A successful upload creates a private draft. PDF and DOCX drafts wait for extraction and HR review in Plan 06 before approval.
+
+**Current implementation** · The [SeaweedFS implementation](../adr/0007-seaweedfs-originals.md) accepts UTF-8 Markdown up to 512 KiB and PDF or DOCX up to 10 MiB each. The [verification report](../reports/seaweedfs-originals.md) covers private access, durability, cleanup and migration from the [MinIO prototype](../reports/minio-originals.md). The native Google Cloud Storage adapter is deferred to the [cloud milestone](../specs/07-implementation-plan.md#week-23).
+
+### 1. Move local storage to SeaweedFS
+
+- [x] Introduce a storage interface under `services/api/app/infrastructure/storage/`. Isolate boto3 in the S3 adapter. Select it with `STORAGE_PROVIDER=s3`, `STORAGE_BUCKET` and `S3_*` settings. Keep revision, authorization and publication logic in `services/api/app/modules/documents/`.
+- [x] Configure SeaweedFS in `compose.yaml` with a dedicated persistent volume, an internal S3 endpoint, a private `policy-originals` bucket and restricted API credentials. Update bootstrap, maintenance, CI, smoke checks and local setup instructions together.
+- [x] Inventory existing originals. Preserve inline PostgreSQL reads. Copy any referenced MinIO objects under their existing keys and verify each size and SHA-256 before switching. Keep the previous volume available for rollback. Test migration on a populated disposable stack even if the developer database is empty.
+- [x] Verify create-only writes, retry after failure, access denial, corruption detection and orphan cleanup on SeaweedFS. Repeat the HR and employee checks and record the results separately from the MinIO report.
+
+### 2. Extend the HR upload workflow
+
+- [x] Extend the Vietnamese upload form and API for new policies, new revisions and mixed batches. Send binary files as multipart data. Keep the existing Markdown import contract, including evidence, FAQs and per-row retries. Show the original filename, type, size and result for each file.
+- [x] Define per-format and batch limits in the portal, proxy and API. Enforce them on the server. Verify file contents against the declared type and extension, bound DOCX decompression and scan uploads before release. Reject malformed, encrypted or unsafe files with actionable errors. Keep unverified files inaccessible.
+- [x] Implement the Markdown baseline with server-generated object keys, SHA-256, verified writes, idempotent retries and a maintenance command for abandoned objects. Keep file metadata and revision history in PostgreSQL.
+- [x] Authorize every original download through the API using the current revision and access rules. Provide HR with a safe way to inspect the original. Keep buckets private and avoid exposing permanent object URLs. Preserve immediate loss of reader access after replacement or revocation.
+- [x] Track extraction separately from publication (`DRAFT`, `APPROVED`, `REVOKED`) and existing index or removal jobs. Show PDF and DOCX uploads as `UPLOADED` and awaiting extraction. Keep Markdown review and publication available while the worker is offline.
+- [x] Update the English API contracts, OpenAPI examples, Swagger UI checks and local setup instructions. Test with synthetic Vietnamese text PDFs, scanned PDFs, DOCX tables and Markdown. Record results and limits in `docs/reports/`.
 
 ## Handoff to Plan 06
 
-Plan 05 traces draft clauses to external evidence and prepares the section schema and pending jobs. Employee citations open the approved Company A revision. Private research copies and reviewer notes stay outside the employee index. [Plan 06](06-policy-indexing.md) runs the worker, parses approved files into citable sections, preserves source locations, chunks text, computes BGE-M3 embeddings and writes to Qdrant. HR must be able to publish and revoke guides while the worker is offline.
+05.5 supplies the verified original through the storage interface, together with its revision, media type and digest. [Plan 06](06-policy-indexing.md) handles extraction, OCR for scans and normalization to Markdown. Preserve PDF page numbers and DOCX heading or paragraph locations. HR reviews the extracted content against the original before approving a PDF or DOCX draft. Failed extraction must allow retry without creating another revision.
+
+Only approved revisions proceed to citable sections, chunking, BGE-M3 embeddings and Qdrant. Recheck approval before indexing. Private drafts, research copies and reviewer notes stay outside the employee index. Revocation must work while the worker is offline.
 
 ## Acceptance criteria
 
@@ -117,6 +143,10 @@ Plan 05 traces draft clauses to external evidence and prepares the section schem
 - [x] Give pickup guide `IT-001` two revisions. Revision 1 is employee-only through December 31, 2026. Revision 2 allows Hanoi invitees and employees from January 1, 2027. Verify both sides of the boundary. An, a Hanoi invitee, can see only the approved second revision in the applicable period.
 - [x] Verify that another office or company cannot read restricted titles, previews or files, even with the same document code. Seed one section reference for the pickup guide so the access test can run without a parser. Open its citation as An, revoke revision 2 with indexing pending and confirm the same link now returns `404`.
 - [x] Confirm that failed publication rolls back both the status change and its job. A successful retry records one change and one job. A stale HR edit cannot overwrite a newer decision.
+- [x] On SeaweedFS, import the 34 reviewed Markdown files with 108 FAQs and the 500 synthetic originals in separate environments. Import each dataset twice, recreate the storage container and verify all digests and counts. Confirm legacy reads, private access and rollback using a populated migration fixture.
+- [x] Upload a text PDF, scanned PDF, DOCX and Markdown file in one batch. Reopen each original after a storage restart and compare its digest with the input. Verify existing Markdown revisions and FAQ links still work.
+- [x] Reject mismatched, corrupted and oversized files independently. Simulate a storage outage and a database rollback. Verify cleanup and retry without duplicate objects, revisions or jobs.
+- [x] Verify PDF and DOCX drafts cannot be approved or indexed before extraction and review. Deny unauthorized original downloads across tenants and offices. Confirm revoked links stop working even with the worker offline.
 
 **References** · [Q&A and documents](../specs/06-api-specification.md#questions) · [Database design](../specs/05-database-design.md) · [Frontend](../specs/09-frontend-architecture.md) · [Backend](../specs/10-backend-architecture.md)
 

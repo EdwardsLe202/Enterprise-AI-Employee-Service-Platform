@@ -34,15 +34,17 @@ printing it. Replacing this key invalidates all existing invitations and session
 grep -q '^AUTH_SECRET=' .env || printf '\nAUTH_SECRET=%s\n' "$(openssl rand -hex 32)" >> .env
 ```
 
-Set `MINIO_ROOT_PASSWORD` and `MINIO_SECRET_KEY` in `.env` using two more independent
-values from `openssl rand -hex 32`. Add these keys when upgrading an earlier checkout.
-Keep them private and reuse them with the same volume. The API receives the restricted
-key. Only the storage server, bootstrap and explicit maintenance tasks use the root password.
+Set `S3_ADMIN_SECRET` and `S3_SECRET_KEY` separately with `openssl rand -hex 32`.
+Keep both private. Compose connects the API to `http://seaweedfs:8333` using the
+restricted account. Only bootstrap, maintenance and SeaweedFS receive the admin secret.
+If you already have MinIO originals, follow the [migration procedure](docs/adr/0007-seaweedfs-originals.md#transition)
+before starting the new API. Keep the old volume and credentials for rollback.
 
-Start the services and run the smoke test. The first build compiles the pinned
-MinIO server and command-line client from source using Go in Docker. The one-time
-`migrate` and `minio-init` services prepare PostgreSQL and the private bucket before
-the API starts. `Exited (0)` means they succeeded.
+The one-time `migrate` and `storage-init` services prepare PostgreSQL and the private
+bucket before the API starts. `Exited (0)` means they succeeded. Allow time for
+ClamAV to load its bundled signatures. Local development and CI use the amd64
+image, so ARM hosts need Docker's amd64 emulation. Refresh that image regularly
+with `docker compose pull clamav` and recreate the service to refresh offline signatures.
 
 ```sh
 docker compose config --quiet
@@ -113,10 +115,16 @@ active invitations. With the Chromium setup above, `make test-hr` exercises the
 ### Policy originals
 
 Select **Chính sách** in the HR workspace to [manage policies](http://localhost:3000/hr/documents).
-New Markdown uploads and imports store original bytes in the private MinIO bucket
-`policy-originals` on the `policydata` volume. The API checks permissions on reads.
-There is no public bucket or host port. PostgreSQL retains revision metadata and
-existing inline originals. PDF and DOCX uploads are still planned.
+Upload a PDF (including a scan), DOCX or UTF-8 Markdown file. Choose an office,
+an audience and a start date. Save the draft and use **Tải tệp gốc** to download
+the verified original. Markdown can be published. PDF and DOCX remain drafts
+until extraction and review in Plan 06.
+
+SeaweedFS stores the original bytes in the private bucket `policy-originals`
+on the `seaweeddata` volume. The API checks permissions on every read.
+Storage and scanning have no published host ports. PostgreSQL retains revision
+metadata, SHA-256 digests and legacy inline originals. Back up PostgreSQL and
+the object volume together.
 
 To verify the bucket against the current database, run the read-only check below
 with the local stack running. It also counts unreferenced objects older than 24 hours.
@@ -125,10 +133,10 @@ with the local stack running. It also counts unreferenced objects older than 24 
 docker compose run --rm --no-deps --build check-originals
 ```
 
-Review the [storage and recovery decision](docs/adr/0006-minio-originals.md) before
+Review the [storage and recovery decision](docs/adr/0007-seaweedfs-originals.md) before
 maintenance. The optional `--delete-orphans` flag after the service name removes
 eligible unreferenced files. Use it only with matched backups and uploads paused.
-See the [verification report](docs/reports/minio-originals.md) for coverage and limits.
+See the [verification report](docs/reports/seaweedfs-originals.md) for coverage and limits.
 
 ### Preview the manager workspace
 
@@ -146,14 +154,14 @@ usual stack persists across seeds and changes the initial conditions for `make t
 
 ```sh
 make check
-docker compose logs --tail=50 api portal db mailpit minio
+docker compose logs --tail=50 api portal db mailpit seaweedfs clamav
 make down
 docker compose up --wait
 make smoke
 ```
 
 `make check` builds images using both lockfiles, checks TypeScript types, builds Next.js
-and runs Ruff and pytest. The integration suite uses a disposable PostgreSQL and MinIO project
+and runs Ruff and pytest. The integration suite uses a disposable PostgreSQL, SeaweedFS and ClamAV project
 and removes its test volumes after the run. `make down` preserves both local data volumes. After code changes,
 run `make up` to rebuild images. Removing the Mailpit container resets the test mailbox.
 

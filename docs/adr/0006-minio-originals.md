@@ -2,7 +2,7 @@
 
 **Adopted January 1, 2027 for local development** · [Plan 05.5](../plans/05-policy-publishing.md#original-uploads) · [Database design](../specs/05-database-design.md) · [Previous storage decision](0005-policy-originals.md)
 
-[ADR 0007](0007-seaweedfs-originals.md) selects SeaweedFS as the next local provider. This record describes the running MinIO prototype until that transition is verified.
+Superseded by [ADR 0007](0007-seaweedfs-originals.md). Keep this record for migration and rollback.
 
 ## Context
 
