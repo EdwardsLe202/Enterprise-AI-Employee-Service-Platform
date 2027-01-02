@@ -72,6 +72,16 @@ apps/portal/src/
 ├── components/                  # ui/, shared/, layouts/ and navigation/
 ├── features/
 │   ├── auth/                    # Session checks, invitation flow and context
+│   ├── documents/
+│   │   ├── library.tsx          # HR search, filters and cursor navigation
+│   │   ├── import-panel.tsx     # File selection, results and failed rows
+│   │   ├── draft-form.tsx       # Shared applicability and file previews
+│   │   ├── review.tsx           # History, revision uploads and decisions
+│   │   ├── evidence.tsx         # Clause sources and dependent FAQs
+│   │   ├── queries.ts           # TanStack Query reads, writes and refresh
+│   │   ├── api.ts               # Same-origin document requests
+│   │   ├── use-draft.ts         # React Hook Form and file selection
+│   │   └── validation.ts        # UTF-8, evidence and form schemas
 │   └── onboarding/
 │       ├── dashboard/           # Date-specific schedules and shared tasks
 │       ├── labels.ts            # Shared onboarding labels
@@ -130,7 +140,7 @@ Route groups `(auth)` and `(workspace)` allow different layouts. Add future work
 | IT Helpdesk | Inventory, handovers, IT tickets and installation. | Installation requires valid approval. |
 | Security | Review queue and remediation verification. | Cannot report installation on IT's behalf. |
 
-**Current behavior.** The table describes destinations planned across milestones. UI-05 uses `GET /me` capabilities to filter a fixed list of implemented links. Schedule and Help require `view_own_schedule`. The Tasks section also requires `view_own_tasks`. [HR onboarding](../reports/hr-onboarding.md) requires `manage_onboarding`. Changes to `hr_offices` invalidate open HR forms. [My team](../reports/manager-tasks.md) requires `view_reports`. The visible board rechecks direct reports every five seconds and when opening a record. The list and details use the same response so a lost assignment removes both together. See [ADR 0004](../adr/0004-manager-access.md). Missing permissions hide the workspace. Add each new destination with both an allowed case and a denied case. The API must reauthorize every object read and write.
+**Current behavior.** The table describes destinations planned across milestones. UI-05 uses `GET /me` capabilities to filter a fixed list of implemented links. Schedule and Help require `view_own_schedule`. The Tasks section also requires `view_own_tasks`. [HR onboarding](../reports/hr-onboarding.md) requires `manage_onboarding`. [HR policy management](../reports/policy-portal.md) at `/hr/documents` requires `manage_documents`. Uploads and previews stay in the active workspace. A rejected version triggers a fresh preview and history before another decision. Changes to `hr_offices` invalidate open HR forms. [My team](../reports/manager-tasks.md) requires `view_reports`. The visible board rechecks direct reports every five seconds and when opening a record. The list and details use the same response so a lost assignment removes both together. See [ADR 0004](../adr/0004-manager-access.md). Missing permissions hide the workspace. Add each new destination with both an allowed case and a denied case. The API must reauthorize every object read and write.
 
 The workspace clears private content before checking a changed session. Other tabs receive a signal on sign-in and sign-out. A visible tab checks for server-side revocation every 30 seconds. See the [session and menu matrix](../reports/ui-05-role-based-navigation.md) for live and simulated coverage.
 

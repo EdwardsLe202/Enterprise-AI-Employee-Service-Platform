@@ -1,0 +1,9 @@
+record-deadline|ONB-901/1/C1|ONB-901/1/C2|hold|One passage says days and another says business days. HR must specify the calendar before using a deadline.
+fund-access|BEN-901/1/C1|BEN-901/1/C2|hold|Universal access conflicts with full-time, performance and leave restrictions. No eligibility decision for Company A.
+study-hours|LRN-903/1/C2|LRN-903/1/C3|hold|A weekly recommendation and a monthly team allocation use different units and exceptions. Their interaction for Security staff is undecided.
+vacation-notice|HR-901/1/C1|HR-901/1/C3|distinct|Ordinary planned vacation has a recommended lead time. Welcoming a child is a separate leave type without a fixed notice period.
+budget-owner|FIN-901/1/C1|FIN-902/1/C1|distinct|The category owner reviews the expense. The manager exception concerns only lateness and does not replace ordinary approval.
+standard|SEC-902/1/C2|SEC-902/1/C3|distinct|Emergency changes retain approvals after deployment. The standard change sequence applies to low-risk routine work.
+group|BEN-901/1/C6|BEN-902/1/C6|distinct|Combining individual applications for the same opportunity does not authorize training purchased for an entire team.
+context|ONB-903/1/C2|ONB-903/1/C3|distinct|Reading the remote guide complements direct discussions with the team.
+pre-read|COM-901/1/C2|COM-904/1/C4|distinct|Sending pre-reads for decision meetings does not transfer ownership of a one-on-one agenda to the manager.

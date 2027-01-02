@@ -11,6 +11,7 @@ export const destinations = [
   { label: "Trợ giúp", href: "/dashboard#support", requires: ["view_own_schedule"] },
   { label: "Nhóm của tôi", href: "/manager", requires: ["view_reports"] },
   { label: "Tiếp nhận", href: "/hr", requires: ["manage_onboarding"] },
+  { label: "Chính sách", href: "/hr/documents", requires: ["manage_documents"] },
 ] as const satisfies readonly Destination[];
 
 export function available<T extends Destination>(entries: readonly T[], capabilities: unknown): T[] {

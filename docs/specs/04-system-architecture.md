@@ -24,6 +24,8 @@ flowchart TD
     P --> L["LLM paraphrases verified passages"]
     B --> D[("PostgreSQL and business events")]
     I["Document indexing worker"] -->|Fetch work and verify revision| D
+    A -->|Store and verify originals| F[("Private object storage · SeaweedFS locally")]
+    I -->|Read revision bytes| F
     I -->|Write validated index entries| Q
     B -.-> O["OR-Tools proposes schedules"]
     R -.-> G["LangGraph and MCP gateway"]
@@ -36,11 +38,13 @@ flowchart TD
 
 **Reading the diagram.** Arrows represent service calls or data transfers. Answers return through FastAPI, which rechecks permissions, validates sources and inserts original values for each intent. Compare rule-based and LangGraph orchestration on the same questions. Use one approach per turn.
 
+**Policy storage status.** The API validates each new original, streams it to ClamAV and verifies the stored bytes before committing. [ADR 0007](../adr/0007-seaweedfs-originals.md) uses SeaweedFS for local development and CI. Google Cloud Storage is planned for the GCP milestone.
+
 ## 2. Components by milestone
 
 | Milestone | Running components | Checks before proceeding |
 |---|---|---|
-| 1 · Lookup | Docker Compose runs Next.js, FastAPI, PostgreSQL, a test mailbox, local file storage, indexing worker, Qdrant, BGE-M3 encoder and llama.cpp. Split intents with rules. | Change An's appointment and ask again. Try another person's schedule and a revoked source. Verify drafts create no tickets. |
+| 1 · Lookup | Docker Compose runs Next.js, FastAPI, PostgreSQL, a test mailbox, [SeaweedFS](../adr/0007-seaweedfs-originals.md), indexing worker, Qdrant, BGE-M3 encoder and llama.cpp. Split intents with rules. | Change An's appointment and ask again. Try another person's schedule and a revoked source. Verify drafts create no tickets. |
 | 2 · MVP | Enable scheduling, inventory, ticket and approval modules in FastAPI. Save changes and events atomically. Run pytest and capture redacted conversation traces in Langfuse. | Start with fixtures. Test contention for the last slot, repeated cancellation and revocation during installation. Ticket submission survives a full analytics outage. |
 | 3 · Experiments | Enable event processing, batch jobs, training, agents, optimization and test deployments independently. Evaluate [question classification](02-prd.md#intent-classification) separately if data permits. | Compare with baselines. Record settings, cost, errors and decisions to retain or replace components under the [scoring rubric](02-prd.md#scoring). |
 
@@ -49,7 +53,7 @@ flowchart TD
 | Question | Authoritative source | Missing data or revoked permission |
 |---|---|---|
 | “Who will meet me tomorrow and when?” | The profile service reads the current schedule and reporting relationship from PostgreSQL. | Report that verification failed. Never reuse a time from earlier chat. |
-| “How do I pick up my device?” | File storage holds originals. PostgreSQL holds scope, revisions and effective dates. Qdrant finds relevant sections. | Exclude invalid sources and suggest HR if conflicts persist. |
+| “How do I pick up my device?” | Private object storage holds new originals. PostgreSQL holds earlier inline Markdown, scope, revisions and effective dates. Qdrant finds relevant sections. | Exclude invalid sources and suggest HR if conflicts persist. |
 | “Is my pickup booked?” | The booking service checks stored codes. OR-Tools only [suggests pickup times](02-prd.md#batch-scheduling). | Show a proposal until a code exists. Never claim a confirmed booking. |
 | “Is DBeaver installed?” | The ticket service reads Helpdesk's recorded result for that device independently of Security's decision. | After approval show “Approved, awaiting installation”. After denied reapproval on an installed device show “Remediation required” until resolved. |
 | “How soon will IT reply?” | The prediction service uses data from immediately before creation. | Show only status for missing queue depth, lag over 60 seconds or invalid predictions. |

@@ -36,6 +36,20 @@ from urllib.request import urlopen
 from app.core.config import load_settings
 
 settings = load_settings()
+import socket
+from urllib.error import HTTPError
+
+try:
+    urlopen(settings.s3_endpoint + "/" + settings.storage_bucket + "/", timeout=3)
+except HTTPError as error:
+    if error.code != 403:
+        raise
+else:
+    raise SystemExit("Public bucket listing should be denied")
+with socket.create_connection(("clamav", 3310), timeout=3) as scanner:
+    scanner.sendall(b"zPING\x00")
+    assert scanner.recv(16).strip(b"\x00") == b"PONG"
+print("SeaweedFS rejects anonymous listing and ClamAV responds")
 if (settings.smtp_host, settings.smtp_port) != ("mailpit", 1025):
     raise SystemExit("Smoke mail requires the internal Mailpit service")
 

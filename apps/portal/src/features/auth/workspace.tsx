@@ -32,7 +32,7 @@ export function Workspace({ children }: { children: ReactNode }) {
   }
 
   const links = available(destinations, state.capabilities);
-  const hr = pathname === "/hr" && links.some(link => link.href === "/hr");
+  const hr = (pathname === "/hr" || pathname === "/hr/documents") && links.some(link => link.href === pathname);
   return (
     <Session.Provider value={state}>
       <div hidden={paused} className={hr ? shell.workspace : undefined}>

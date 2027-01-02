@@ -1,0 +1,148 @@
+@COM-901|1|Họp riêng giữa nhân viên và quản lý|Keep the weekly cadence and employee ownership. Omit tools and calendar brands.
+C1|C15:3|weekly-meeting|Mỗi tuần, nhân viên có một buổi trao đổi riêng với quản lý trực tiếp, kéo dài ít nhất 30 phút.|Buổi họp riêng với quản lý kéo dài bao lâu và diễn ra bao lâu một lần?
+C2|C15:3|pre-read|Nhân viên quyết định nội dung buổi trao đổi riêng với quản lý. Buổi này không dùng để đánh giá hiệu suất hay kiểm tra tiến độ.|Ai quyết định nội dung buổi họp riêng?
+C3|C15:9|reschedule|Hai bên nên giữ một khung giờ cố định hằng tuần nhưng có thể đổi lịch khi trùng sự kiện hoặc khi nhân viên cần thêm thời gian.|Tôi có thể đổi lịch họp riêng nếu bị trùng giờ không?
+C4|C15:25|intervene|Khi nhân viên chia sẻ khó khăn với đồng nghiệp trong buổi họp riêng, quản lý cần hỏi ý kiến nhân viên trước khi can thiệp.|Quản lý nên làm gì trước khi can thiệp vào bất đồng giữa hai đồng nghiệp?
+C5|C15:27|follow-up|Sau khi can thiệp, quản lý cần trao đổi lại với nhân viên về cách giải quyết và kết quả.|Quản lý cần làm gì sau khi đã hỗ trợ giải quyết bất đồng?
+@HR-901|1|Thông báo khi nghỉ làm|Map the reporting founder to the direct manager. Exclude pay, accrual and statutory entitlements.
+C1|C07:3|vacation-notice|Khi dự định nghỉ phép, nhân viên nên lên lịch, thông báo cho nhóm và cập nhật lịch làm việc chung trước ít nhất một tuần.|Tôi nên báo nghỉ phép trước bao lâu và báo ở đâu?
+C2|C07:7|leave-report|Nhân viên nên báo ngày nghỉ phép và nghỉ ốm cho quản lý trực tiếp để quản lý ghi nhận trên hệ thống tính lương.|Tôi báo ngày nghỉ ốm cho ai?
+C3|C03:5|vacation-notice|Khi nghỉ để đón con mới sinh hoặc con nuôi, nhân viên nên báo cho nhóm sớm nhất có thể. Trường hợp này không có thời hạn báo trước cố định.|Khi nghỉ để đón con, tôi nên báo cho nhóm trước bao lâu?
+@HR-902|1|Thiết lập và theo dõi mục tiêu theo quý|Keep scoring guidance separate from performance reviews. The employee retains the meeting agenda.
+C1|C14:33|cycle|Nhân viên lập mục tiêu và kết quả then chốt (OKR) trong tuần đầu quý và đánh giá trong tuần cuối quý.|Khi nào tôi lập và đánh giá OKR?
+C2|C14:35|size|Mỗi quý, nhân viên nên đặt từ 3 đến 5 mục tiêu. Mỗi mục tiêu nên có tối đa 4 kết quả then chốt.|Mỗi quý tôi nên đặt bao nhiêu mục tiêu và kết quả then chốt?
+C3|C14:37|development-goal|Mỗi quý, nhân viên nên dành một mục tiêu cho việc học tập hoặc cải thiện kỹ năng.|Tôi có nên đưa việc học tập vào mục tiêu quý không?
+C4|C14:21|scale|Mỗi kết quả then chốt phải đo được trên thang điểm từ 0 đến 10.|Kết quả then chốt dùng thang điểm nào?
+C5|C14:57|scoring|Nhân viên nên ghi cách tính điểm ngay trong từng kết quả then chốt để những người đánh giá độc lập có thể cho cùng kết quả.|Tôi nên ghi cách tính điểm OKR ở đâu?
+C6|C14:59|performance|Không dùng điểm OKR để đánh giá hiệu suất của nhân viên.|Điểm OKR có được dùng để đánh giá hiệu suất cá nhân không?
+@BEN-901|1|Phạm vi hỗ trợ học tập cá nhân|Retain compatible restrictions. Withhold eligibility, monetary limits and tax rules until reviewed.
+C1|C00:7|fund-access|Mọi nhân viên đều có ngân sách học tập cho kỹ năng hữu ích trong công việc. Khóa học không nhất thiết phải gắn trực tiếp với vị trí hiện tại.|Mọi nhân viên đều có ngân sách học tập riêng phải không?
+C2|G35:26|fund-access|Người đề nghị dùng quỹ phát triển phải là nhân viên toàn thời gian, đáp ứng kỳ vọng công việc và không trong thời gian nghỉ.|Ai đủ điều kiện dùng quỹ phát triển?
+C3|C00:7,G35:218-220|carryover|Phần ngân sách học tập cá nhân chưa sử dụng trong năm không được chuyển sang năm sau.|Ngân sách học tập còn dư có chuyển sang năm mới không?
+C4|G35:222-224|share|Ngân sách học tập được cấp riêng cho từng người. Nhân viên không được chuyển phần dư cho đồng nghiệp.|Tôi có thể tặng phần ngân sách học tập còn dư cho đồng nghiệp không?
+C5|G35:192|mandatory|Quỹ học tập cá nhân dành cho hoạt động phát triển nghề nghiệp do nhân viên lựa chọn. Đào tạo bắt buộc hoặc theo chỉ định của công ty nên dùng ngân sách phù hợp của bộ phận.|Khóa học bắt buộc của công ty nên dùng nguồn kinh phí nào?
+C6|G35:210-212|group|Không dùng quỹ phát triển cá nhân để đào tạo cả nhóm. Nhóm cần dự trù kinh phí riêng cho hoạt động này.|Có thể gộp quỹ phát triển cá nhân để tổ chức lớp cho cả nhóm không?
+@BEN-902|1|Đề nghị và quyết toán chi phí học tập|Use generic request and expense systems. These steps do not determine eligibility or guarantee payment.
+C1|G35:43|manager|Mọi đề nghị hỗ trợ học tập cá nhân đều cần quản lý phê duyệt. Nhân viên nên trao đổi trước với quản lý về kế hoạch phát triển.|Tôi cần trao đổi với ai trước khi đề nghị hỗ trợ học tập?
+C2|G35:49|lead-time|Nếu có thể, nhân viên nên gửi đề nghị hỗ trợ ít nhất 30 ngày trước khi hoạt động học tập bắt đầu.|Nên gửi đề nghị hỗ trợ học tập trước bao lâu?
+C3|G35:74|payment|Sau khi nhận đủ các phê duyệt cần thiết, nhân viên mới tiến hành thanh toán và tham gia hoạt động học tập.|Khi nào tôi có thể thanh toán khóa học đã xin hỗ trợ?
+C4|G35:92|travel|Khi dự hội nghị hoặc hội thảo, nhân viên phải kê riêng chi phí đi lại, lưu trú và ăn uống theo quy định công tác phí, tách khỏi khoản đề nghị hoàn phí học tập.|Có kê chung chi phí khách sạn với phí dự hội thảo không?
+C5|G35:132-136|certificate|Để đề nghị hoàn phí khóa học, chứng chỉ hoặc chương trình phát triển chuyên môn, nhân viên cần nộp bảng điểm cuối khóa hoặc giấy chứng nhận hoàn thành đạt yêu cầu.|Cần giấy tờ gì để chứng minh đã hoàn thành khóa học chuyên môn?
+C6|G35:188|group|Nếu nhiều người cùng đăng ký một hoạt động học tập, có thể nộp đề nghị chung khi phù hợp. Từng người vẫn phải tự thanh toán và đề nghị hoàn phần chi phí của mình.|Khi đăng ký học theo nhóm, ai thanh toán và đề nghị hoàn tiền?
+@LRN-901|1|Trao đổi với người cố vấn chuyên môn|Keep advice on mentoring without promising access to external providers.
+C1|C00:13|mentor-goal|Nhân viên và quản lý trao đổi về mục tiêu cố vấn trong buổi họp riêng để xác định người cố vấn phù hợp trong ngành hoặc mạng lưới nghề nghiệp.|Tôi nên trao đổi mục tiêu tìm người cố vấn trong dịp nào?
+C2|C00:13|mentor-time|Công ty khuyến khích nhân viên gặp người cố vấn trong giờ làm việc thông thường.|Tôi có thể gặp người cố vấn trong giờ làm việc không?
+@OPS-901|1|Ứng xử tại sự kiện văn phòng|Keep conduct expectations. Omit disciplinary outcomes and any assumption about local licensing.
+C1|C09:5|events|Mặc định, sự kiện ở văn phòng không có đồ uống có cồn, trừ khi ban tổ chức đã trao đổi về việc này trước đó.|Sự kiện tại văn phòng có mặc định phục vụ đồ uống có cồn không?
+C2|C09:5|conduct|Mỗi nhân viên chịu trách nhiệm bảo đảm việc mình sử dụng đồ uống có cồn không khiến người khác khó chịu hoặc cảm thấy mất an toàn.|Khi dùng đồ uống có cồn tại sự kiện, tôi có trách nhiệm gì với đồng nghiệp?
+@IT-901|1|Sử dụng thư điện tử công ty|Exclude site-specific surveillance and inspection rights.
+C1|C10:19|personal|Thư điện tử công ty dành cho công việc. Nếu gửi thư cá nhân, nhân viên phải cân nhắc số lượng, nội dung và bảo đảm việc này không ảnh hưởng đến nhiệm vụ hoặc hiệu suất.|Khi gửi thư cá nhân qua tài khoản công ty, tôi cần lưu ý gì?
+C2|C10:23|conduct-email|Quy tắc ứng xử cũng áp dụng cho thư điện tử. Nhân viên không được gửi thư quấy rối hoặc phân biệt đối xử.|Quy tắc ứng xử có áp dụng cho email không?
+C3|C10:27|tone|Khi dùng email hoặc tài khoản mạng xã hội của công ty, nhân viên cần giữ giọng điệu chuyên nghiệp và nội dung phù hợp.|Tôi cần dùng giọng điệu nào khi gửi thư từ địa chỉ công ty?
+@SEC-901|1|Bảo vệ tài khoản và tệp đính kèm|Map the publisher's founders to the security contact for incident escalation.
+C1|C10:31|unknown|Nhân viên không nên mở tệp đính kèm của người hoặc tổ chức lạ, đặc biệt khi thư được chuyển tiếp nhiều lần hoặc có tiêu đề bất thường.|Tôi nên xử lý thế nào khi nhận tệp từ địa chỉ lạ?
+C2|C10:31|known|Ngay cả khi biết người gửi, nhân viên không được mở tệp đính kèm có tên lạ hoặc không được đề cập trong nội dung thư.|Tôi có nên mở tệp lạ do đồng nghiệp gửi nhưng không nhắc tới trong thư không?
+C3|C10:33|incident|Nếu nghi máy tính đã nhiễm mã độc hoặc có mối đe dọa khác đối với hệ thống, nhân viên phải báo ngay cho bộ phận An toàn thông tin.|Tôi phải báo cho ai nếu nghi máy tính bị nhiễm mã độc?
+C4|C10:35|password|Nhân viên không được chia sẻ mật khẩu email công ty với bất kỳ ai, kể cả đồng nghiệp và người thân.|Tôi có thể đưa mật khẩu email cho đồng nghiệp làm thay khi nghỉ phép không?
+@GOV-901|1|Cơ hội bình đẳng khi tuyển dụng và làm việc|State the general principle and accommodation condition. Omit jurisdiction-specific statutory lists.
+C1|C11:3|inclusion|Công ty đối xử bình đẳng với nhân viên và ứng viên đủ điều kiện, không phân biệt đối xử vì các đặc điểm cá nhân như giới tính, tuổi, tôn giáo hoặc tình trạng khuyết tật.|Nguyên tắc bình đẳng có áp dụng cho cả ứng viên không?
+C2|C11:3|adjustment|Khi cần, công ty thực hiện điều chỉnh hợp lý cho nhân viên hoặc ứng viên khuyết tật nếu họ đáp ứng các điều kiện khác để thực hiện an toàn mọi nhiệm vụ thiết yếu của vị trí.|Trong trường hợp nào công ty thực hiện điều chỉnh cho người khuyết tật?
+@COM-902|1|Cập nhật công việc trong nhóm|Replace the named messaging service with a team channel. Exclude third-party quotations.
+C1|C13:11-14|updates|Mỗi thứ Sáu, từng thành viên đăng lên kênh cập nhật của nhóm những việc đã hoàn thành trong tuần và dự định cho tuần tới.|Bản cập nhật cuối tuần gồm những gì và gửi khi nào?
+C2|C13:32|calendar|Khi làm việc từ xa hoặc tại nhà, nhân viên nên tạo sự kiện trên lịch làm việc để ghi rõ nơi làm việc trong toàn bộ thời gian ngoài văn phòng.|Khi làm từ xa, tôi nên cập nhật gì trên lịch làm việc?
+@FIN-901|1|Trách nhiệm quản lý ngân sách|Retain category ownership. Exclude historical founder and headcount arrangements.
+C1|C17:15|budget-owner|Mỗi nhóm chi phí có một người phụ trách. Các khoản chi thuộc nhóm đó nên được người phụ trách phê duyệt.|Khoản chi thuộc một nhóm ngân sách nên được ai phê duyệt?
+C2|C17:15|budget-report|Người phụ trách từng nhóm chi phí có trách nhiệm báo cáo các khoản chi vào cuối quý.|Khi nào người phụ trách ngân sách phải báo cáo chi tiêu?
+C3|C17:17|budget-access|Ngân sách được công khai trong nội bộ để nhân viên biết nguồn lực của công ty được phân bổ vào đâu.|Nhân viên có thể xem ngân sách nội bộ không?
+@OPS-902|1|Chuẩn bị họp với người tham gia từ xa|Keep the voice-only exception. Exclude Pacific Time scheduling rules.
+C1|C18:9|punctuality|Người chủ trì chịu trách nhiệm bắt đầu cuộc họp đúng giờ. Người tham dự có trách nhiệm có mặt đúng giờ.|Ai chịu trách nhiệm bảo đảm cuộc họp bắt đầu đúng giờ?
+C2|C18:17-21|video|Khi mời người làm từ xa, người chủ trì phải gửi liên kết họp video trước giờ bắt đầu, trừ khi đã quyết định ngay lúc tạo lịch rằng cuộc gọi thoại là đủ.|Khi nào người chủ trì cần gửi liên kết họp video?
+C3|C18:19|connection|Khi dự họp video từ xa, nhân viên nên kết nối trước giờ họp và phải chuẩn bị nơi yên tĩnh, mạng đủ nhanh. Không tham gia qua điện thoại hoặc từ nơi công cộng.|Tôi cần chuẩn bị gì khi dự họp video từ xa?
+@ENG-901|1|Tuần thử nghiệm dự án mới|Keep the project constraints. Exclude event catering and locations.
+C1|C19:3|hack-week|Tuần thứ sáu của mỗi quý là tuần thử nghiệm. Nhân viên tạm dừng dự án thường lệ để làm dự án nhỏ liên quan đến công ty và có thể hoàn thành trong tuần.|Tuần thử nghiệm diễn ra khi nào và dành cho loại dự án nào?
+C2|C19:3|hack-team|Mọi nhân viên đều có thể đề xuất và chọn dự án thử nghiệm. Có thể làm một mình hoặc lập nhóm tối đa 4 người. Công ty khuyến khích phối hợp giữa các bộ phận.|Dự án trong tuần thử nghiệm có bắt buộc phải làm theo nhóm không?
+C3|C19:9|hack-demo|Cuối ngày thứ Sáu của tuần thử nghiệm, từng nhóm trình bày dự án với toàn công ty.|Khi nào các nhóm trình bày kết quả thử nghiệm?
+@HR-903|1|Tiếp nhận hồ sơ ứng tuyển|Replace the publisher website and chat service with company channels. Exclude referral payments and historical founder assignments.
+C1|C05:5|openings|Nhóm tuyển dụng nên đăng vị trí đang tuyển trên trang tuyển dụng của công ty và kênh tuyển dụng nội bộ.|Tôi có thể tìm vị trí đang tuyển để giới thiệu ứng viên ở đâu?
+C2|C21:17|recruiter|Mỗi vị trí đang tuyển nên có một thành viên chịu trách nhiệm điều phối việc tìm ứng viên.|Ai phụ trách tìm ứng viên cho từng vị trí?
+C3|C21:27|inbound|Nhóm tuyển dụng nên phản hồi từng hồ sơ do ứng viên chủ động gửi đến trong vòng 3 ngày.|Nhóm tuyển dụng nên phản hồi hồ sơ ứng tuyển trực tiếp trong bao lâu?
+@HR-904|1|Tổ chức phỏng vấn ứng viên|Keep interview guidance without adopting historical selection ratios or travel reimbursements.
+C1|C20:5|portfolio|Trước khi phỏng vấn, ứng viên nên cung cấp sản phẩm công việc liên quan để nhóm tuyển dụng đánh giá sơ bộ và có cơ sở trao đổi.|Ứng viên nên chuẩn bị gì trước buổi phỏng vấn?
+C2|C20:11|intro|Ở vòng làm quen, người phỏng vấn dành 30 phút tìm hiểu ứng viên và để ứng viên đặt câu hỏi về công ty và vị trí.|Vòng làm quen với ứng viên tập trung vào nội dung nào?
+C3|C20:19|exercise|Người phụ trách tuyển dụng nên chuẩn bị hai bài tập kỹ thuật, mỗi bài 45 phút. Một bài đánh giá tư duy tổng thể, bài còn lại tập trung vào cách triển khai chi tiết.|Cần chuẩn bị bao nhiêu bài tập cho vòng kỹ thuật?
+C4|C20:21|questions|Nên dành 30 phút cuối buổi phỏng vấn kỹ thuật để hai bên hỏi và trả lời.|Khi nào hai bên trao đổi câu hỏi trong vòng kỹ thuật?
+@GOV-902|1|Góp ý thay đổi sổ tay nhân viên|Keep consultation steps. Omit named tools, individuals and publisher approval mechanics.
+C1|C22:40|proposal|Thay đổi đáng kể đối với sổ tay nên có bản đề xuất ghi rõ nội dung và lý do để mọi người góp ý.|Khi đề xuất sửa sổ tay, tôi cần viết những gì?
+C2|C22:44|discussion|Mỗi đề xuất thay đổi sổ tay nên có một buổi thảo luận mở để thành viên trong nhóm góp ý.|Có nên tổ chức họp lấy ý kiến cho từng đề xuất không?
+C3|C22:46|private|Nhân viên có thể trao đổi riêng với quản lý về điều mình lo ngại và nhờ quản lý nêu vấn đề thay mình.|Nếu ngại góp ý công khai về chính sách thì tôi có thể làm gì?
+C4|C22:50|minutes|Người tổ chức nên lưu biên bản từng buổi thảo luận ở cuối tài liệu đề xuất thay đổi sổ tay.|Biên bản cuộc họp góp ý sổ tay nên được lưu ở đâu?
+@ONB-901|1|Theo dõi hồ sơ hội nhập|Use HR for People Operations and a generic onboarding record. Keep both deadline readings out of the draft.
+C1|G23:14|record-deadline|HR mở hồ sơ hội nhập ít nhất 4 ngày trước ngày nhận việc.|HR phải tạo hồ sơ hội nhập trước bao nhiêu ngày?
+C2|G23:72|record-deadline|Hồ sơ hội nhập được mở ít nhất 4 ngày làm việc trước ngày nhận việc.|Mốc mở hồ sơ hội nhập có tính theo ngày làm việc không?
+C3|G23:72|preparation|Quản lý và HR cùng được giao theo dõi hồ sơ hội nhập và phải hoàn thành các đầu việc chuẩn bị của mình trước ngày nhân viên nhận việc.|Ai cần hoàn thành phần chuẩn bị trước ngày nhân viên bắt đầu làm việc?
+C4|G23:16|general-tasks|Phần công việc chung trong hồ sơ hội nhập có thời hạn 30 ngày. Khi cần trợ giúp, nhân viên mới có thể liên hệ người đồng hành hoặc thành viên khác trong công ty.|Phần công việc chung khi hội nhập có thời hạn bao lâu?
+C5|G23:88-91|checklist|Nhân viên mới cần đánh dấu từng mục sau khi đã hoàn thành hoặc đã kiểm tra và xác nhận mục đó không áp dụng cho mình.|Tôi phải làm gì với đầu việc hội nhập không áp dụng cho vị trí của mình?
+C6|G23:76-80|audit|Hằng tháng, chuyên viên HR cấp cao rà soát hồ sơ hội nhập còn mở. Nếu còn đầu việc tồn đọng, HR nhắc người liên quan xử lý hoặc xác nhận có thể đóng hồ sơ.|HR kiểm tra các hồ sơ hội nhập chưa đóng như thế nào?
+@ONB-902|1|Đồng hành cùng nhân viên mới|Use the same buddy role across HR and manager guidance. Keep recommendations distinct from prerequisites.
+C1|G24:34|buddy-owner|Quản lý trực tiếp của nhân viên mới chịu trách nhiệm phân công người đồng hành trước ngày nhận việc.|Ai chọn người đồng hành cho nhân viên mới?
+C2|G24:38-44|buddy-choice|Quản lý nên ưu tiên người đã làm hơn 3 tháng, cùng bộ phận, gần múi giờ, có thời gian trong hai tuần đầu và có thể hỗ trợ làm quen với công cụ của vị trí mới.|Quản lý nên dựa vào tiêu chí nào khi chọn người đồng hành?
+C3|G24:12|first-call|Người đồng hành nên chủ động giới thiệu và hẹn buổi trao đổi đầu tiên với nhân viên mới. Có thể chọn cuối ngày làm việc đầu tiên để nhân viên có thời gian chuẩn bị câu hỏi.|Người đồng hành nên hẹn buổi trao đổi đầu tiên khi nào?
+C4|G24:13|progress|Trong buổi trao đổi đầu tiên, người đồng hành kiểm tra tiến độ hội nhập và hướng dẫn những phần nhân viên mới đang gặp khó khăn.|Buổi trao đổi đầu tiên với người đồng hành gồm những việc gì?
+C5|G24:24|specialist|Khi nhân viên mới cần hỗ trợ chuyên sâu, người đồng hành nên kết nối họ với người có chuyên môn phù hợp.|Tôi có thể nhờ người đồng hành kết nối với chuyên gia không?
+C6|G24:29|backup|Nếu dự định vắng mặt trong những tuần đầu của nhân viên mới, người đồng hành cần bố trí người thay thế để hỗ trợ.|Người đồng hành cần làm gì nếu sắp nghỉ trong giai đoạn hội nhập?
+@ONB-903|1|Học việc và hỗ trợ nhân viên từ xa|Replace internal links with generic onboarding resources.
+C1|G23:8|pace|Nhân viên mới nên dành ít nhất hai tuần trọn vẹn cho hội nhập chung và bắt đầu đào tạo riêng của nhóm từ tuần thứ ba. Trong hai tuần đầu có thể tham gia công việc nhóm mà không phải đóng góp nhiều.|Tôi có cần đảm nhận nhiều việc của nhóm ngay trong hai tuần đầu không?
+C2|G27:38|context|Nhóm cần dành thời gian trao đổi trực tiếp với nhân viên mới để giải thích bối cảnh công việc, giới thiệu đồng nghiệp và trả lời câu hỏi bên cạnh việc đọc sổ tay.|Ngoài gửi sổ tay, nhóm cần hỗ trợ nhân viên mới như thế nào?
+C3|G36:52|context|Quản lý nên bảo đảm nhân viên mới làm từ xa đọc hướng dẫn bắt đầu công việc và sẵn sàng giải đáp thắc mắc trong quá trình làm việc.|Quản lý nên hỗ trợ nhân viên mới làm từ xa ra sao?
+@IT-902|1|Yêu cầu quyền truy cập khi hội nhập|Use the IT support channel in place of the named chat service. Describe a request, never a promise of access.
+C1|G23:18|access|Vào ngày hội nhập thứ hai, hệ thống tạo yêu cầu cấp quyền nếu vị trí đã có mẫu yêu cầu tương ứng.|Điều kiện để hệ thống tạo yêu cầu cấp quyền vào ngày thứ hai là gì?
+C2|G23:18|it-owner|Bộ phận IT phụ trách yêu cầu cấp quyền. Nhân viên cần giải đáp về yêu cầu có thể liên hệ kênh hỗ trợ IT.|Ai xử lý câu hỏi về yêu cầu cấp quyền?
+@LRN-902|1|Chuẩn bị buổi chia sẻ chuyên sâu|Exclude recording and distribution steps pending privacy review.
+C1|G25:27|slides|Người trình bày tạo bản sao của mẫu trình chiếu và lấy liên kết chia sẻ để đưa vào lịch mời. Có thể giữ bản trình chiếu ở chế độ riêng tư trong lúc chuẩn bị.|Tôi cần chuẩn bị gì về tài liệu trình chiếu khi gửi lịch mời?
+C2|G25:33|invite|Người tổ chức nên mời nhóm của mình và có thể mời thêm các nhóm khác nếu chủ đề đặc biệt liên quan đến họ.|Nên mời những ai dự buổi chia sẻ chuyên sâu?
+C3|G25:59|breaks|Với bài trình bày dài, diễn giả nên đặt lời nhắc để duy trì năng lượng và bố trí thời gian nghỉ.|Khi chuẩn bị một buổi nói chuyện dài, tôi nên lưu ý gì?
+@COM-903|1|Trao đổi khi có bất đồng|Preserve the source's coaching tone without adding a disciplinary requirement.
+C1|G26:21|facts|Trước khi tham gia giải quyết bất đồng, bạn nên tìm hiểu sự việc và phân biệt thông tin đã kiểm chứng với ý kiến hoặc giả định.|Tôi nên kiểm tra điều gì trước khi tham gia giải quyết bất đồng?
+C2|G26:29|pause|Khi cảm xúc ảnh hưởng đến phán đoán, bạn nên tạm dừng, lấy lại bình tĩnh và xem lại sự việc trước khi phản hồi.|Nếu đang mất bình tĩnh khi tranh luận, tôi nên làm gì?
+@COM-904|1|Chọn cách trao đổi và ghi nhận quyết định|Use generic work items and documents instead of product names. Record outcomes without requiring a specific tool.
+C1|G27:21|async|Ưu tiên trao đổi bằng văn bản khi cập nhật tiến độ, gửi thông báo, trình đề xuất hoặc xử lý quyết định đã có đủ bối cảnh để tiện tra cứu về sau.|Khi nào nên ưu tiên trao đổi bằng văn bản?
+C2|G27:23|deadline|Khi cần quyết định qua trao đổi bằng văn bản, hãy nêu đích danh người quyết định và đặt hạn phản hồi.|Làm sao để một đề xuất không bị kéo dài trong luồng thảo luận?
+C3|G27:37|sync|Nên trao đổi trực tiếp khi cần quyết định trong tình huống chưa rõ, giải quyết xung đột, xây dựng lòng tin hoặc cùng phát triển ý tưởng còn sơ khai.|Lúc nào nên trao đổi trực tiếp thay vì gửi tin nhắn?
+C4|G27:39|pre-read|Người tổ chức gửi trước chương trình họp và tài liệu cần đọc, nêu rõ quyết định hoặc kết quả mong muốn.|Tôi cần gửi gì cho người tham dự trước cuộc họp?
+C5|G27:41|record|Trong vòng 24 giờ sau cuộc họp, nhóm ghi lại quyết định và người chịu trách nhiệm trong phiếu công việc hoặc tài liệu liên quan.|Sau cuộc họp, nhóm cần ghi lại những gì và trong thời hạn nào?
+C6|G27:48|recurring|Mỗi quý, nhóm nên xem lại các cuộc họp định kỳ và bỏ hoặc rút gọn những cuộc họp không còn phục vụ mục đích ban đầu.|Bao lâu nên xem xét lại các cuộc họp định kỳ?
+@ENG-902|1|Phụ thuộc phần mềm và kiểm tra thay đổi|Keep the quality criteria. Omit the publisher's risk automation and approval tooling.
+C1|G28:67-71|dependency|Để dễ bảo trì và cài đặt, kỹ sư nên ưu tiên sửa mã ứng dụng nếu có thể giải quyết vấn đề mà không cần thêm thư viện phụ thuộc.|Giữa sửa mã ứng dụng và thêm thư viện, tôi nên ưu tiên phương án nào?
+C2|G28:71-72|advice|Nếu vẫn cần thêm thư viện phụ thuộc, kỹ sư cần hỏi ý kiến một lập trình viên khác hoặc giám đốc công nghệ.|Tôi cần tham khảo ai trước khi thêm thư viện phụ thuộc?
+C3|G28:105-108|checks|Ở mọi mức rủi ro, thay đổi mã cần vượt qua quy trình kiểm tra tự động và quét bảo mật, có kiểm thử bao phủ gần 100% số dòng thay đổi và kiểm thử chức năng cho hành vi mới. Các bước duyệt bắt buộc theo quy định tuân thủ vẫn áp dụng.|Bản sửa mã ít rủi ro có phải qua các bước kiểm tra chất lượng không?
+@ENG-903|1|Chia nhỏ yêu cầu hợp nhất mã|Use a common Vietnamese term for a merge request across engineering teams.
+C1|G29:11|edge|Kỹ sư nên cân nhắc tách trường hợp biên thành đầu việc tiếp theo nếu trường hợp đó không cản trở việc đưa vào sử dụng phần chức năng nhỏ nhất hoạt động được.|Khi nào có thể để trường hợp biên cho đầu việc tiếp theo?
+C2|G29:13|refactor|Có thể tách việc tái cấu trúc phức tạp ra trước hoặc sau thay đổi chính, miễn là chất lượng không bị ảnh hưởng.|Tôi có thể tách phần tái cấu trúc khỏi thay đổi chính không?
+C3|G29:23-27|layers|Khi chia thay đổi theo từng tầng kỹ thuật, kỹ sư nên giải thích kế hoạch tổng thể trong mô tả yêu cầu hợp nhất mã hoặc liên kết đến tài liệu giải thích cho người duyệt.|Nếu tách thay đổi theo từng tầng, tôi nên giải thích kế hoạch ở đâu?
+@IT-903|1|Truy cập dịch vụ công ty trên điện thoại|Omit specific app endorsements and replace the named chat channel with the security contact.
+C1|G30:9|browser|Nếu ứng dụng di động có vấn đề về bảo mật, nhân viên nên truy cập dịch vụ qua trình duyệt trên điện thoại.|Tôi nên dùng cách nào nếu ứng dụng di động của dịch vụ có vấn đề bảo mật?
+C2|G30:9|mobile-advice|Nếu chưa rõ có nên dùng một ứng dụng để truy cập dữ liệu công ty, nhân viên có thể xem hướng dẫn bảo mật hoặc hỏi bộ phận An toàn thông tin.|Tôi có thể hỏi ai trước khi dùng ứng dụng điện thoại để truy cập dữ liệu công ty?
+@SEC-902|1|Thay đổi hệ thống thuộc bộ phận An toàn thông tin|Restrict the procedure to security-owned systems. Preserve emergency review as an exception to timing only.
+C1|G31:12-15|authorization|Đối với hệ thống do bộ phận An toàn thông tin quản lý, thay đổi quyền truy cập của người dùng vẫn nên đi theo quy trình yêu cầu cấp quyền.|Khi đổi quyền người dùng trên hệ thống của bộ phận An toàn thông tin, tôi nên theo quy trình nào?
+C2|G31:28-30|standard|Thay đổi tiêu chuẩn trên hệ thống của bộ phận An toàn thông tin có rủi ro thấp, thường gặp và theo quy trình xác định. Cần đồng nghiệp rà soát, quản lý nhóm bị ảnh hưởng hoặc người phụ trách mã phê duyệt và kiểm tra lại sau triển khai.|Thay đổi tiêu chuẩn trên hệ thống an toàn thông tin cần những bước kiểm tra nào?
+C3|G31:48-52|standard|Chỉ dùng quy trình thay đổi khẩn cấp khi phải xử lý ngay sự cố vận hành hoặc bảo mật khiến người dùng không thể làm việc hoặc quy trình trọng yếu bị dừng. Sau triển khai vẫn phải rà soát và hoàn tất mọi phê duyệt như với thay đổi toàn diện.|Thay đổi khẩn cấp có được miễn phê duyệt không?
+C4|G31:33|template|Trước khi phê duyệt thay đổi tiêu chuẩn, quản lý cần kiểm tra người đề nghị đã sử dụng đúng mẫu yêu cầu.|Quản lý cần kiểm tra gì về biểu mẫu trước khi duyệt thay đổi tiêu chuẩn?
+@LRN-903|1|Học tập trong bộ phận An toàn thông tin|Keep team-specific guidance for sharing knowledge. Hold both work-hour budgets for reconciliation.
+C1|G32:46|share-training|Sau khi hoàn thành khóa học do công ty chi trả, thành viên bộ phận An toàn thông tin cần chia sẻ bản tóm tắt, bài học chính và tài liệu kèm theo trong kho kiến thức của bộ phận.|Thành viên bộ phận An toàn thông tin cần chia sẻ gì sau khóa học do công ty tài trợ?
+C2|C00:9|study-hours|Nhân viên có thể làm dự án học tập trong giờ làm và nên giới hạn ở 4 giờ mỗi tuần.|Tôi nên dành tối đa bao nhiêu giờ làm việc mỗi tuần cho dự án học tập?
+C3|G32:32-34|study-hours|Thành viên bộ phận An toàn thông tin có thể dành 8 giờ làm việc mỗi tháng cho học tập theo lịch thống nhất với quản lý trực tiếp và ghi vào kế hoạch phát triển cá nhân. Quy định này không tính các khóa kéo dài nhiều ngày.|Thời gian học tập hằng tháng của bộ phận An toàn thông tin được tính thế nào?
+@FIN-902|1|Đề nghị hoàn chi phí công việc|Keep the claim deadline and manager exception separate from ordinary budget authorization.
+C1|G33:12|budget-owner|Nhân viên cần gửi đề nghị hoàn chi phí kịp thời. Khoản đề nghị sau hơn 90 ngày kể từ ngày mua sẽ không được hoàn, trừ khi quản lý phê duyệt ngoại lệ.|Nếu đã quá 90 ngày kể từ ngày mua, khoản chi có thể được hoàn không?
+C2|G33:13|personal-claim|Cố ý đề nghị công ty hoàn khoản mua sắm cá nhân nằm ngoài chính sách chi phí là hành vi vi phạm quy tắc ứng xử.|Cố ý kê khoản mua sắm cá nhân không được hỗ trợ có vi phạm quy định không?
+@GOV-903|1|Bảo vệ tài sản công ty|Restrict the demo audience to employees while retaining the original contractor coverage in the text.
+C1|G33:5|care|Nhân viên và nhà thầu phải bảo vệ thiết bị, vật tư, tiền và thông tin của công ty cẩn thận như tài sản của mình.|Trách nhiệm bảo vệ tài sản có bao gồm cả thông tin công ty không?
+C2|G33:5|misuse|Nhân viên và nhà thầu không được trộm cắp, gian lận, biển thủ hoặc sử dụng tài sản công ty sai mục đích.|Quy định sử dụng tài sản có áp dụng cho nhà thầu không?
+@LRN-904|1|Sử dụng tài khoản tự học O’Reilly|Retain the provider name to avoid extending license restrictions to other platforms. Generalize the access portal.
+C1|G34:14|seats|Tài khoản O’Reilly chỉ dành cho thành viên bộ phận Kỹ thuật. Hãy gửi yêu cầu qua cổng cấp quyền. Số chỗ có hạn nên có thể phải chờ.|Ai có thể yêu cầu tài khoản O’Reilly và đăng ký bằng cách nào?
+C2|G34:16|renew|Sau 3 tháng, quyền truy cập O’Reilly được thu hồi để luân chuyển tài khoản. Nhân viên có thể gửi lại yêu cầu nếu muốn tiếp tục sử dụng.|Sau khi hết 3 tháng sử dụng O’Reilly, tôi có thể xin lại quyền không?
+@LRN-905|1|Hướng dẫn cho quản lý mới|Adapt remote management coaching to teams with remote members. Exclude references to external surveys.
+C1|G36:34|introduction|Trong vài tuần đầu, quản lý mới nên gặp cả nhóm và gặp riêng từng thành viên để chia sẻ cách quản lý và tìm hiểu động lực làm việc của họ.|Quản lý mới nên làm quen với nhóm như thế nào?
+C2|G36:50|remote-coaching|Quản lý cần hướng dẫn nhân viên làm từ xa cách trao đổi không đồng bộ, tra cứu sổ tay trước khi hỏi, bố trí nơi làm việc và chủ động tự học.|Quản lý nên hướng dẫn những kỹ năng nào cho nhân viên làm từ xa?
+@LRN-906|1|Tổ chức hội thảo theo nhu cầu của nhóm|Use the training team as the contact. Keep team workshops distinct from the individual learning fund.
+C1|G37:7-9|workshop|Mọi nhóm, bao gồm nhóm chuyên viên và nhóm quản lý, đều có thể tham gia hội thảo tương tác được thiết kế theo nhu cầu kỹ năng của nhóm. Thời lượng tùy từng buổi.|Nhóm quản lý có thể tham gia hội thảo theo nhu cầu không?
+C2|G37:25|planning|Khi bắt đầu lên kế hoạch hội thảo, nhóm tạo phiếu yêu cầu để liên hệ bộ phận Đào tạo và phát triển.|Tôi liên hệ bộ phận nào để bắt đầu lên kế hoạch hội thảo cho nhóm?

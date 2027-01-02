@@ -34,8 +34,17 @@ printing it. Replacing this key invalidates all existing invitations and session
 grep -q '^AUTH_SECRET=' .env || printf '\nAUTH_SECRET=%s\n' "$(openssl rand -hex 32)" >> .env
 ```
 
-Start the services and run the smoke test. The one-time `migrate` service prepares the
-API login and applies pending migrations before the API starts. `Exited (0)` means it succeeded.
+Set `S3_ADMIN_SECRET` and `S3_SECRET_KEY` separately with `openssl rand -hex 32`.
+Keep both private. Compose connects the API to `http://seaweedfs:8333` using the
+restricted account. Only bootstrap, maintenance and SeaweedFS receive the admin secret.
+If you already have MinIO originals, follow the [migration procedure](docs/adr/0007-seaweedfs-originals.md#transition)
+before starting the new API. Keep the old volume and credentials for rollback.
+
+The one-time `migrate` and `storage-init` services prepare PostgreSQL and the private
+bucket before the API starts. `Exited (0)` means they succeeded. Allow time for
+ClamAV to load its bundled signatures. Local development and CI use the amd64
+image, so ARM hosts need Docker's amd64 emulation. Refresh that image regularly
+with `docker compose pull clamav` and recreate the service to refresh offline signatures.
 
 ```sh
 docker compose config --quiet
@@ -103,6 +112,32 @@ Run `make hr-sample` to prepare 30 synthetic hires and invitations. A repeat run
 active invitations. With the Chromium setup above, `make test-hr` exercises the
 [HR workflow](docs/reports/hr-onboarding.md) and adds one local QA profile per run.
 
+### Policy originals
+
+Select **Chính sách** in the HR workspace to [manage policies](http://localhost:3000/hr/documents).
+Upload a PDF (including a scan), DOCX or UTF-8 Markdown file. Choose an office,
+an audience and a start date. Save the draft and use **Tải tệp gốc** to download
+the verified original. Markdown can be published. PDF and DOCX remain drafts
+until extraction and review in Plan 06.
+
+SeaweedFS stores the original bytes in the private bucket `policy-originals`
+on the `seaweeddata` volume. The API checks permissions on every read.
+Storage and scanning have no published host ports. PostgreSQL retains revision
+metadata, SHA-256 digests and legacy inline originals. Back up PostgreSQL and
+the object volume together.
+
+To verify the bucket against the current database, run the read-only check below
+with the local stack running. It also counts unreferenced objects older than 24 hours.
+
+```sh
+docker compose run --rm --no-deps --build check-originals
+```
+
+Review the [storage and recovery decision](docs/adr/0007-seaweedfs-originals.md) before
+maintenance. The optional `--delete-orphans` flag after the service name removes
+eligible unreferenced files. Use it only with matched backups and uploads paused.
+See the [verification report](docs/reports/seaweedfs-originals.md) for coverage and limits.
+
 ### Preview the manager workspace
 
 With the same local stack and seed, run `make manager-login MANAGER=ha`. Open the
@@ -119,15 +154,15 @@ usual stack persists across seeds and changes the initial conditions for `make t
 
 ```sh
 make check
-docker compose logs --tail=50 api portal db mailpit
+docker compose logs --tail=50 api portal db mailpit seaweedfs clamav
 make down
 docker compose up --wait
 make smoke
 ```
 
 `make check` builds images using both lockfiles, checks TypeScript types, builds Next.js
-and runs Ruff and pytest. The integration suite uses a disposable PostgreSQL project
-and removes its test volume after the run. `make down` preserves the local PostgreSQL volume. After code changes,
+and runs Ruff and pytest. The integration suite uses a disposable PostgreSQL, SeaweedFS and ClamAV project
+and removes its test volumes after the run. `make down` preserves both local data volumes. After code changes,
 run `make up` to rebuild images. Removing the Mailpit container resets the test mailbox.
 
 With uv and Git installed locally, run `uvx pre-commit run --all-files` to check all files.

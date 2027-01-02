@@ -1,0 +1,66 @@
+source_id,path,screening_flags
+clef,Employment Policies/Code of Conduct in the Community.md,contact rights_notice
+clef,Employment Policies/Complaint Policy.md,contact
+clef,Employment Policies/Working Remotely.md,contact
+clef,Onboarding Documents/Direct Reports.md,possible_name
+clef,Operations Documents/Onboarding.md,contact possible_name restricted_or_personal_link
+clef,Operations Documents/Sharing Files.md,restricted_or_personal_link
+gitlab,people-group/general-onboarding/mr-buddies.md,restricted_or_personal_link
+gitlab,people-group/general-onboarding/tanewki-tips.md,contact
+gitlab,people-group/acceptable-use-policy.md,contact rights_notice
+gitlab,people-group/anti-harassment.md,contact phone_pattern restricted_or_personal_link
+gitlab,people-group/competencies.md,restricted_or_personal_link
+gitlab,people-group/contracts-probation-periods.md,contact restricted_or_personal_link
+gitlab,people-group/directly-responsible-individuals.md,restricted_or_personal_link
+gitlab,people-group/guidance-on-feedback.md,possible_name restricted_or_personal_link
+gitlab,people-group/promotions-transfers.md,restricted_or_personal_link
+gitlab,people-group/relocation.md,contact restricted_or_personal_link
+gitlab,people-group/team-member-relations.md,contact restricted_or_personal_link
+gitlab,people-group/360-feedback.md,contact restricted_or_personal_link
+gitlab,people-group/time-off-and-absence/leave-types.md,contact
+gitlab,people-group/time-off-and-absence/time-away-philosophy.md,contact restricted_or_personal_link
+gitlab,people-group/time-off-and-absence/time-off-types.md,contact
+gitlab,communication/ask-me-anything.md,restricted_or_personal_link
+gitlab,communication/chat.md,contact restricted_or_personal_link
+gitlab,communication/confidentiality-levels.md,rights_notice restricted_or_personal_link
+gitlab,engineering/workflow/code-review.md,contact restricted_or_personal_link
+gitlab,engineering/workflow/reviewer-values.md,contact
+gitlab,engineering/workflow/root-cause-analysis.md,restricted_or_personal_link
+gitlab,company/culture/all-remote/being-a-great-remote-manager.md,contact possible_name
+gitlab,company/culture/all-remote/building-culture.md,contact possible_name
+gitlab,company/culture/all-remote/getting-started.md,contact possible_name
+gitlab,company/culture/all-remote/handbook-first.md,contact possible_name
+gitlab,company/culture/all-remote/informal-communication.md,contact possible_name restricted_or_personal_link
+gitlab,company/culture/all-remote/live-doc-meetings.md,contact restricted_or_personal_link
+gitlab,company/culture/all-remote/meetings.md,contact possible_name restricted_or_personal_link
+gitlab,company/culture/all-remote/non-linear-workday.md,contact possible_name
+gitlab,company/culture/all-remote/onboarding.md,contact
+gitlab,company/culture/all-remote/remote-benefits.md,contact
+gitlab,company/culture/all-remote/remote-work-emergency-plan.md,contact
+gitlab,company/culture/all-remote/remote-work-starter-guide.md,contact possible_name restricted_or_personal_link
+gitlab,company/culture/all-remote/working-while-traveling.md,contact possible_name
+gitlab,company/culture/all-remote/workspace.md,contact possible_name
+gitlab,security/corporate/services/change-management/_index.md,short
+gitlab,security/corporate/services/email/_index.md,http_404
+gitlab,security/corporate/services/identity/_index.md,short
+gitlab,security/corporate/services/offboarding/_index.md,short
+gitlab,security/corporate/services/onboarding/_index.md,contact
+gitlab,security/corporate/services/role-changes/_index.md,short
+gitlab,security/corporate/services/service-accounts/_index.md,short
+gitlab,security/password-guidelines.md,contact credential_pattern
+gitlab,security/controlled-document-procedure.md,contact
+gitlab,security/secure-coding-training.md,possible_name restricted_or_personal_link
+gitlab,security/individual-development-plan.md,restricted_or_personal_link
+gitlab,security/best-practices/_index.md,http_404
+gitlab,finance/expenses.md,contact restricted_or_personal_link
+gitlab,finance/travel/_index.md,contact phone_pattern restricted_or_personal_link
+gitlab,finance/authorization-matrix.md,short
+gitlab,finance/timekeeping/_index.md,short
+gitlab,people-group/learning-and-development/_index.md,contact
+gitlab,people-group/learning-and-development/career-development/_index.md,restricted_or_personal_link
+gitlab,people-group/learning-and-development/mentor/_index.md,rights_notice restricted_or_personal_link
+gitlab,people-group/learning-and-development/level-up/_index.md,restricted_or_personal_link
+gitlab,people-group/learning-and-development/internship-for-learning.md,restricted_or_personal_link
+gitlab,security/corporate/support/_index.md,contact
+gitlab,security/corporate/how-we-work/_index.md,contact restricted_or_personal_link
+gitlab,security/corporate/systems/_index.md,contact

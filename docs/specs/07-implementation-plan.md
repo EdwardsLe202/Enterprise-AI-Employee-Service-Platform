@@ -64,8 +64,10 @@ Use the [local architecture](04-system-architecture.md) with a FastAPI applicati
   - **Verification** · Open the schedule in two windows. Have HR change the time in the first. The second must reload before overwriting. Reissuing an invitation must invalidate the old one.
 - [x] **[Build the line manager's page](../reports/manager-tasks.md).** Display assigned new hires, schedules and tasks. Let HR change managers from a specified effective time. Only assignees can complete their tasks.
   - **Verification** · Transfer An from Hà to another manager. Hà must lose access on the next read. Nobody can mark a device as handed over on this page.
-- [ ] **Build the HR policy library.** Prepare 20 short documents. Set file types and size limits for the prototype. Build an upload form with audience, office, effective date and version. Add approval, replacement and revocation screens. Store original files separately from citable sections.
-  - **Verification** · Import the same revision twice. Only one takes effect. Reject different content with the same revision number. An sees only approved documents for the correct audience.
+- [x] **[Build the HR policy library](../reports/policy-portal.md).** Extract rules from permitted sources, adapt them to Vietnamese for Company A, resolve conflicts and derive FAQs from reviewed clauses. Reserve the 20 offline fixtures and 500 synthetic guides for testing. Set file types and size limits for the prototype. Build an upload form with audience, office, effective date and version. Add approval, replacement and revocation screens. Store original files separately from citable sections.
+  - **Verification** · Trace FAQ answers through Company A clauses to original passages. Withhold unsupported or conflicting answers. Import the same revision twice. Only one takes effect. Reject different content with the same revision number. An sees only approved documents for the correct audience.
+- [x] **[05.5 · Store originals in SeaweedFS](../plans/05-policy-publishing.md#original-uploads).** Move local development and CI from MinIO to [SeaweedFS through an S3 adapter](../adr/0007-seaweedfs-originals.md). Extend Markdown uploads to PDF and DOCX and show drafts awaiting extraction in Plan 06.
+  - **Verification** · Test migration and rollback, upload a mixed batch, retry failed files and verify the original bytes after a restart. Confirm that unauthorized users cannot download them or overwrite a revision.
 
 <a name="week-3"></a>
 
@@ -329,6 +331,7 @@ Test locally first. Set a budget, runtime limit and teardown procedure before us
 
 ### Week 23 · Rebuild services in a clean environment
 
+- [ ] **Connect policy storage on GCP.** Implement the native Google Cloud Storage adapter behind the [storage interface](../adr/0007-seaweedfs-originals.md). Run the same access, integrity, conditional write and retry checks used for SeaweedFS.
 - [ ] **Package each service.** Package the portal, API, background jobs and model. Deploy to a test Kubernetes cluster with Helm. Separate configuration from code and grant each service only the permissions it needs.
   - **Verification** · Run one authorized and one denied request. Insert a dummy secret in test configuration and confirm it never appears in Git, release artifacts or logs.
 - [ ] **Automate environment provisioning and teardown.** Declare resources in Terraform and configure hosts with Ansible where needed. Document how to detect manual changes and restore the saved configuration.

@@ -281,13 +281,36 @@ Use rules or [question classification](02-prd.md#intent-classification) per turn
 
 | API | Caller and input | Result |
 |---|---|---|
+| `GET /hr/documents` | HR uses optional `search, office_id, audience_code, status, cursor, limit` | Scoped revision list with administrative version and latest job status. |
+| `POST /hr/documents/import` | HR sends JSON `items` in batches of 1–100 rows | One-based results with `created`, `unchanged`, `conflicting` or `invalid` per row. |
+| `POST /hr/documents/uploads` | HR sends multipart `files` and an ordered JSON array string in `metadata` | Individual results with the same row numbering as the JSON import. |
+| `GET /hr/document-versions/{version_id}/file` | HR with access to the entire history | Verified attachment including private drafts and revoked originals. |
+| `GET /document-versions/{version_id}/file` | Signed-in reader with optional `date` | Verified attachment restricted by tenant, office, audience, date and current approval. |
+| `GET /hr/document-versions/{version_id}` | HR inspects a revision | Private evidence, Markdown and FAQ preview, including history. |
+| `PATCH /hr/document-versions/{version_id}` | HR sends `document_version`, dates and all audience pairs | Replace draft scope and advance the administrative version. |
 | `POST /hr/documents` | HR sends `code, title` | Document record with `id, title, version`. |
 | `POST /hr/documents/{document_id}/versions` | HR uploads a file and applicability metadata as below | Create a draft. Return revision fields `id, revision, status` and the new administrative `document_version`. |
 | `GET /hr/documents/{document_id}/versions` | HR reviews all revisions of one document | Return each revision, date range, audience, status and current `document_version`. |
-| `POST /hr/document-versions/{version_id}/approve` | Authorized HR reviewer sends `document_version` | Approve this revision. Return approval time and the updated administrative version. |
+| `POST /hr/document-versions/{version_id}/approve` | Authorized HR reviewer sends `document_version` and optional `replace_version_id` | Approve this revision and immediately withdraw the selected older approval, if supplied. Return approval time and the updated administrative version. |
 | `POST /hr/document-versions/{version_id}/revoke` | HR sends `document_version` | Stop serving content immediately. Return revocation time and the updated administrative version. |
 | `GET /documents?date=2027-01-04` | Signed-in user, optional `date` defaults to today | List only readable revisions with title, revision and sections containing `id, heading`. |
+| `GET /document-versions/{version_id}` | Signed-in user, optional `date` | Authorized original Markdown as text. |
+| `GET /document-faqs` | Signed-in user, optional `date, cursor, limit` | Only answers with readable supporting revisions. |
+| `GET /document-faqs/{faq_id}` | Signed-in user, optional `date` | Answer with policy code, revision, version ID and clause. |
 | `GET /document-sections/{section_id}?date=2027-01-04` | An opens a citation using the question date | Return `title, revision, heading, text, source_locator` after rechecking access and validity. |
+
+HR needs the `manage_documents` capability and a current HR Operations grant covering every office across the document history and proposed scope. Only the creator can open an empty record. Use the session cookie, configured origin, CSRF token and UUID idempotency key for writes. Send Content-Length. Use the following limits.
+
+| Request | Maximum including framing | Content |
+|---|---|---|
+| JSON import | 4 MiB | 1–100 Markdown rows, each up to 512 KiB UTF-8 |
+| Single revision | 10 MiB + 64 KiB | One Markdown, PDF or DOCX file |
+| Multipart batch | 21 MiB | 1–100 files, at most 20 MiB of files combined |
+| Other document writes | 576 KiB | JSON |
+
+Multipart Markdown has the same 512 KiB limit. PDF and DOCX allow 10 MiB each. For a mixed batch, repeat the `files` part and send a single `metadata` string containing a JSON array in file order. Each item uses the single revision fields below plus `code` and `title`. Omit `document_version` for new codes. Correct `invalid_file`, `encrypted_file`, `unsafe_file` or `file_too_large` rows individually. Invalid framing, count or total size returns 422. The portal proxy rejects oversized requests with 413.
+
+HR views include `filename`, `byte_count`, `media_type` and `extraction_status`. Treat Markdown as untrusted text. Its extraction status is `NOT_REQUIRED`. PDF and DOCX have null preview text and remain `UPLOADED` drafts. Approval returns 409 until extraction and review are implemented. Downloads use attachment disposition, no-store and nosniff. Revoked, superseded or out-of-scope reader links return 404. New originals use [private SeaweedFS storage](../adr/0007-seaweedfs-originals.md). The API returns no storage key. Scanner or storage failures roll back the entire import. Retry a 503 with the original request and idempotency key. A missing or damaged original also returns 503 on an authorized read. The [verification report](../reports/seaweedfs-originals.md) covers Swagger and local testing.
 
 Upload as `multipart/form-data` with a `file` part and a JSON `metadata` part. For example, HR wants both Hanoi invitees and employees to see revision 2 from early January.
 
@@ -305,6 +328,8 @@ Upload as `multipart/form-data` with a `file` part and a JSON `metadata` part. F
 ```
 
 `revision` is the number printed on the guide. `document_version` detects concurrent edits to its administrative record. Include the start date and exclude the end date. `null` means no end date. Reimporting an identical revision and metadata returns the existing revision with `200`. Conflicting content under the same number returns `409`.
+
+For bulk imports each item supplies the same metadata, plus `code, title, filename, markdown` and optional private `evidence` and `faqs`. Omit `document_version` when creating a new code. A new revision of an existing document needs the current administrative version. Each FAQ contains a clause ID such as `C1`, a question and the exact answer under the corresponding level-two Vietnamese clause heading. Retry a corrected subset with a fresh key. Replaying an identical successful batch with the same key returns its original results after checking current scope.
 
 After [document revocation](02-prd.md#document-management), block access even for questions about past dates. Check before retrieval, before model input, before delivery and when opening the citation. On lost access return `404` without the original file or storage path.
 

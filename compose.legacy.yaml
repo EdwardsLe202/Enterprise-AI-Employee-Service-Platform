@@ -1,0 +1,45 @@
+# Only for reading the old MinIO volume during a controlled migration.
+x-minio-root: &minio-root
+  MINIO_ROOT_USER: policy-admin
+  MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env}
+
+x-minio-client: &minio-client
+  MINIO_ENDPOINT: http://minio:9000
+  MINIO_ACCESS_KEY: policy-api
+  MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:?Set MINIO_SECRET_KEY in .env}
+
+x-health: &health
+  interval: 5s
+  timeout: 4s
+  retries: 10
+  start_period: 5s
+
+services:
+  minio:
+    build: ./services/minio
+    environment:
+      <<: *minio-root
+      MINIO_BROWSER: "off"
+    volumes:
+      - policydata:/data
+    healthcheck:
+      <<: *health
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9000/minio/health/ready"]
+
+  minio-init:
+    build: ./services/minio
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      <<: [*minio-root, *minio-client]
+    tmpfs:
+      - /tmp
+    command: ["sh", "/bootstrap/init.sh"]
+
+  check-originals:
+    environment:
+      <<: *minio-client
+
+volumes:
+  policydata:

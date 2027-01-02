@@ -89,6 +89,16 @@ def seed(conn: psycopg.Connection) -> None:
                     granted_at="2026-01-01 08:00+07",
                 )
 
+    insert(
+        conn,
+        "offices",
+        "A/HCM",
+        tenant_id=fixture_id("A"),
+        code="HCM",
+        name="Ho Chi Minh City",
+        timezone="Asia/Ho_Chi_Minh",
+    )
+
     for company, number, office, manager, hour, location in [
         ("A", "EMP001", "HN", "MGR01", "09", "First-floor reception"),
         ("A", "EMP002", "HN", "MGR01", "10", "Meeting room B"),

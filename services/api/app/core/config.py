@@ -14,6 +14,11 @@ class Settings(BaseSettings):
     smtp_host: str = Field(pattern=r"\S")
     smtp_port: int = Field(gt=0, le=65535)
 
+    storage_provider: str = Field(default="s3", pattern="^s3$")
+    storage_bucket: str = Field(default="policy-originals", pattern="^[a-z0-9-]{3,63}$")
+    s3_endpoint: str = Field(pattern=r"^https?://[^/?#@\s]+$")
+    s3_access_key: str = Field(min_length=3)
+    s3_secret_key: SecretStr = Field(min_length=8)
     auth_secret: SecretStr = Field(min_length=32)
     portal_origin: str = "http://localhost:3000"
     invitation_ttl_hours: int = Field(default=72, gt=0, le=720)
@@ -23,7 +28,7 @@ class Settings(BaseSettings):
     otp_window_seconds: int = Field(default=600, gt=0, le=86400)
     session_ttl_seconds: int = Field(default=28800, gt=0, le=86400)
 
-    @field_validator("postgres_password", "auth_secret")
+    @field_validator("postgres_password", "auth_secret", "s3_secret_key")
     @classmethod
     def require_password(cls, value: SecretStr) -> SecretStr:
         if not value.get_secret_value().strip():

@@ -1,0 +1,812 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "synthetic": {
+      "description": "Original Vietnamese sample content for fictional companies."
+    }
+  },
+  "research": {
+    "clef:Benefits and Perks/Continuing Education.md": {
+      "source_id": "clef",
+      "url": "https://raw.githubusercontent.com/clef/handbook/a9a576eb7362d76a5435de69b83bdb650bd86e90/Benefits%20and%20Perks/Continuing%20Education.md",
+      "revision": "a9a576eb7362d76a5435de69b83bdb650bd86e90",
+      "sha256": "e5efc16dde638d1ab8dff3eb8089d5f355db6dafcea9a75c5bd0c4f16fe22299",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "CC0 has no attribution requirement. Retain the original URL and revision for provenance."
+    },
+    "clef:Benefits and Perks/Healthcare and Disability Insurance.md": {
+      "source_id": "clef",
+      "url": "https://raw.githubusercontent.com/clef/handbook/a9a576eb7362d76a5435de69b83bdb650bd86e90/Benefits%20and%20Perks/Healthcare%20and%20Disability%20Insurance.md",
+      "revision": "a9a576eb7362d76a5435de69b83bdb650bd86e90",
+      "sha256": "4c64cd5cd1201ca98fd0206695eaefcea23a8f3ce56603c38ac54787df7213e5",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "CC0 has no attribution requirement. Retain the original URL and revision for provenance."
+    },
+    "clef:Benefits and Perks/Referral Bonuses.md": {
+      "source_id": "clef",
+      "url": "https://raw.githubusercontent.com/clef/handbook/a9a576eb7362d76a5435de69b83bdb650bd86e90/Benefits%20and%20Perks/Referral%20Bonuses.md",
+      "revision": "a9a576eb7362d76a5435de69b83bdb650bd86e90",
+      "sha256": "82634eea6b034c0c1ad119dc4b262b2f9a3fa4d057c2b5190ddb805d63fdcbd3",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "CC0 has no attribution requirement. Retain the original URL and revision for provenance."
+    },
+    "clef:Benefits and Perks/Vacation and Sick Leave.md": {
+      "source_id": "clef",
+      "url": "https://raw.githubusercontent.com/clef/handbook/a9a576eb7362d76a5435de69b83bdb650bd86e90/Benefits%20and%20Perks/Vacation%20and%20Sick%20Leave.md",
+      "revision": "a9a576eb7362d76a5435de69b83bdb650bd86e90",
+      "sha256": "137d4eedf56d2637bee1f9730d47b0b13d08dee3a2a3018099dc60b26bcdbd0c",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "CC0 has no attribution requirement. Retain the original URL and revision for provenance."
+    },
+    "clef:Employment Policies/Employee Privacy.md": {
+      "source_id": "clef",
+      "url": "https://raw.githubusercontent.com/clef/handbook/a9a576eb7362d76a5435de69b83bdb650bd86e90/Employment%20Policies/Employee%20Privacy.md",
+      "revision": "a9a576eb7362d76a5435de69b83bdb650bd86e90",
+      "sha256": "46ff06b1049f01a8c2775bf05d4476838644abd2958d781d0b6bfe4c95d098f7",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "CC0 has no attribution requirement. Retain the original URL and revision for provenance."
+    },
+    "clef:Operations Documents/Effective Meetings.md": {
+      "source_id": "clef",
+      "url": "https://raw.githubusercontent.com/clef/handbook/a9a576eb7362d76a5435de69b83bdb650bd86e90/Operations%20Documents/Effective%20Meetings.md",
+      "revision": "a9a576eb7362d76a5435de69b83bdb650bd86e90",
+      "sha256": "5804686cab6b0d726c73e2fd5faf0d146fa6234625b7364da2286779cc16e81e",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "CC0 has no attribution requirement. Retain the original URL and revision for provenance."
+    },
+    "clef:Policy Changes.md": {
+      "source_id": "clef",
+      "url": "https://raw.githubusercontent.com/clef/handbook/a9a576eb7362d76a5435de69b83bdb650bd86e90/Policy%20Changes.md",
+      "revision": "a9a576eb7362d76a5435de69b83bdb650bd86e90",
+      "sha256": "2bf07207d0f50bf6d1b8c53a613e7e28060419b9ec1e36baa9b6572ba84d8ae0",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "CC0 has no attribution requirement. Retain the original URL and revision for provenance."
+    },
+    "gitlab:communication/sync-vs-async-culture.md": {
+      "source_id": "gitlab",
+      "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/3648f36ca0cbccf725678428a8d1e6a5fb123053/content/handbook/communication/sync-vs-async-culture.md",
+      "revision": "3648f36ca0cbccf725678428a8d1e6a5fb123053",
+      "sha256": "228d8b9f05f24791373468dabb01adf13904d87750e8b48608fcacc93e6fc0fe",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "When sharing, credit GitLab and other designated creators, link to the source and license, preserve supplied notices and indicate changes. Share adaptations under CC BY-SA 4.0 or a compatible license without additional restrictions."
+    },
+    "gitlab:engineering/workflow/iteration.md": {
+      "source_id": "gitlab",
+      "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/3648f36ca0cbccf725678428a8d1e6a5fb123053/content/handbook/engineering/workflow/iteration.md",
+      "revision": "3648f36ca0cbccf725678428a8d1e6a5fb123053",
+      "sha256": "f5634d5711a22769df0b619eb7449044b069a1a41bb8d1f388ff77fc86116e04",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "When sharing, credit GitLab and other designated creators, link to the source and license, preserve supplied notices and indicate changes. Share adaptations under CC BY-SA 4.0 or a compatible license without additional restrictions."
+    },
+    "gitlab:finance/spending-company-money.md": {
+      "source_id": "gitlab",
+      "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/3648f36ca0cbccf725678428a8d1e6a5fb123053/content/handbook/finance/spending-company-money.md",
+      "revision": "3648f36ca0cbccf725678428a8d1e6a5fb123053",
+      "sha256": "d08dca36457b978e0206e65a390fe827c2fd14bbdcfd1913c6e662d1b6c85846",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "When sharing, credit GitLab and other designated creators, link to the source and license, preserve supplied notices and indicate changes. Share adaptations under CC BY-SA 4.0 or a compatible license without additional restrictions."
+    },
+    "gitlab:people-group/general-onboarding/_index.md": {
+      "source_id": "gitlab",
+      "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/3648f36ca0cbccf725678428a8d1e6a5fb123053/content/handbook/people-group/general-onboarding/_index.md",
+      "revision": "3648f36ca0cbccf725678428a8d1e6a5fb123053",
+      "sha256": "86790b9b2bdda7aea84c8481b6529de9b5a91be7a029c910dcda2d033d24892f",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "When sharing, credit GitLab and other designated creators, link to the source and license, preserve supplied notices and indicate changes. Share adaptations under CC BY-SA 4.0 or a compatible license without additional restrictions."
+    },
+    "gitlab:people-group/general-onboarding/onboarding-buddies.md": {
+      "source_id": "gitlab",
+      "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/3648f36ca0cbccf725678428a8d1e6a5fb123053/content/handbook/people-group/general-onboarding/onboarding-buddies.md",
+      "revision": "3648f36ca0cbccf725678428a8d1e6a5fb123053",
+      "sha256": "0421e283dcdb917015b6c4a1536169b3ba9d1fab014c2b3457f0b3c0e00bf610",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "When sharing, credit GitLab and other designated creators, link to the source and license, preserve supplied notices and indicate changes. Share adaptations under CC BY-SA 4.0 or a compatible license without additional restrictions."
+    },
+    "gitlab:people-group/learning-and-development/team-workshops/_index.md": {
+      "source_id": "gitlab",
+      "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/3648f36ca0cbccf725678428a8d1e6a5fb123053/content/handbook/people-group/learning-and-development/team-workshops/_index.md",
+      "revision": "3648f36ca0cbccf725678428a8d1e6a5fb123053",
+      "sha256": "2a2abf72a37c742deea098a7a5ee8088accf65fe4f0fe69ff513d520a7511413",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "When sharing, credit GitLab and other designated creators, link to the source and license, preserve supplied notices and indicate changes. Share adaptations under CC BY-SA 4.0 or a compatible license without additional restrictions."
+    },
+    "gitlab:security/corporate/services/phones/_index.md": {
+      "source_id": "gitlab",
+      "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/3648f36ca0cbccf725678428a8d1e6a5fb123053/content/handbook/security/corporate/services/phones/_index.md",
+      "revision": "3648f36ca0cbccf725678428a8d1e6a5fb123053",
+      "sha256": "edf7e6535dbd2faa3e78fec2b46b11713ff8a27bd7058b8cd9a2ad52bb48c8e8",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "When sharing, credit GitLab and other designated creators, link to the source and license, preserve supplied notices and indicate changes. Share adaptations under CC BY-SA 4.0 or a compatible license without additional restrictions."
+    }
+  },
+  "documents": [
+    {
+      "company_code": "COMPANY_A",
+      "code": "IT-001",
+      "revision": 1,
+      "title": "Nhận laptop tại Hà Nội",
+      "topic": "it-support",
+      "language": "vi",
+      "kind": "procedure",
+      "synthetic": true,
+      "status": "DRAFT",
+      "source_ids": [
+        "synthetic"
+      ],
+      "valid_from_date": "2026-01-01",
+      "valid_to_date": "2027-01-01",
+      "audiences": [
+        {
+          "office_code": "HN",
+          "audience_code": "EMPLOYEE"
+        }
+      ],
+      "file_path": "samples/COMPANY_A/IT-001-v1.md",
+      "content_digest": "24857f05024a5d39f9339413a9fb25eab803a6261085531e3a94690d47cf3ef4"
+    },
+    {
+      "company_code": "COMPANY_A",
+      "code": "IT-001",
+      "revision": 2,
+      "title": "Nhận laptop tại Hà Nội",
+      "topic": "it-support",
+      "language": "vi",
+      "kind": "procedure",
+      "synthetic": true,
+      "status": "DRAFT",
+      "source_ids": [
+        "synthetic"
+      ],
+      "valid_from_date": "2027-01-01",
+      "valid_to_date": null,
+      "audiences": [
+        {
+          "office_code": "HN",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HN",
+          "audience_code": "INVITEE"
+        }
+      ],
+      "file_path": "samples/COMPANY_A/IT-001-v2.md",
+      "content_digest": "f9f64552762c7256d1c63cbc80d6c246b040a9fd41378a67df89f9b9c7994277"
+    },
+    {
+      "company_code": "COMPANY_A",
+      "code": "IT-002",
+      "revision": 1,
+      "title": "Nhận thiết bị tại TP.HCM",
+      "topic": "it-support",
+      "language": "vi",
+      "kind": "procedure",
+      "synthetic": true,
+      "status": "DRAFT",
+      "source_ids": [
+        "synthetic"
+      ],
+      "valid_from_date": "2027-01-01",
+      "valid_to_date": null,
+      "audiences": [
+        {
+          "office_code": "HCM",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HCM",
+          "audience_code": "INVITEE"
+        }
+      ],
+      "file_path": "samples/COMPANY_A/IT-002-v1.md",
+      "content_digest": "fbd9564eb893a9e149a1d2957928668602eaea9c2acc3b3981dd68f214f4f50d"
+    },
+    {
+      "company_code": "COMPANY_A",
+      "code": "IT-003",
+      "revision": 1,
+      "title": "Đề nghị cài phần mềm",
+      "topic": "it-support",
+      "language": "vi",
+      "kind": "procedure",
+      "synthetic": true,
+      "status": "DRAFT",
+      "source_ids": [
+        "synthetic"
+      ],
+      "valid_from_date": "2026-01-01",
+      "valid_to_date": null,
+      "audiences": [
+        {
+          "office_code": "HN",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HCM",
+          "audience_code": "EMPLOYEE"
+        }
+      ],
+      "file_path": "samples/COMPANY_A/IT-003-v1.md",
+      "content_digest": "2b9b7fd8111df36e1e21583dc8d7110acfe07026e35cf28bc6c5bd1b2c0f5aa0"
+    },
+    {
+      "company_code": "COMPANY_A",
+      "code": "ONB-001",
+      "revision": 1,
+      "title": "Chuẩn bị cho ngày nhận việc",
+      "topic": "onboarding",
+      "language": "vi",
+      "kind": "procedure",
+      "synthetic": true,
+      "status": "DRAFT",
+      "source_ids": [
+        "synthetic"
+      ],
+      "valid_from_date": "2026-01-01",
+      "valid_to_date": null,
+      "audiences": [
+        {
+          "office_code": "HN",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HN",
+          "audience_code": "INVITEE"
+        },
+        {
+          "office_code": "HCM",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HCM",
+          "audience_code": "INVITEE"
+        }
+      ],
+      "research_ref": "gitlab:people-group/general-onboarding/_index.md",
+      "file_path": "samples/COMPANY_A/ONB-001-v1.md",
+      "content_digest": "835788e241fcfecc49996115bdb5e9d7f0dd4785be5fa1b68141d36a94f96284"
+    },
+    {
+      "company_code": "COMPANY_A",
+      "code": "ONB-002",
+      "revision": 1,
+      "title": "Làm việc với người đồng hành",
+      "topic": "onboarding",
+      "language": "vi",
+      "kind": "procedure",
+      "synthetic": true,
+      "status": "DRAFT",
+      "source_ids": [
+        "synthetic"
+      ],
+      "valid_from_date": "2026-01-01",
+      "valid_to_date": null,
+      "audiences": [
+        {
+          "office_code": "HN",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HN",
+          "audience_code": "INVITEE"
+        },
+        {
+          "office_code": "HCM",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HCM",
+          "audience_code": "INVITEE"
+        }
+      ],
+      "research_ref": "gitlab:people-group/general-onboarding/onboarding-buddies.md",
+      "file_path": "samples/COMPANY_A/ONB-002-v1.md",
+      "content_digest": "16448e4fff4c7608438a5108f0eeb39b64011c98ea852231402761a4411bd76d"
+    },
+    {
+      "company_code": "COMPANY_A",
+      "code": "HR-001",
+      "revision": 1,
+      "title": "Đăng ký nghỉ phép năm",
+      "topic": "hr-and-leave",
+      "language": "vi",
+      "kind": "procedure",
+      "synthetic": true,
+      "status": "DRAFT",
+      "source_ids": [
+        "synthetic"
+      ],
+      "valid_from_date": "2026-01-01",
+      "valid_to_date": null,
+      "audiences": [
+        {
+          "office_code": "HN",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HN",
+          "audience_code": "INVITEE"
+        },
+        {
+          "office_code": "HCM",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HCM",
+          "audience_code": "INVITEE"
+        }
+      ],
+      "research_ref": "clef:Benefits and Perks/Vacation and Sick Leave.md",
+      "file_path": "samples/COMPANY_A/HR-001-v1.md",
+      "content_digest": "5abfe68a01579f01cdd31906469c016489bb4c5e16d6cdcc579b4a4e962df092"
+    },
+    {
+      "company_code": "COMPANY_A",
+      "code": "HR-002",
+      "revision": 1,
+      "title": "Điều chỉnh ca chấm công",
+      "topic": "hr-and-leave",
+      "language": "vi",
+      "kind": "procedure",
+      "synthetic": true,
+      "status": "DRAFT",
+      "source_ids": [
+        "synthetic"
+      ],
+      "valid_from_date": "2026-01-01",
+      "valid_to_date": null,
+      "audiences": [
+        {
+          "office_code": "HN",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HCM",
+          "audience_code": "EMPLOYEE"
+        }
+      ],
+      "file_path": "samples/COMPANY_A/HR-002-v1.md",
+      "content_digest": "f8a5854b87e71d8120a443561f56bdde1713f0d02f8e3a4e1e30dffd6f0b270d"
+    },
+    {
+      "company_code": "COMPANY_A",
+      "code": "SEC-001",
+      "revision": 1,
+      "title": "Báo thư mời đáng ngờ",
+      "topic": "security",
+      "language": "vi",
+      "kind": "procedure",
+      "synthetic": true,
+      "status": "DRAFT",
+      "source_ids": [
+        "synthetic"
+      ],
+      "valid_from_date": "2026-01-01",
+      "valid_to_date": null,
+      "audiences": [
+        {
+          "office_code": "HN",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HN",
+          "audience_code": "INVITEE"
+        },
+        {
+          "office_code": "HCM",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HCM",
+          "audience_code": "INVITEE"
+        }
+      ],
+      "research_ref": "clef:Employment Policies/Employee Privacy.md",
+      "file_path": "samples/COMPANY_A/SEC-001-v1.md",
+      "content_digest": "69db1b20c181a154a52d2d6429881d5e88e68346406a07b4708b41e76ea04e82"
+    },
+    {
+      "company_code": "COMPANY_A",
+      "code": "SEC-002",
+      "revision": 1,
+      "title": "Khai báo mất điện thoại công ty",
+      "topic": "security",
+      "language": "vi",
+      "kind": "procedure",
+      "synthetic": true,
+      "status": "DRAFT",
+      "source_ids": [
+        "synthetic"
+      ],
+      "valid_from_date": "2026-01-01",
+      "valid_to_date": null,
+      "audiences": [
+        {
+          "office_code": "HN",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HCM",
+          "audience_code": "EMPLOYEE"
+        }
+      ],
+      "research_ref": "gitlab:security/corporate/services/phones/_index.md",
+      "file_path": "samples/COMPANY_A/SEC-002-v1.md",
+      "content_digest": "6639f3402e6f3eb0f9740048f7a70a04b366851419e9765826e6f5714223c3a1"
+    },
+    {
+      "company_code": "COMPANY_A",
+      "code": "BEN-001",
+      "revision": 1,
+      "title": "Ghi nhận giới thiệu ứng viên",
+      "topic": "benefits",
+      "language": "vi",
+      "kind": "procedure",
+      "synthetic": true,
+      "status": "DRAFT",
+      "source_ids": [
+        "synthetic"
+      ],
+      "valid_from_date": "2026-01-01",
+      "valid_to_date": null,
+      "audiences": [
+        {
+          "office_code": "HN",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HCM",
+          "audience_code": "EMPLOYEE"
+        }
+      ],
+      "research_ref": "clef:Benefits and Perks/Referral Bonuses.md",
+      "file_path": "samples/COMPANY_A/BEN-001-v1.md",
+      "content_digest": "4713311ee743f6f4768250a39ef50a2688e02d0e022d989cfddb472bdf6a9de7"
+    },
+    {
+      "company_code": "COMPANY_A",
+      "code": "BEN-002",
+      "revision": 1,
+      "title": "Kiểm tra thẻ phúc lợi",
+      "topic": "benefits",
+      "language": "vi",
+      "kind": "procedure",
+      "synthetic": true,
+      "status": "DRAFT",
+      "source_ids": [
+        "synthetic"
+      ],
+      "valid_from_date": "2026-01-01",
+      "valid_to_date": null,
+      "audiences": [
+        {
+          "office_code": "HN",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HCM",
+          "audience_code": "EMPLOYEE"
+        }
+      ],
+      "research_ref": "clef:Benefits and Perks/Healthcare and Disability Insurance.md",
+      "file_path": "samples/COMPANY_A/BEN-002-v1.md",
+      "content_digest": "cfe927667d9d40cf8723c966158dc3aed66b42b4c67711acf495e512430e70f8"
+    },
+    {
+      "company_code": "COMPANY_A",
+      "code": "LRN-001",
+      "revision": 1,
+      "title": "Đề nghị hỗ trợ học phí",
+      "topic": "learning",
+      "language": "vi",
+      "kind": "procedure",
+      "synthetic": true,
+      "status": "DRAFT",
+      "source_ids": [
+        "synthetic"
+      ],
+      "valid_from_date": "2026-01-01",
+      "valid_to_date": null,
+      "audiences": [
+        {
+          "office_code": "HN",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HCM",
+          "audience_code": "EMPLOYEE"
+        }
+      ],
+      "research_ref": "clef:Benefits and Perks/Continuing Education.md",
+      "file_path": "samples/COMPANY_A/LRN-001-v1.md",
+      "content_digest": "10276019224e0398740f5b69e9e71971b708c5403241dd99a5132f7072036798"
+    },
+    {
+      "company_code": "COMPANY_A",
+      "code": "LRN-002",
+      "revision": 1,
+      "title": "Tổ chức buổi thực hành nhóm",
+      "topic": "learning",
+      "language": "vi",
+      "kind": "procedure",
+      "synthetic": true,
+      "status": "DRAFT",
+      "source_ids": [
+        "synthetic"
+      ],
+      "valid_from_date": "2026-01-01",
+      "valid_to_date": null,
+      "audiences": [
+        {
+          "office_code": "HN",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HCM",
+          "audience_code": "EMPLOYEE"
+        }
+      ],
+      "research_ref": "gitlab:people-group/learning-and-development/team-workshops/_index.md",
+      "file_path": "samples/COMPANY_A/LRN-002-v1.md",
+      "content_digest": "07e76481e666d1e3be2d347f046f405538116389afec5c160fc6260ddd5136b5"
+    },
+    {
+      "company_code": "COMPANY_A",
+      "code": "FIN-001",
+      "revision": 1,
+      "title": "Hoàn ứng sau công tác",
+      "topic": "expenses",
+      "language": "vi",
+      "kind": "procedure",
+      "synthetic": true,
+      "status": "DRAFT",
+      "source_ids": [
+        "synthetic"
+      ],
+      "valid_from_date": "2026-01-01",
+      "valid_to_date": null,
+      "audiences": [
+        {
+          "office_code": "HN",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HCM",
+          "audience_code": "EMPLOYEE"
+        }
+      ],
+      "research_ref": "gitlab:finance/spending-company-money.md",
+      "file_path": "samples/COMPANY_A/FIN-001-v1.md",
+      "content_digest": "6a5067ff2648034690de86ef9a9003cc6950cb5d50833d7fd5cadf4bb9cd4ce4"
+    },
+    {
+      "company_code": "COMPANY_A",
+      "code": "OPS-001",
+      "revision": 1,
+      "title": "Nhận thẻ ra vào văn phòng",
+      "topic": "office",
+      "language": "vi",
+      "kind": "procedure",
+      "synthetic": true,
+      "status": "DRAFT",
+      "source_ids": [
+        "synthetic"
+      ],
+      "valid_from_date": "2026-01-01",
+      "valid_to_date": null,
+      "audiences": [
+        {
+          "office_code": "HN",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HN",
+          "audience_code": "INVITEE"
+        },
+        {
+          "office_code": "HCM",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HCM",
+          "audience_code": "INVITEE"
+        }
+      ],
+      "file_path": "samples/COMPANY_A/OPS-001-v1.md",
+      "content_digest": "1d9166078941c15e57c29ab865c2a7d66f9d092bebebae5b62c6532cd19e33bf"
+    },
+    {
+      "company_code": "COMPANY_A",
+      "code": "OPS-002",
+      "revision": 1,
+      "title": "Đặt phòng họp có khách",
+      "topic": "office",
+      "language": "vi",
+      "kind": "procedure",
+      "synthetic": true,
+      "status": "DRAFT",
+      "source_ids": [
+        "synthetic"
+      ],
+      "valid_from_date": "2026-01-01",
+      "valid_to_date": null,
+      "audiences": [
+        {
+          "office_code": "HN",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HCM",
+          "audience_code": "EMPLOYEE"
+        }
+      ],
+      "research_ref": "clef:Operations Documents/Effective Meetings.md",
+      "file_path": "samples/COMPANY_A/OPS-002-v1.md",
+      "content_digest": "4522dc3c93c7da668f131a755d10f80584a351aed37f1701c1038c5ee4e1224e"
+    },
+    {
+      "company_code": "COMPANY_A",
+      "code": "GOV-001",
+      "revision": 1,
+      "title": "Góp ý dự thảo chính sách",
+      "topic": "compliance",
+      "language": "vi",
+      "kind": "procedure",
+      "synthetic": true,
+      "status": "DRAFT",
+      "source_ids": [
+        "synthetic"
+      ],
+      "valid_from_date": "2026-01-01",
+      "valid_to_date": null,
+      "audiences": [
+        {
+          "office_code": "HN",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HCM",
+          "audience_code": "EMPLOYEE"
+        }
+      ],
+      "research_ref": "clef:Policy Changes.md",
+      "file_path": "samples/COMPANY_A/GOV-001-v1.md",
+      "content_digest": "d6808e4f14872b59d4c4a37c70dc05fc1ac9937cf371d6214b6139f2dece0a32"
+    },
+    {
+      "company_code": "COMPANY_A",
+      "code": "ENG-001",
+      "revision": 1,
+      "title": "Chia nhỏ thay đổi phần mềm",
+      "topic": "engineering",
+      "language": "vi",
+      "kind": "procedure",
+      "synthetic": true,
+      "status": "DRAFT",
+      "source_ids": [
+        "synthetic"
+      ],
+      "valid_from_date": "2026-01-01",
+      "valid_to_date": null,
+      "audiences": [
+        {
+          "office_code": "HN",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HCM",
+          "audience_code": "EMPLOYEE"
+        }
+      ],
+      "research_ref": "gitlab:engineering/workflow/iteration.md",
+      "file_path": "samples/COMPANY_A/ENG-001-v1.md",
+      "content_digest": "223983abb2a80a5352721b3d07342b415c5f61d66c8f9892e1d62362ec9e694b"
+    },
+    {
+      "company_code": "COMPANY_A",
+      "code": "COM-001",
+      "revision": 1,
+      "title": "Bàn giao công việc giữa hai ca",
+      "topic": "collaboration",
+      "language": "vi",
+      "kind": "procedure",
+      "synthetic": true,
+      "status": "DRAFT",
+      "source_ids": [
+        "synthetic"
+      ],
+      "valid_from_date": "2026-01-01",
+      "valid_to_date": null,
+      "audiences": [
+        {
+          "office_code": "HN",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HCM",
+          "audience_code": "EMPLOYEE"
+        }
+      ],
+      "research_ref": "gitlab:communication/sync-vs-async-culture.md",
+      "file_path": "samples/COMPANY_A/COM-001-v1.md",
+      "content_digest": "03bae16cb8a406d1bee7a9eb62f858e49e683c043ca1fd63cf53c3a1c51b467f"
+    },
+    {
+      "company_code": "COMPANY_A",
+      "code": "FAQ-001",
+      "revision": 1,
+      "title": "Tôi chưa có email công ty thì xem lịch ở đâu?",
+      "topic": "faq",
+      "language": "vi",
+      "kind": "procedure",
+      "synthetic": true,
+      "status": "DRAFT",
+      "source_ids": [
+        "synthetic"
+      ],
+      "valid_from_date": "2026-01-01",
+      "valid_to_date": null,
+      "audiences": [
+        {
+          "office_code": "HN",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HN",
+          "audience_code": "INVITEE"
+        },
+        {
+          "office_code": "HCM",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HCM",
+          "audience_code": "INVITEE"
+        }
+      ],
+      "file_path": "samples/COMPANY_A/FAQ-001-v1.md",
+      "content_digest": "5be4b42e2e8296e2d01f4040d39f5a29379253ce667ab6da35a40ca9ee05691e"
+    },
+    {
+      "company_code": "COMPANY_B",
+      "code": "IT-001",
+      "revision": 1,
+      "title": "Nhận laptop tại Hà Nội",
+      "topic": "it-support",
+      "language": "vi",
+      "kind": "procedure",
+      "synthetic": true,
+      "status": "DRAFT",
+      "source_ids": [
+        "synthetic"
+      ],
+      "valid_from_date": "2026-01-01",
+      "valid_to_date": null,
+      "audiences": [
+        {
+          "office_code": "HCM",
+          "audience_code": "EMPLOYEE"
+        },
+        {
+          "office_code": "HCM",
+          "audience_code": "INVITEE"
+        }
+      ],
+      "file_path": "samples/COMPANY_B/IT-001-v1.md",
+      "content_digest": "ab4a2b4cc0d476f56322873989f6a19a1c26123c4a3329cf6aac2892fa6c16f4"
+    }
+  ]
+}
